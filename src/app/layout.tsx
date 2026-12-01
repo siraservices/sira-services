@@ -104,6 +104,7 @@ export default function RootLayout({
         <div className="noise-overlay" aria-hidden="true" />
         <SiteBackdrop />
         {AUTH_ENABLED ? <AuthKitProvider>{shell}</AuthKitProvider> : shell}
+        <script async src="https://webchat.instantly.ai/widget/loader.js" data-widget-id="wc_7hj3Ygwo4QNnrs4Mib79ws"></script>
       </body>
       {gaMeasurementId && <GoogleAnalytics gaId={gaMeasurementId} />}
       <Script src="/sira-chat.js" strategy="lazyOnload" />
