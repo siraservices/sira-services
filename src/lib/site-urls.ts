@@ -26,6 +26,7 @@ const companyUrls: SiteUrl[] = [
   { path: "/services", label: "Services", changeFrequency: "monthly", priority: 0.8 },
   { path: "/contact", label: "Contact", changeFrequency: "monthly", priority: 0.8 },
   { path: "/clips", label: "Free Sira Clips toolkit", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/mobile-mechanics", label: "Phone answering for mobile mechanics", changeFrequency: "monthly", priority: 0.7 },
   { path: "/privacy", label: "Privacy", changeFrequency: "yearly", priority: 0.2 },
   { path: "/terms", label: "Terms", changeFrequency: "yearly", priority: 0.2 },
 ];
