@@ -11,7 +11,6 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { AuthKitProvider } from "@workos-inc/authkit-nextjs/components";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import Script from "next/script";
 import { SITE_URL, DEFAULT_OG_IMAGE, organizationJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteBackdrop } from "@/components/SiteBackdrop";
@@ -107,7 +106,6 @@ export default function RootLayout({
         <script async src="https://webchat.instantly.ai/widget/loader.js" data-widget-id="wc_7hj3Ygwo4QNnrs4Mib79ws"></script>
       </body>
       {gaMeasurementId && <GoogleAnalytics gaId={gaMeasurementId} />}
-      <Script src="/sira-chat.js" strategy="lazyOnload" />
     </html>
   );
 }
