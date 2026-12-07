@@ -61,7 +61,7 @@ export function HeroSection() {
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 pb-24 pt-36 sm:px-10 lg:min-h-[100dvh] lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:px-16 lg:pb-28 lg:pt-40">
         <div className="max-w-2xl">
           <p className="hero-line-1 eyebrow text-primary-light">
-            ╱ Computer vision · machine learning · automation · websites
+            ╱ AI agents · automation · machine learning · websites
           </p>
           <h1 className="mt-6 font-display text-5xl font-bold leading-[0.98] tracking-tighter text-balance sm:text-7xl lg:text-8xl">
             <span className="hero-line-1 block">AI agents and automation,</span>
@@ -70,9 +70,9 @@ export function HeroSection() {
             </span>
           </h1>
           <p className="hero-meta mt-7 max-w-lg text-base leading-relaxed text-white/70 sm:text-lg">
-            SIRA designs and ships machine learning, computer vision, and AI
-            automation for teams that need it to work on real, messy data, not
-            just in a demo. And we build the websites that bring small
+            SIRA designs and ships AI agents, automation, and machine learning
+            for teams that need it to work on real, messy data, not just in a
+            demo. And we build the websites that bring small
             businesses their customers.
           </p>
 
