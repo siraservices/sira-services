@@ -146,7 +146,11 @@ export function OnboardingForm() {
       }
       return next;
     });
-    if (errors[key]) setErrors((prev) => ({ ...prev, [key]: undefined }));
+    // Switching to sole proprietor hides the EIN box, so drop its error too.
+    const cleared: (keyof FormState)[] = key === "einStatus" ? [key, "ein"] : [key];
+    if (cleared.some((k) => errors[k])) {
+      setErrors((prev) => ({ ...prev, ...Object.fromEntries(cleared.map((k) => [k, undefined])) }));
+    }
   };
 
   const text = (key: keyof FormState) => ({
