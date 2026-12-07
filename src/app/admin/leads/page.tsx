@@ -176,7 +176,7 @@ export default function AdminLeadsPage() {
                 <div className="bg-surface-muted border border-surface-border rounded-lg p-3 mt-3">
                   <div className="flex items-start gap-2">
                     <MessageSquare className="h-3.5 w-3.5 text-text-dim mt-0.5" />
-                    <p className="text-sm text-text-muted">{lead.message}</p>
+                    <p className="whitespace-pre-line text-sm text-text-muted">{lead.message}</p>
                   </div>
                 </div>
 
