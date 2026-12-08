@@ -5,3 +5,6 @@ verify_jwt = false
 
 [functions.upwork-telegram-webhook]
 verify_jwt = false
+
+[functions.upwork-check]
+verify_jwt = false
