@@ -13,13 +13,13 @@ Upwork sends you; its only outputs are Telegram messages to you.
 
 ```
 pg_cron (every minute)
-  -> poll-gmail function
+  -> upwork-poll-gmail function
        Gmail (read-only): new "New job alert" emails
        parse -> dedupe -> keyword + exclusion screen -> daily cap
        DeepSeek: fit score 1-10, draft, item to attach   (keeps 7 and up)
        Telegram: summary message, then the draft with [Approve] [Modify] [Skip]
 
-Telegram -> telegram-webhook function
+Telegram -> upwork-telegram-webhook function
   Approve  final text as a tap-to-copy block, plus the job link
   Modify   reply with an instruction, the full job post, or your own version -> new draft
   Skip     logged, nothing more sent
@@ -64,40 +64,44 @@ Nothing here is live until you finish step 7 and send `/resume`.
    gear menu, tick "Use your own OAuth credentials", authorize the scope
    `https://www.googleapis.com/auth/gmail.readonly` with the Gmail account that
    receives the alerts, and exchange the code for a refresh token.
-4. **Secrets.** Pick two long random strings for `CRON_SECRET` and
-   `TELEGRAM_WEBHOOK_SECRET`, then set everything from `.env.example`:
+4. **Secrets.** Set these as function secrets (dashboard: Edge Functions,
+   Secrets, or the CLI):
    ```bash
-   supabase secrets set DEEPSEEK_API_KEY=... GOOGLE_CLIENT_ID=... GOOGLE_CLIENT_SECRET=... GOOGLE_REFRESH_TOKEN=... TELEGRAM_BOT_TOKEN=... TELEGRAM_WEBHOOK_SECRET=... CRON_SECRET=... DAILY_ALERT_CAP=12
+   supabase secrets set DEEPSEEK_API_KEY=... GOOGLE_CLIENT_ID=... GOOGLE_CLIENT_SECRET=... GOOGLE_REFRESH_TOKEN=... TELEGRAM_BOT_TOKEN=... DAILY_ALERT_CAP=12
    ```
-5. **Deploy and connect the bot.**
+   The two shared secrets that guard the functions (`upwork_cron_secret`,
+   `upwork_webhook_secret`) are generated inside Supabase Vault by the
+   migration. You never see or set them.
+5. **Deploy and schedule.**
    ```bash
-   supabase functions deploy poll-gmail telegram-webhook
+   supabase functions deploy upwork-poll-gmail upwork-telegram-webhook
    ```
-   ```bash
-   curl "https://api.telegram.org/bot<TELEGRAM_BOT_TOKEN>/setWebhook" \
-     -d "url=https://<your-project-ref>.supabase.co/functions/v1/telegram-webhook" \
-     -d "secret_token=<TELEGRAM_WEBHOOK_SECRET>" \
-     -d 'allowed_updates=["message","callback_query"]'
-   ```
-   Send `/start` to your bot. It replies with your chat ID. Save it:
-   ```bash
-   supabase secrets set TELEGRAM_CHAT_ID=<your chat id>
-   ```
-   The bot ignores every chat except this one.
-6. **Schedule the poller.** In the Supabase SQL editor (enable the `pg_cron`
-   and `pg_net` extensions first under Database, Extensions):
+   Then in the Supabase SQL editor (`pg_cron` and `pg_net` must be enabled
+   under Database, Extensions):
    ```sql
-   select vault.create_secret('<CRON_SECRET>', 'upwork_cron_secret');
-
-   select cron.schedule('upwork-alert-poll', '* * * * *', $$
+   select cron.schedule('upwork-poll-gmail', '* * * * *', $$
      select net.http_post(
-       url := 'https://<your-project-ref>.supabase.co/functions/v1/poll-gmail',
-       headers := jsonb_build_object('x-cron-secret',
+       url := 'https://<your-project-ref>.supabase.co/functions/v1/upwork-poll-gmail',
+       headers := jsonb_build_object('content-type', 'application/json', 'x-cron-secret',
          (select decrypted_secret from vault.decrypted_secrets where name = 'upwork_cron_secret')),
+       body := '{}'::jsonb,
        timeout_milliseconds := 55000
      );
    $$);
    ```
+6. **Connect the bot.** Run once in the SQL editor. It tells Telegram where to
+   send updates, using the webhook secret from the vault:
+   ```sql
+   select net.http_post(
+     url := 'https://<your-project-ref>.supabase.co/functions/v1/upwork-poll-gmail?setup=telegram',
+     headers := jsonb_build_object('content-type', 'application/json', 'x-cron-secret',
+       (select decrypted_secret from vault.decrypted_secrets where name = 'upwork_cron_secret')),
+     body := '{}'::jsonb
+   );
+   ```
+   Send `/start` to your bot. It replies with your chat ID. Save it as the
+   function secret `TELEGRAM_CHAT_ID`. The bot ignores every chat except this
+   one.
 7. **Turn it on.** The agent starts paused. Send `/resume` to the bot.
 
 ## Environment variables
@@ -109,8 +113,6 @@ Nothing here is live until you finish step 7 and send `/resume`.
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` | yes | Read-only Gmail access |
 | `TELEGRAM_BOT_TOKEN` | yes | Bot token from BotFather |
 | `TELEGRAM_CHAT_ID` | yes | The only chat the bot talks to |
-| `TELEGRAM_WEBHOOK_SECRET` | yes | Proves webhook calls come from Telegram |
-| `CRON_SECRET` | yes | Proves poll calls come from your cron job |
 | `DAILY_ALERT_CAP` | no | Alerts per day, default 12, resets at midnight ET |
 | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM`, `SMS_PING_TO` | no | Optional one-line SMS ping per alert. Off unless all four are set |
 
@@ -124,7 +126,7 @@ git-ignored).
   While paused it reads no email and sends nothing. `/status` shows the state
   and today's alert count.
 - **Fully stop the schedule:** in the SQL editor, run
-  `select cron.unschedule('upwork-alert-poll');`
+  `select cron.unschedule('upwork-poll-gmail');`
 
 Emails that arrive while paused are logged as `stale` on resume and never
 alerted, as is anything older than 30 minutes when first seen.

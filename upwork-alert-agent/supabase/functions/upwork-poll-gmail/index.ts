@@ -17,19 +17,32 @@ const need = (k: string) => {
 };
 
 Deno.serve(async (req) => {
-  if (req.headers.get("x-cron-secret") !== need("CRON_SECRET")) {
-    return new Response("forbidden", { status: 403 });
-  }
   try {
-    return Response.json(await run());
+    const store = new Store(need("SUPABASE_URL"), need("SUPABASE_SERVICE_ROLE_KEY"));
+    if (req.headers.get("x-cron-secret") !== (await store.secret("upwork_cron_secret"))) {
+      return new Response("forbidden", { status: 403 });
+    }
+    // One-time setup call: points the Telegram bot at the webhook function.
+    if (new URL(req.url).searchParams.get("setup") === "telegram") {
+      const res = await fetch(`https://api.telegram.org/bot${need("TELEGRAM_BOT_TOKEN")}/setWebhook`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          url: `${need("SUPABASE_URL")}/functions/v1/upwork-telegram-webhook`,
+          secret_token: await store.secret("upwork_webhook_secret"),
+          allowed_updates: ["message", "callback_query"],
+        }),
+      });
+      return Response.json(await res.json(), { status: res.status });
+    }
+    return Response.json(await run(store));
   } catch (err) {
     console.error("poll-gmail failed", err);
     return Response.json({ error: String(err) }, { status: 500 });
   }
 });
 
-async function run() {
-  const store = new Store(need("SUPABASE_URL"), need("SUPABASE_SERVICE_ROLE_KEY"));
+async function run(store: Store) {
   if (await store.isPaused()) return { paused: true };
 
   const gmail = new Gmail({

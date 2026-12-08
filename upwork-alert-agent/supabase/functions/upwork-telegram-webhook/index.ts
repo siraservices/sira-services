@@ -17,20 +17,21 @@ const need = (k: string) => {
 declare const EdgeRuntime: any;
 
 Deno.serve(async (req) => {
-  if (req.headers.get("x-telegram-bot-api-secret-token") !== need("TELEGRAM_WEBHOOK_SECRET")) {
+  const store = new Store(need("SUPABASE_URL"), need("SUPABASE_SERVICE_ROLE_KEY"));
+  if (req.headers.get("x-telegram-bot-api-secret-token") !== (await store.secret("upwork_webhook_secret"))) {
     return new Response("forbidden", { status: 403 });
   }
   const update = await req.json();
   // Answer Telegram at once and finish the work in the background, so a slow
   // redraft never triggers a webhook retry.
-  const work = handle(update).catch((err) => console.error("telegram-webhook failed", err));
+  const work = handle(update, store).catch((err) => console.error("telegram-webhook failed", err));
   if (typeof EdgeRuntime !== "undefined") EdgeRuntime.waitUntil(work);
   else await work;
   return new Response("ok");
 });
 
 // deno-lint-ignore no-explicit-any
-async function handle(update: any) {
+async function handle(update: any, store: Store) {
   const chatId = String(update.message?.chat?.id ?? update.callback_query?.message?.chat?.id ?? "");
   const owner = env("TELEGRAM_CHAT_ID");
   if (!chatId) return;
@@ -44,7 +45,6 @@ async function handle(update: any) {
   }
 
   const telegram = new Telegram(need("TELEGRAM_BOT_TOKEN"), owner);
-  const store = new Store(need("SUPABASE_URL"), need("SUPABASE_SERVICE_ROLE_KEY"));
 
   if (update.callback_query) return onButton(update.callback_query, telegram, store);
   const text: string = update.message?.text?.trim() ?? "";

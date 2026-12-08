@@ -35,3 +35,30 @@ on conflict (key) do nothing;
 -- Only the functions (service role) touch these tables.
 alter table public.upwork_jobs enable row level security;
 alter table public.upwork_agent_state enable row level security;
+
+-- Two shared secrets, generated inside the database so they never appear in
+-- chat, code or a dashboard: one proves a poll request came from pg_cron, the
+-- other proves a webhook request came from Telegram.
+do $$
+begin
+  if not exists (select 1 from vault.secrets where name = 'upwork_cron_secret') then
+    perform vault.create_secret(replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', ''), 'upwork_cron_secret');
+  end if;
+  if not exists (select 1 from vault.secrets where name = 'upwork_webhook_secret') then
+    perform vault.create_secret(replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', ''), 'upwork_webhook_secret');
+  end if;
+end $$;
+
+-- Lets the functions (service role only) read those two secrets.
+create or replace function public.upwork_secret(secret_name text)
+returns text
+language sql
+security definer
+set search_path = ''
+as $$
+  select decrypted_secret from vault.decrypted_secrets
+  where name = secret_name and name in ('upwork_cron_secret', 'upwork_webhook_secret')
+$$;
+
+revoke all on function public.upwork_secret(text) from public, anon, authenticated;
+grant execute on function public.upwork_secret(text) to service_role;

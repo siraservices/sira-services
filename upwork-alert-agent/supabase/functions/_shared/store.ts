@@ -40,6 +40,13 @@ export class Store {
     this.db = createClient(url, serviceRoleKey, { auth: { persistSession: false } });
   }
 
+  /** Reads one of the two shared secrets kept in Supabase Vault. */
+  async secret(name: "upwork_cron_secret" | "upwork_webhook_secret"): Promise<string> {
+    const { data, error } = await this.db.rpc("upwork_secret", { secret_name: name });
+    if (error || !data) throw new Error(`Could not read ${name} from the vault`);
+    return data as string;
+  }
+
   async isPaused(): Promise<boolean> {
     const { data, error } = await this.db.from("upwork_agent_state").select("value").eq("key", "paused").maybeSingle();
     if (error) throw error;
