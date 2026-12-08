@@ -164,7 +164,7 @@ sends nothing and stores nothing.
 
 | Item | Cost |
 |---|---|
-| DeepSeek API | Not measured yet. Each scored job or Modify is one call of roughly 1,500 input tokens plus the reply; expect 10 to 15 scored jobs and a handful of edits a day. The dry run prints token counts per call, so multiply by DeepSeek's current price list |
+| DeepSeek API | Measured in the dry run on `deepseek-v4-pro`: 13 calls cost $0.03, about a quarter of a cent each. At 10 to 15 scored jobs and a handful of edits a day that is roughly $1 to $2 a month |
 | Supabase | Free plan covers it (about 43,000 function calls a month) |
 | Telegram, Gmail API | Free |
 | Twilio SMS ping (optional) | About 1 cent per alert, plus your number's monthly fee |
