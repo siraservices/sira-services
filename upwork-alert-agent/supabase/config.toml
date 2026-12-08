@@ -1,0 +1,7 @@
+# Both functions check their own shared secret (see README), so Supabase's
+# JWT check is turned off: pg_cron and Telegram cannot send a Supabase JWT.
+[functions.poll-gmail]
+verify_jwt = false
+
+[functions.telegram-webhook]
+verify_jwt = false
