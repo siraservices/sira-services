@@ -1,5 +1,7 @@
-// Everything you are likely to tune lives in this file.
-// After editing, redeploy both functions (see README, "Changing settings").
+// Defaults for everything you are likely to tune. Prices and the attach list
+// can be changed without a redeploy by saving a `profile` row in the
+// `upwork_agent_state` table (see README, "Changing settings"); the rest needs
+// a redeploy of both functions.
 
 export interface AttachItem {
   id: string;
@@ -8,6 +10,8 @@ export interface AttachItem {
   /** One or two lines: what it was, the stack, the result. The model only knows what is written here. */
   summary: string;
   tags: string[];
+  /** Optional link to a build proof video. When set, the letter ends with it. */
+  video_url?: string;
 }
 
 /**
@@ -31,7 +35,7 @@ export const ATTACH_ITEMS: AttachItem[] = [
 ];
 
 export const PRICES = `
-- Ad hoc / hourly work: $125/hr
+- Ad hoc / hourly work: $32.50/hr
 - One workflow: $1,500 fixed
 - Multi-tool automation: from $3,500
 - Custom agent: from $5,000
@@ -75,6 +79,34 @@ export const EXCLUSIONS: { reason: string; pattern: RegExp }[] = [
     pattern: /\bremote access\b|\banydesk\b|\bteamviewer\b|\bremote desktop\b/i,
   },
 ];
+
+export interface Profile {
+  prices: string;
+  attachItems: AttachItem[];
+}
+
+/** The live profile. Starts as the defaults above; `applyProfile` overlays the saved row. */
+export const profile: Profile = { prices: PRICES, attachItems: ATTACH_ITEMS };
+
+/** Overlays a saved `{ prices, attach_items }` row. Anything missing or malformed keeps its default. */
+export function applyProfile(saved: unknown): void {
+  if (!saved || typeof saved !== "object") return;
+  const { prices, attach_items } = saved as { prices?: unknown; attach_items?: unknown };
+  if (typeof prices === "string" && prices.trim()) profile.prices = prices.trim();
+  if (Array.isArray(attach_items)) {
+    const items = attach_items
+      .filter((i) => i && typeof i.id === "string" && typeof i.title === "string" && typeof i.summary === "string")
+      .map((i) => ({
+        id: i.id,
+        kind: ["portfolio", "certificate", "past_job"].includes(i.kind) ? i.kind : "portfolio",
+        title: i.title,
+        summary: i.summary,
+        tags: Array.isArray(i.tags) ? i.tags.map(String) : [],
+        ...(typeof i.video_url === "string" && /^https:\/\//.test(i.video_url) ? { video_url: i.video_url } : {}),
+      }));
+    if (items.length) profile.attachItems = items;
+  }
+}
 
 export const MIN_HOURLY_RATE = 15;
 export const MIN_FIT_SCORE = 7;

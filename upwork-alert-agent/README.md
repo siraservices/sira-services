@@ -133,15 +133,30 @@ alerted, as is anything older than 30 minutes when first seen.
 
 ## Changing settings
 
-Edit `supabase/functions/_shared/profile.ts`, then redeploy both functions:
+**Prices and the attach list: no redeploy.** They are read on every run from
+the `profile` row of the `upwork_agent_state` table. Edit the row in the
+Supabase table editor, or in the SQL editor:
 
-- `ATTACH_ITEMS`: your portfolio projects, certificates and past Upwork jobs.
-  The model picks one to attach and may only cite projects from this list.
-  **Fill this in with your real items before going live.**
-- `PRICES`, `KEYWORDS`, `EXCLUSIONS`, `MIN_HOURLY_RATE`, `MIN_FIT_SCORE`,
-  `MAX_EMAIL_AGE_MINUTES`, `PROPOSAL_OPENER`.
+```sql
+update public.upwork_agent_state
+set value = jsonb_set(value, '{prices}', to_jsonb(E'- Ad hoc / hourly work: $32.50/hr\n- One workflow: $1,500 fixed'::text))
+where key = 'profile';
+```
 
-The drafting rules are in `supabase/functions/_shared/draft.ts`.
+`attach_items` is a list of your portfolio projects, certificates and past
+Upwork jobs. Each has `id`, `kind` (`portfolio`, `certificate` or `past_job`),
+`title`, `summary`, `tags` and an optional `video_url`. The model picks one to
+attach and may only cite projects from this list. When the cited project has a
+`video_url`, the letter ends with `Build video: <link>`. With no saved row, the
+defaults in `supabase/functions/_shared/profile.ts` apply.
+
+**Everything else: edit and redeploy both functions.** `KEYWORDS`,
+`EXCLUSIONS`, `MIN_HOURLY_RATE`, `MIN_FIT_SCORE`, `MAX_EMAIL_AGE_MINUTES` and
+`PROPOSAL_OPENER` are in `supabase/functions/_shared/profile.ts`. The drafting
+rules are in `supabase/functions/_shared/draft.ts`.
+
+`upwork-check` is a read-only health check: it confirms each secret is set and
+that Gmail, DeepSeek and Telegram accept it. It sends and stores nothing.
 
 ## Dry run and tests
 

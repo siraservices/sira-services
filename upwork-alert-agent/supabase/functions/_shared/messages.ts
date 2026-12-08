@@ -1,13 +1,13 @@
 // Builds the text of each Telegram message. Kept free of network code so the
 // dry run prints exactly what the bot would send.
 import type { ParsedJob } from "./parse.ts";
-import { ATTACH_ITEMS } from "./profile.ts";
+import { profile } from "./profile.ts";
 
 export const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 export function attachLabel(id: string | null): string {
-  const item = ATTACH_ITEMS.find((i) => i.id === id);
+  const item = profile.attachItems.find((i) => i.id === id);
   return item ? `${item.title} (${item.kind.replace("_", " ")})` : "none chosen";
 }
 

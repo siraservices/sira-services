@@ -136,3 +136,23 @@ describe("startOfDayET", () => {
     expect(startOfDayET(new Date("2026-07-02T03:30:00Z")).toISOString()).toBe("2026-07-01T04:00:00.000Z");
   });
 });
+
+describe("applyProfile", () => {
+  it("overlays saved prices and attach items and ignores malformed input", async () => {
+    const { applyProfile, profile } = await import("../supabase/functions/_shared/profile.ts");
+    const before = { ...profile };
+    applyProfile(null);
+    applyProfile({ prices: "", attach_items: [{ id: 1 }] });
+    expect(profile).toEqual(before);
+    applyProfile({
+      prices: "- Hourly: $1/hr",
+      attach_items: [{ id: "x", title: "T", summary: "S", video_url: "https://example.com/v" }, { id: "y", title: "T2", summary: "S2", video_url: "javascript:1" }],
+    });
+    expect(profile.prices).toBe("- Hourly: $1/hr");
+    expect(profile.attachItems).toEqual([
+      { id: "x", kind: "portfolio", title: "T", summary: "S", tags: [], video_url: "https://example.com/v" },
+      { id: "y", kind: "portfolio", title: "T2", summary: "S2", tags: [] },
+    ]);
+    Object.assign(profile, before);
+  });
+});

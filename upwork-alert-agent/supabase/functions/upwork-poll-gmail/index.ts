@@ -5,7 +5,7 @@ import { screenJob } from "../_shared/filter.ts";
 import { Gmail } from "../_shared/gmail.ts";
 import { draftButtons, summaryMessage } from "../_shared/messages.ts";
 import { parseAlertEmail } from "../_shared/parse.ts";
-import { DEFAULT_DAILY_CAP, MAX_EMAIL_AGE_MINUTES, MIN_FIT_SCORE } from "../_shared/profile.ts";
+import { applyProfile, DEFAULT_DAILY_CAP, MAX_EMAIL_AGE_MINUTES, MIN_FIT_SCORE } from "../_shared/profile.ts";
 import { Store } from "../_shared/store.ts";
 import { smsPing, Telegram } from "../_shared/telegram.ts";
 
@@ -44,6 +44,7 @@ Deno.serve(async (req) => {
 
 async function run(store: Store) {
   if (await store.isPaused()) return { paused: true };
+  applyProfile(await store.profile());
 
   const gmail = new Gmail({
     clientId: need("GOOGLE_CLIENT_ID"),

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { ParsedJob } from "./parse.ts";
-import { ATTACH_ITEMS, PRICES, PROPOSAL_OPENER } from "./profile.ts";
+import { profile, PROPOSAL_OPENER } from "./profile.ts";
 
 /** DeepSeek connection settings (OpenAI-compatible chat completions API). */
 export interface Llm {
@@ -10,7 +10,8 @@ export interface Llm {
 }
 export const DEFAULT_MODEL = "deepseek-v4-pro";
 
-const SYSTEM = `
+// Built per call so it reflects the saved profile (prices, attach list).
+const systemPrompt = () => `
 You work for Julio, who runs Sira (sira.services), an AI automation agency. He builds Claude and LLM integrations, AI agents, MCP servers, n8n automations, voice AI and computer vision systems for clients, and wins work on Upwork.
 
 Julio reads every proposal you draft on his phone and submits it himself, often within minutes of the job being posted. Speed matters, so the draft must be close to ready, and it must sound like a busy expert wrote it to this one client.
@@ -29,37 +30,38 @@ Disqualify (set disqualified to true and say why) when the job is AI model train
 - Then, in this order: their problem in one line; the build plan in 3 short numbered steps; one relevant past project; a price; one question for them.
 - The past project must come from the attach list below. Describe it only with facts given there. If the list has nothing relevant, pick the closest item and say plainly how it relates; never invent a project, client or result.
 - Price from Julio's standard prices, choosing the one that matches the job's shape:
-${PRICES}
+${profile.prices}
 - Write as Julio in the first person. Plain words, short sentences, no hype, no filler openers or sign-off pleasantries.
+- Last line: if the past project you cite has a video link in the attach list, end the letter with exactly "Build video: " followed by that link, on its own line, after the question. If it has no video link, add no link. Never invent, shorten or alter a link. The link does not count toward the word limit.
 - Never claim the letter was written without AI. Never mention a PE license or any credential not in the attach list.
 
 ## Attach list
 Pick the single best item for Julio to attach, by id, with a one-line reason.
-${ATTACH_ITEMS.map((i) => `- id: ${i.id} | ${i.kind} | ${i.title} | ${i.summary} | tags: ${i.tags.join(", ")}`).join("\n")}
+${profile.attachItems.map((i) => `- id: ${i.id} | ${i.kind} | ${i.title} | ${i.summary} | tags: ${i.tags.join(", ")} | video: ${i.video_url ?? "none"}`).join("\n")}
 `.trim();
 
-const attachIds = ATTACH_ITEMS.map((i) => i.id) as [string, ...string[]];
+const attachIds = () => profile.attachItems.map((i) => i.id) as [string, ...string[]];
 
-const AssessmentSchema = z.object({
+const assessmentSchema = () => z.object({
   score: z.number().int().describe("Fit score from 1 to 10"),
   score_reason: z.string().describe("One short sentence explaining the score"),
   disqualified: z.boolean(),
   disqualified_reason: z.string().describe("Empty when not disqualified"),
-  attach_id: z.enum(attachIds),
+  attach_id: z.enum(attachIds()),
   attach_reason: z.string().describe("One line on why this item fits"),
   draft: z.string().describe("The proposal. Empty string when disqualified or the score is below 7."),
 });
-export type Assessment = z.infer<typeof AssessmentSchema>;
+export type Assessment = z.infer<ReturnType<typeof assessmentSchema>>;
 
-const RedraftSchema = z.object({
+const redraftSchema = () => z.object({
   kind: z
     .enum(["instruction", "job_post", "own_rewrite"])
     .describe("What Julio's message was: an edit instruction, the pasted full job post, or his own finished rewrite"),
-  attach_id: z.enum(attachIds),
+  attach_id: z.enum(attachIds()),
   attach_reason: z.string(),
   draft: z.string(),
 });
-export type Redraft = z.infer<typeof RedraftSchema>;
+export type Redraft = z.infer<ReturnType<typeof redraftSchema>>;
 
 export function describeJob(job: ParsedJob): string {
   const c = job.client;
@@ -82,7 +84,7 @@ export function describeJob(job: ParsedJob): string {
 }
 
 async function ask<T extends z.ZodType>(llm: Llm, schema: T, userContent: string): Promise<z.infer<T>> {
-  const system = `${SYSTEM}
+  const system = `${systemPrompt()}
 
 ## Output format
 Reply with one JSON object and nothing else. It must match this JSON schema:
@@ -125,7 +127,7 @@ ${JSON.stringify(z.toJSONSchema(schema))}`;
 export function assessJob(llm: Llm, job: ParsedJob): Promise<Assessment> {
   return ask(
     llm,
-    AssessmentSchema,
+    assessmentSchema(),
     `New Upwork job alert. Score it, and if it scores 7 or more and is not disqualified, draft the proposal.\n\n${describeJob(job)}`,
   );
 }
@@ -137,7 +139,7 @@ export function redraft(
 ): Promise<Redraft> {
   return ask(
     llm,
-    RedraftSchema,
+    redraftSchema(),
     [
       "Julio replied to a draft proposal. Work out which kind of reply it is:",
       "- An edit instruction: apply it to the current draft and change nothing he did not ask about.",

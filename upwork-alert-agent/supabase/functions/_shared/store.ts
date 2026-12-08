@@ -47,6 +47,13 @@ export class Store {
     return data as string;
   }
 
+  /** Saved prices and attach list, or null when none has been saved. */
+  async profile(): Promise<unknown> {
+    const { data, error } = await this.db.from("upwork_agent_state").select("value").eq("key", "profile").maybeSingle();
+    if (error) throw error;
+    return data?.value ?? null;
+  }
+
   async isPaused(): Promise<boolean> {
     const { data, error } = await this.db.from("upwork_agent_state").select("value").eq("key", "paused").maybeSingle();
     if (error) throw error;

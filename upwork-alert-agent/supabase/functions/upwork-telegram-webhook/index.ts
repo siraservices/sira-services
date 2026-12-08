@@ -2,7 +2,7 @@
 // drafts and messages Julio; it never contacts Upwork.
 import { DEFAULT_MODEL, redraft } from "../_shared/draft.ts";
 import { approvedMessage, attachLabel, draftButtons, esc } from "../_shared/messages.ts";
-import { DEFAULT_DAILY_CAP } from "../_shared/profile.ts";
+import { applyProfile, DEFAULT_DAILY_CAP } from "../_shared/profile.ts";
 import { type JobRow, Store } from "../_shared/store.ts";
 import { Telegram } from "../_shared/telegram.ts";
 
@@ -21,6 +21,7 @@ Deno.serve(async (req) => {
   if (req.headers.get("x-telegram-bot-api-secret-token") !== (await store.secret("upwork_webhook_secret"))) {
     return new Response("forbidden", { status: 403 });
   }
+  applyProfile(await store.profile());
   const update = await req.json();
   // Answer Telegram at once and finish the work in the background, so a slow
   // redraft never triggers a webhook retry.
