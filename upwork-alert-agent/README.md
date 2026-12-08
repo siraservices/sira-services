@@ -1,7 +1,7 @@
 # Upwork fast job alert agent
 
 Reads Upwork's own "New job alert" emails from Gmail every minute, screens and
-scores each job, drafts a proposal with Claude, and sends it to a Telegram bot
+scores each job, drafts a proposal with the DeepSeek API, and sends it to a Telegram bot
 where you approve it, modify it or skip it. You then paste and submit on Upwork
 yourself.
 
@@ -16,7 +16,7 @@ pg_cron (every minute)
   -> poll-gmail function
        Gmail (read-only): new "New job alert" emails
        parse -> dedupe -> keyword + exclusion screen -> daily cap
-       Claude: fit score 1-10, draft, item to attach     (keeps 7 and up)
+       DeepSeek: fit score 1-10, draft, item to attach   (keeps 7 and up)
        Telegram: summary message, then the draft with [Approve] [Modify] [Skip]
 
 Telegram -> telegram-webhook function
@@ -67,7 +67,7 @@ Nothing here is live until you finish step 7 and send `/resume`.
 4. **Secrets.** Pick two long random strings for `CRON_SECRET` and
    `TELEGRAM_WEBHOOK_SECRET`, then set everything from `.env.example`:
    ```bash
-   supabase secrets set ANTHROPIC_API_KEY=... GOOGLE_CLIENT_ID=... GOOGLE_CLIENT_SECRET=... GOOGLE_REFRESH_TOKEN=... TELEGRAM_BOT_TOKEN=... TELEGRAM_WEBHOOK_SECRET=... CRON_SECRET=... DAILY_ALERT_CAP=12
+   supabase secrets set DEEPSEEK_API_KEY=... GOOGLE_CLIENT_ID=... GOOGLE_CLIENT_SECRET=... GOOGLE_REFRESH_TOKEN=... TELEGRAM_BOT_TOKEN=... TELEGRAM_WEBHOOK_SECRET=... CRON_SECRET=... DAILY_ALERT_CAP=12
    ```
 5. **Deploy and connect the bot.**
    ```bash
@@ -104,8 +104,8 @@ Nothing here is live until you finish step 7 and send `/resume`.
 
 | Variable | Required | Purpose |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | yes | Claude API key |
-| `CLAUDE_MODEL` | no | Defaults to `claude-opus-5-5` |
+| `DEEPSEEK_API_KEY` | yes | DeepSeek API key. The account needs a balance |
+| `LLM_MODEL` | no | Defaults to `deepseek-v4-pro`. `deepseek-flash` is the cheaper, faster model |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` | yes | Read-only Gmail access |
 | `TELEGRAM_BOT_TOKEN` | yes | Bot token from BotFather |
 | `TELEGRAM_CHAT_ID` | yes | The only chat the bot talks to |
@@ -134,7 +134,7 @@ alerted, as is anything older than 30 minutes when first seen.
 Edit `supabase/functions/_shared/profile.ts`, then redeploy both functions:
 
 - `ATTACH_ITEMS`: your portfolio projects, certificates and past Upwork jobs.
-  Claude picks one to attach and may only cite projects from this list.
+  The model picks one to attach and may only cite projects from this list.
   **Fill this in with your real items before going live.**
 - `PRICES`, `KEYWORDS`, `EXCLUSIONS`, `MIN_HOURLY_RATE`, `MIN_FIT_SCORE`,
   `MAX_EMAIL_AGE_MINUTES`, `PROPOSAL_OPENER`.
@@ -153,7 +153,7 @@ npm test
 npm run dry-run -- --no-llm
 ```
 ```bash
-ANTHROPIC_API_KEY=... npm run dry-run
+DEEPSEEK_API_KEY=... npm run dry-run
 ```
 
 The dry run pushes the saved real alert emails in `fixtures/alerts.json`
@@ -164,13 +164,13 @@ sends nothing and stores nothing.
 
 | Item | Cost |
 |---|---|
-| Claude API | About $0.03 to $0.05 per job that reaches Claude, and per Modify. At roughly 10 to 15 scored jobs and a handful of edits a day on `claude-opus-5-5`, about $10 to $25 a month. `CLAUDE_MODEL=claude-sonnet-5-5` roughly halves it |
+| DeepSeek API | Not measured yet. Each scored job or Modify is one call of roughly 1,500 input tokens plus the reply; expect 10 to 15 scored jobs and a handful of edits a day. The dry run prints token counts per call, so multiply by DeepSeek's current price list |
 | Supabase | Free plan covers it (about 43,000 function calls a month) |
 | Telegram, Gmail API | Free |
 | Twilio SMS ping (optional) | About 1 cent per alert, plus your number's monthly fee |
 
 Jobs dropped by the keyword screen, the exclusions or the daily cap never reach
-Claude and cost nothing.
+the model and cost nothing.
 
 ## Known limits
 

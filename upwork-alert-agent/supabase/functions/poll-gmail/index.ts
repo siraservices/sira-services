@@ -1,7 +1,6 @@
 // Runs every minute (pg_cron). Reads new Upwork alert emails, screens and
-// scores them, and sends keepers to Telegram. It never contacts Upwork.
-import Anthropic from "@anthropic-ai/sdk";
-import { assessJob } from "../_shared/draft.ts";
+// scores them (DeepSeek), and sends keepers to Telegram. It never contacts Upwork.
+import { assessJob, DEFAULT_MODEL } from "../_shared/draft.ts";
 import { screenJob } from "../_shared/filter.ts";
 import { Gmail } from "../_shared/gmail.ts";
 import { draftButtons, summaryMessage } from "../_shared/messages.ts";
@@ -39,8 +38,7 @@ async function run() {
     refreshToken: need("GOOGLE_REFRESH_TOKEN"),
   });
   const telegram = new Telegram(need("TELEGRAM_BOT_TOKEN"), need("TELEGRAM_CHAT_ID"));
-  const claude = new Anthropic({ apiKey: need("ANTHROPIC_API_KEY") });
-  const model = env("CLAUDE_MODEL") || "claude-opus-5-5";
+  const llm = { apiKey: need("DEEPSEEK_API_KEY"), model: env("LLM_MODEL") || DEFAULT_MODEL };
   const cap = Number(env("DAILY_ALERT_CAP")) || DEFAULT_DAILY_CAP;
 
   const ids = await gmail.listAlertIds();
@@ -91,7 +89,7 @@ async function run() {
       continue;
     }
     try {
-      const a = await assessJob(claude, model, job);
+      const a = await assessJob(llm, job);
       const scored = { score: a.score, score_reason: a.score_reason };
       if (a.disqualified) {
         await store.update(job.jobId, { ...scored, status: "filtered", status_reason: a.disqualified_reason });

@@ -5,14 +5,14 @@ export interface AttachItem {
   id: string;
   kind: "portfolio" | "certificate" | "past_job";
   title: string;
-  /** One or two lines: what it was, the stack, the result. Claude only knows what is written here. */
+  /** One or two lines: what it was, the stack, the result. The model only knows what is written here. */
   summary: string;
   tags: string[];
 }
 
 /**
- * Items Claude may recommend attaching and cite as the "one relevant past
- * project". Claude never invents items outside this list.
+ * Items the model may recommend attaching and cite as the "one relevant past
+ * project". It is told never to invent items outside this list.
  *
  * TODO(Julio): replace or extend this with your real Upwork portfolio
  * projects, certificates and past Upwork jobs. Only the first entry was taken
@@ -53,7 +53,7 @@ export const KEYWORDS: RegExp[] = [
   /\bcomputer[\s-]vision\b/i,
 ];
 
-/** Any match drops the job before Claude is called. */
+/** Any match drops the job before the model is called. */
 export const EXCLUSIONS: { reason: string; pattern: RegExp }[] = [
   {
     reason: "AI training / data labeling work",

@@ -1,7 +1,6 @@
 // Receives button taps and replies from the Telegram bot. It only ever edits
 // drafts and messages Julio; it never contacts Upwork.
-import Anthropic from "@anthropic-ai/sdk";
-import { redraft } from "../_shared/draft.ts";
+import { DEFAULT_MODEL, redraft } from "../_shared/draft.ts";
 import { approvedMessage, attachLabel, draftButtons, esc } from "../_shared/messages.ts";
 import { DEFAULT_DAILY_CAP } from "../_shared/profile.ts";
 import { type JobRow, Store } from "../_shared/store.ts";
@@ -107,8 +106,8 @@ async function onReply(text: string, replyTo: number | undefined, telegram: Tele
     return telegram.send("There is no open draft to change. Reply to a draft message, or wait for the next alert.");
   }
   await telegram.typing();
-  const claude = new Anthropic({ apiKey: need("ANTHROPIC_API_KEY") });
-  const result = await redraft(claude, env("CLAUDE_MODEL") || "claude-opus-5-5", {
+  const llm = { apiKey: need("DEEPSEEK_API_KEY"), model: env("LLM_MODEL") || DEFAULT_MODEL };
+  const result = await redraft(llm, {
     job: row.job,
     fullPost: row.full_post,
     currentDraft: row.draft,

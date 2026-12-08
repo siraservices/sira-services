@@ -1,10 +1,14 @@
-import Anthropic from "@anthropic-ai/sdk";
-import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
 import type { ParsedJob } from "./parse.ts";
 import { ATTACH_ITEMS, PRICES, PROPOSAL_OPENER } from "./profile.ts";
 
-const FALLBACK_BETA = "server-side-fallback-2026-07-01";
+/** DeepSeek connection settings (OpenAI-compatible chat completions API). */
+export interface Llm {
+  apiKey: string;
+  model: string;
+  baseUrl?: string;
+}
+export const DEFAULT_MODEL = "deepseek-v4-pro";
 
 const SYSTEM = `
 You work for Julio, who runs Sira (sira.services), an AI automation agency. He builds Claude and LLM integrations, AI agents, MCP servers, n8n automations, voice AI and computer vision systems for clients, and wins work on Upwork.
@@ -77,36 +81,50 @@ export function describeJob(job: ParsedJob): string {
   ].join("\n");
 }
 
-async function ask<T extends z.ZodType>(
-  client: Anthropic,
-  model: string,
-  schema: T,
-  userContent: string,
-): Promise<z.infer<T>> {
-  const response = await client.beta.messages.parse({
-    model,
-    max_tokens: 16000,
-    betas: [FALLBACK_BETA],
-    fallbacks: "default",
-    system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }],
-    messages: [{ role: "user", content: userContent }],
-    output_config: { format: betaZodOutputFormat(schema) },
-  });
-  console.log("claude usage", { model: response.model, input: response.usage.input_tokens, output: response.usage.output_tokens });
-  if (response.stop_reason === "refusal") {
-    throw new Error(`Claude declined the request (${response.stop_details?.category ?? "no category"})`);
+async function ask<T extends z.ZodType>(llm: Llm, schema: T, userContent: string): Promise<z.infer<T>> {
+  const system = `${SYSTEM}
+
+## Output format
+Reply with one JSON object and nothing else. It must match this JSON schema:
+${JSON.stringify(z.toJSONSchema(schema))}`;
+
+  let lastError = "";
+  // One retry: JSON mode guarantees valid JSON but not that it matches the schema.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const res = await fetch(`${llm.baseUrl ?? "https://api.deepseek.com"}/chat/completions`, {
+      method: "POST",
+      headers: { authorization: `Bearer ${llm.apiKey}`, "content-type": "application/json" },
+      body: JSON.stringify({
+        model: llm.model,
+        max_tokens: 8000,
+        response_format: { type: "json_object" },
+        messages: [
+          { role: "system", content: system },
+          { role: "user", content: userContent },
+          ...(lastError
+            ? [{ role: "user", content: `Your last reply was rejected: ${lastError}. Send the corrected JSON object.` }]
+            : []),
+        ],
+      }),
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(`DeepSeek ${res.status}: ${json?.error?.message ?? "request failed"}`);
+    console.log("llm usage", { model: json.model, input: json.usage?.prompt_tokens, output: json.usage?.completion_tokens });
+    const choice = json.choices?.[0];
+    if (choice?.finish_reason === "length") throw new Error("DeepSeek reply was cut off (max_tokens)");
+    try {
+      return schema.parse(JSON.parse(choice?.message?.content ?? ""));
+    } catch (err) {
+      lastError = err instanceof z.ZodError ? z.prettifyError(err) : String(err);
+    }
   }
-  if (!response.parsed_output) {
-    throw new Error(`Claude returned no parsable output (stop_reason: ${response.stop_reason})`);
-  }
-  return response.parsed_output;
+  throw new Error(`DeepSeek reply did not match the expected format: ${lastError}`);
 }
 
 /** Scores the job and, when it is a keeper, drafts the proposal in the same call. */
-export function assessJob(client: Anthropic, model: string, job: ParsedJob): Promise<Assessment> {
+export function assessJob(llm: Llm, job: ParsedJob): Promise<Assessment> {
   return ask(
-    client,
-    model,
+    llm,
     AssessmentSchema,
     `New Upwork job alert. Score it, and if it scores 7 or more and is not disqualified, draft the proposal.\n\n${describeJob(job)}`,
   );
@@ -114,13 +132,11 @@ export function assessJob(client: Anthropic, model: string, job: ParsedJob): Pro
 
 /** Revises a draft from Julio's reply: an edit instruction, the full job post, or his own rewrite. */
 export function redraft(
-  client: Anthropic,
-  model: string,
+  llm: Llm,
   input: { job: ParsedJob; fullPost: string | null; currentDraft: string; message: string },
 ): Promise<Redraft> {
   return ask(
-    client,
-    model,
+    llm,
     RedraftSchema,
     [
       "Julio replied to a draft proposal. Work out which kind of reply it is:",

@@ -3,7 +3,7 @@ import { EXCLUSIONS, KEYWORDS, MIN_HOURLY_RATE } from "./profile.ts";
 
 export type FilterResult = { keep: true } | { keep: false; reason: string };
 
-/** Cheap rule-based screen that runs before any Claude call. */
+/** Cheap rule-based screen that runs before any model call. */
 export function screenJob(job: ParsedJob): FilterResult {
   const haystack = [job.title, job.teaser, job.skills.join(", ")].join("\n");
 
