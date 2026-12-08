@@ -44,4 +44,3 @@ export function track(event: string, params: Record<string, string> = {}) {
   const w = typeof window !== "undefined" ? (window as unknown as { gtag?: (...a: unknown[]) => void }) : undefined;
   w?.gtag?.("event", event, params);
 }
-
