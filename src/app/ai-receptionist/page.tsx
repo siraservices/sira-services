@@ -16,6 +16,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/ui/motion";
 import { SectionHeading, btn } from "@/components/ui/section-heading";
 import { ReceptionistLeadForm } from "./ReceptionistLeadForm";
+import { DemoCallLink } from "./DemoCallLink";
 
 export const metadata: Metadata = buildMetadata({
   title: "AI Receptionist for Small Businesses",
@@ -111,10 +112,10 @@ export default function AiReceptionistPage() {
             description="Sira picks up the calls you miss, books the appointment on your calendar and texts you the details. We set it up for you in 48 hours. First month free."
           />
           <div data-reveal className="mt-9 flex flex-wrap gap-3">
-            <a href={DEMO_PHONE_TEL} className={btn.primary}>
+            <DemoCallLink href={DEMO_PHONE_TEL} className={btn.primary}>
               <Phone className="h-4 w-4" strokeWidth={2.4} />
               Call the demo: {DEMO_PHONE_DISPLAY}
-            </a>
+            </DemoCallLink>
             <a href="#get-started" className={btn.secondary}>
               Start my free month
             </a>
@@ -276,10 +277,10 @@ export default function AiReceptionistPage() {
               </span>
             </h2>
             <div className="flex flex-wrap gap-3">
-              <a href={DEMO_PHONE_TEL} className={btn.primary}>
+              <DemoCallLink href={DEMO_PHONE_TEL} className={btn.primary}>
                 <Phone className="h-4 w-4" strokeWidth={2.4} />
                 Call {DEMO_PHONE_DISPLAY}
-              </a>
+              </DemoCallLink>
               <a href="#get-started" className={btn.secondary}>
                 Start my free month
               </a>
