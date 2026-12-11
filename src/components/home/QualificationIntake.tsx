@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { computeTier } from "../../../convex/qualification";
 import { BOOKING_URL } from "@/lib/seo";
+import { trackOpenAILead } from "@/lib/openai-pixel";
 
 const STEPS = [
   {
@@ -186,6 +187,7 @@ export function QualificationIntake({
       });
       setSubmittedTier(computeTier(answers.budget, answers.timeline, answers.projectMaturity));
       setDirection(1);
+      trackOpenAILead();
       setStep(STEPS.length + 1);
     } catch {
       setError("Something went wrong. Please try again.");

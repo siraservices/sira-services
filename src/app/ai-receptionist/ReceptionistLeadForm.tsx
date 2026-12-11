@@ -8,6 +8,7 @@ import { BOOKING_URL } from "@/lib/seo";
 import { Field, inputClass } from "@/components/ui/field";
 import { btn } from "@/components/ui/section-heading";
 import { BUSINESS_TYPES, INITIAL, buildMessage, track, validate, type Errors, type FormState } from "./form-logic";
+import { trackOpenAILead } from "@/lib/openai-pixel";
 
 export function ReceptionistLeadForm() {
   const submitLead = useMutation(api.leads.submit);
@@ -37,6 +38,7 @@ export function ReceptionistLeadForm() {
         serviceInterest: "AI receptionist",
       });
       track("generate_lead", { form: "ai_receptionist" });
+      trackOpenAILead();
       setSubmitted(true);
     } catch (err) {
       console.error("Error submitting AI receptionist form:", err);

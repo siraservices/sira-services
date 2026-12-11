@@ -13,6 +13,7 @@ import { AuthKitProvider } from "@workos-inc/authkit-nextjs/components";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { SITE_URL, DEFAULT_OG_IMAGE, organizationJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
+import { OpenAIPixel } from "@/components/OpenAIPixel";
 import { SiteBackdrop } from "@/components/SiteBackdrop";
 import { AUTH_ENABLED } from "@/lib/auth-config";
 
@@ -102,6 +103,7 @@ export default function RootLayout({
         <JsonLd data={organizationJsonLd()} />
         <div className="noise-overlay" aria-hidden="true" />
         <SiteBackdrop />
+        <OpenAIPixel />
         {AUTH_ENABLED ? <AuthKitProvider>{shell}</AuthKitProvider> : shell}
         <script async src="https://webchat.instantly.ai/widget/loader.js" data-widget-id="wc_7hj3Ygwo4QNnrs4Mib79ws"></script>
       </body>

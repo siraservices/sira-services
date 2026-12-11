@@ -10,6 +10,7 @@ import { Reveal } from "@/components/ui/motion";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Field, inputClass } from "@/components/ui/field";
 import { SERVICE_OPTIONS, BUDGET_OPTIONS } from "@/components/home/ConversionSection";
+import { trackOpenAILead } from "@/lib/openai-pixel";
 
 export function ContactForm() {
   const submitLead = useMutation(api.leads.submit);
@@ -41,6 +42,7 @@ export function ContactForm() {
         event_category: "engagement",
         event_label: "contact_page",
       });
+      trackOpenAILead();
       setSubmitted(true);
     } catch (error) {
       console.error("Error submitting form:", error);

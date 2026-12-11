@@ -11,6 +11,7 @@ import { BOOKING_URL, CONTACT_EMAIL } from "@/lib/seo";
 import { Reveal } from "@/components/ui/motion";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Field, inputClass } from "@/components/ui/field";
+import { trackOpenAILead } from "@/lib/openai-pixel";
 
 export const SERVICE_OPTIONS = [
   "Machine Learning Development",
@@ -70,6 +71,7 @@ export function ConversionSection() {
         source: "homepage",
       });
       reset();
+      trackOpenAILead();
       setSubmitted(true);
     } catch {
       setError("Something went wrong. Please try again.");

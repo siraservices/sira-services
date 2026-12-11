@@ -8,6 +8,7 @@ import { BOOKING_URL } from "@/lib/seo";
 import { Field, inputClass } from "@/components/ui/field";
 import { btn } from "@/components/ui/section-heading";
 import { ACCOUNT_RANGES, INITIAL, PLATFORMS, buildMessage, track, validate, type Errors, type FormState } from "./form-logic";
+import { trackOpenAILead } from "@/lib/openai-pixel";
 
 export function SocialLeadForm() {
   const submitLead = useMutation(api.leads.submit);
@@ -40,6 +41,7 @@ export function SocialLeadForm() {
         serviceInterest: "Multi-account social",
       });
       track("generate_lead", { form: "multi_account_social" });
+      trackOpenAILead();
       setSubmitted(true);
     } catch (err) {
       console.error("Error submitting multi-account social form:", err);
