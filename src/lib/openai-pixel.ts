@@ -1,7 +1,6 @@
 /**
  * OpenAI (ChatGPT Ads) Measurement Pixel helpers.
- * The base code is loaded by <OpenAIPixel /> in the root layout when
- * NEXT_PUBLIC_OPENAI_PIXEL_ID is set. Every call here is a no-op otherwise.
+ * The base code is loaded by <OpenAIPixel /> in the root layout.
  */
 type Oaiq = (...args: unknown[]) => void;
 
