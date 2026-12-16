@@ -5,6 +5,7 @@ import { api } from "../../../../convex/_generated/api";
 import { convexServer } from "@/lib/convexServer";
 import { DEFAULT_OG_IMAGE, SITE_URL, articleJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
+import { seoDescription, seoTitle } from "@/lib/seoText";
 import { CaseStudyContent } from "./CaseStudyContent";
 
 const getCaseStudy = cache((slug: string) =>
@@ -33,9 +34,10 @@ export async function generateMetadata({
       };
     }
 
-    // Keep titles under ~60 chars; the client name lives in the description/page.
-    const title = cs.title;
-    const description = cs.description;
+    // Search titles/descriptions are kept within snippet limits (see seoText).
+    const seo = seoTitle(cs.title, path);
+    const title = seo.text;
+    const description = seoDescription(cs.description, path);
 
     // Use the case study's own cover for link previews when it has one.
     // Covers are 1600x1000; site-relative paths are made absolute for crawlers.
@@ -51,7 +53,7 @@ export async function generateMetadata({
       : DEFAULT_OG_IMAGE;
 
     return {
-      title,
+      title: seo.metadata,
       description,
       alternates: { canonical: path },
       openGraph: {

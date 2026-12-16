@@ -59,7 +59,7 @@ export function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="eyebrow text-white/50">Services</h4>
+            <h2 className="eyebrow text-white/50">Services</h2>
             <ul className="mt-5 space-y-3">
               {services.map((s) => (
                 <li key={s.slug}>
@@ -76,7 +76,7 @@ export function Footer() {
 
           {/* Company */}
           <div>
-            <h4 className="eyebrow text-white/50">Company</h4>
+            <h2 className="eyebrow text-white/50">Company</h2>
             <ul className="mt-5 space-y-3">
               {companyLinks.map((link) => (
                 <li key={link.href}>
@@ -93,7 +93,7 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="eyebrow text-white/50">Contact</h4>
+            <h2 className="eyebrow text-white/50">Contact</h2>
             <ul className="mt-5 space-y-3 text-sm text-white/70">
               <li>
                 <a

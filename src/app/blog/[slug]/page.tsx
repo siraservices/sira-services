@@ -10,6 +10,7 @@ import {
   breadcrumbJsonLd,
 } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
+import { seoDescription, seoTitle } from "@/lib/seoText";
 import { BlogPostContent } from "./BlogPostContent";
 
 // One Convex round-trip per request, shared by generateMetadata and the page.
@@ -39,18 +40,19 @@ export async function generateMetadata({
       };
     }
 
-    const description = post.excerpt;
+    const description = seoDescription(post.excerpt, path);
+    const title = seoTitle(post.title, path);
     const publishedTime = post.publishedAt
       ? new Date(post.publishedAt).toISOString()
       : undefined;
 
     return {
-      title: post.title,
+      title: title.metadata,
       description,
       alternates: { canonical: path },
       openGraph: {
         type: "article",
-        title: post.title,
+        title: title.text,
         description,
         url: path,
         siteName: "SIRA",
@@ -62,7 +64,7 @@ export async function generateMetadata({
       },
       twitter: {
         card: "summary_large_image",
-        title: post.title,
+        title: title.text,
         description,
         images: [DEFAULT_OG_IMAGE.url],
       },
