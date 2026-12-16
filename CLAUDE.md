@@ -9,7 +9,7 @@ Sira Services is a freelancing/consulting website built with **Next.js 14** (App
 - **Framework:** Next.js 14 (App Router, `src/app/`)
 - **Backend/Database:** Convex (`convex/`)
 - **Auth:** WorkOS AuthKit (`@workos-inc/authkit-nextjs`)
-- **Styling:** Tailwind CSS 3 — design system v2 (racing-green primary `#0B4A2F`, rust accent `#C2410C`, deep `#0F1419`; Plus Jakarta Sans / Cormorant Garamond italic / Inter / JetBrains Mono). Tokens in `tailwind.config.ts`, utilities (`.glass*`, `.magnetic-btn`, `.eyebrow`, `.noise-overlay`) in `globals.css`, shared heading + button styles in `src/components/ui/section-heading.tsx`, scroll reveals in `src/components/ui/motion.tsx`
+- **Styling:** Tailwind CSS 3 — design system v2 (terracotta primary `#C15D3B` on warm paper `#F5F2EB`, deep `#201F1D`; Plus Jakarta Sans / Cormorant Garamond italic / Inter / JetBrains Mono). Tokens in `tailwind.config.ts`, utilities (`.glass*`, `.magnetic-btn`, `.eyebrow`, `.noise-overlay`) in `globals.css`, shared heading + button styles in `src/components/ui/section-heading.tsx`, scroll reveals in `src/components/ui/motion.tsx`
 - **Language:** TypeScript (strict mode)
 - **Forms:** react-hook-form
 - **Icons:** lucide-react
@@ -19,12 +19,11 @@ Sira Services is a freelancing/consulting website built with **Next.js 14** (App
 ```
 src/
   app/              # Next.js App Router pages
-    about/          # About page
     admin/          # Admin dashboard (leads, posts)
     auth/           # Auth route handler
     blog/           # Blog listing + [slug] detail
     contact/        # Contact form
-    services/       # Services page
+    services/       # Offer families (/services) + [slug] offer pages, data in src/lib/services.ts
     signin/         # Sign in page
     signup/         # Sign up page
     actions/auth.ts # Server actions for auth

@@ -6,7 +6,7 @@ import { services } from "@/lib/services";
 type ChangeFrequency = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
 
 export interface SiteUrl {
-  /** Root-relative path, e.g. "/about". */
+  /** Root-relative path, e.g. "/services". */
   path: string;
   /** Human-readable label for the HTML sitemap. */
   label: string;
@@ -22,8 +22,7 @@ export interface SiteSection {
 
 const companyUrls: SiteUrl[] = [
   { path: "/", label: "Home", changeFrequency: "monthly", priority: 1.0 },
-  { path: "/about", label: "About", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/services", label: "Services", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/services", label: "Services", changeFrequency: "monthly", priority: 0.9 },
   { path: "/contact", label: "Contact", changeFrequency: "monthly", priority: 0.8 },
   { path: "/clips", label: "Free Sira Clips toolkit", changeFrequency: "monthly", priority: 0.8 },
   { path: "/mobile-mechanics", label: "Phone answering for mobile mechanics", changeFrequency: "monthly", priority: 0.7 },

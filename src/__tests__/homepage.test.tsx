@@ -102,6 +102,11 @@ jest.mock("lucide-react", () => ({
   Brain: () => <span>Brain</span>,
   Cog: () => <span>Cog</span>,
   Globe: () => <span>Globe</span>,
+  ArrowDown: () => <span>ArrowDown</span>,
+  Building2: () => <span>Building2</span>,
+  ClipboardCheck: () => <span>ClipboardCheck</span>,
+  Filter: () => <span>Filter</span>,
+  PhoneForwarded: () => <span>PhoneForwarded</span>,
 }));
 
 // Mock convex/react for ConversionSection
@@ -147,13 +152,15 @@ describe("Homepage", () => {
   // SRVC-01: the services grid renders every service line from lib/services.
   // Service titles also appear as <select> options in the ConversionSection
   // form, so scope to the card headings to avoid ambiguity.
-  it("SRVC-01: renders all 5 service card titles", () => {
+  it("SRVC-01: renders all 7 open offer card titles", () => {
     for (const title of [
-      "Machine Learning Development",
-      "Computer Vision Solutions",
+      "Custom Company Models",
       "AI Process Automation",
-      "AI Integration & Agent Orchestration",
-      "Websites & Maintenance",
+      "Managed Agent Fleet",
+      "Websites and Maintenance",
+      "AI Audit",
+      "Lead-Leak Teardown",
+      "Follow-up Department",
     ]) {
       expect(screen.getByRole("heading", { name: title })).toBeInTheDocument();
     }
@@ -163,7 +170,8 @@ describe("Homepage", () => {
   it("SRVC-02: service cards link to their detail pages", () => {
     const links = screen.getAllByRole("link").map((l) => l.getAttribute("href"));
     expect(links).toContain("/services/websites-and-maintenance");
-    expect(links).toContain("/services/computer-vision-solutions");
+    expect(links).toContain("/services/ai-audit");
+    expect(links).not.toContain("/services/computer-vision-solutions");
   });
 
   // PRUF-01: Jesse Batt testimonial

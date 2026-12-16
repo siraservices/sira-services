@@ -8,6 +8,7 @@ import { WorkSection } from "@/components/home/WorkSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { CtaBanner } from "@/components/home/CtaBanner";
 import { ConversionSection } from "@/components/home/ConversionSection";
+import { FounderBlock } from "@/components/FounderBlock";
 import { ScrollTriggerRefresh } from "@/components/ui/motion";
 import { buildMetadata } from "@/lib/seo";
 
@@ -33,6 +34,9 @@ export default function Home() {
       <ServicesSection />
       <WorkSection />
       <TestimonialsSection />
+      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
+        <FounderBlock id="about" />
+      </div>
       <CtaBanner />
       <ConversionSection />
     </div>

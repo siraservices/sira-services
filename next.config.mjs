@@ -1,8 +1,16 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async redirects() {
-    // Old case-study slugs (still linked from cached pages) -> live slugs.
     return [
+      // /about was folded into the founder block on /services.
+      { source: "/about", destination: "/services#founder", permanent: true },
+      // Computer vision is now part of Custom Company Models.
+      {
+        source: "/services/computer-vision-solutions",
+        destination: "/services/machine-learning-development",
+        permanent: true,
+      },
+      // Old case-study slugs (still linked from cached pages) -> live slugs.
       {
         source: "/case-studies/rowhome-magazine",
         destination: "/case-studies/rowhome-magazine-website-rebuild",

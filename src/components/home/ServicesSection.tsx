@@ -5,7 +5,7 @@ import { Reveal } from "@/components/ui/motion";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { BOOKING_URL } from "@/lib/seo";
 
-/** Dark services grid: every service line, one tile each, from lib/services. */
+/** Dark services grid: every open offer, one tile each, from lib/services. */
 export function ServicesSection() {
   return (
     <section id="what-we-build" className="bg-deep px-6 py-24 text-white sm:px-10 sm:py-32 lg:px-16 lg:py-36">
@@ -16,7 +16,7 @@ export function ServicesSection() {
             eyebrow="What SIRA builds"
             title="From a first prototype"
             flourish="to a system your team runs."
-            description="Five service lines, one engineer-led team. Pick the one that matches the problem, or book a call and we'll tell you which fits."
+            description={`${services.length} offers open now, one engineer-led team. Pick the one that matches the problem, or book a call and we'll tell you which fits.`}
           />
           <Link
             data-reveal
@@ -50,13 +50,13 @@ export function ServicesSection() {
             </Link>
           ))}
 
-          {/* 6th tile: CTA */}
+          {/* Last tile: CTA. Spans two columns on desktop so 7 offers + CTA fill the grid. */}
           <a
             data-reveal
             href={BOOKING_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative flex flex-col justify-between border-b border-primary/60 bg-primary px-6 py-7 text-white transition-colors duration-300 hover:bg-primary-dark sm:px-7 sm:py-8"
+            className="group relative flex flex-col justify-between gap-8 border-b border-primary/60 bg-primary px-6 py-7 text-white transition-colors duration-300 hover:bg-primary-dark sm:px-7 sm:py-8 lg:col-span-2"
           >
             <p className="eyebrow text-white/70">╱ Not sure which</p>
             <div>

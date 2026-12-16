@@ -1,4 +1,151 @@
-import { Brain, Eye, Cog, Network, Globe, type LucideIcon } from "lucide-react";
+import {
+  Brain,
+  ClipboardCheck,
+  Cog,
+  Filter,
+  Globe,
+  Network,
+  PhoneForwarded,
+  type LucideIcon,
+} from "lucide-react";
+
+export type FamilySlug = "strategy" | "agents" | "knowledge" | "revenue" | "build";
+
+export interface Family {
+  slug: FamilySlug;
+  /** Two-digit display number, e.g. "01". */
+  number: string;
+  title: string;
+  description: string;
+}
+
+/** The five groups every offer belongs to, in display order. */
+export const families: Family[] = [
+  {
+    slug: "strategy",
+    number: "01",
+    title: "Strategy and enablement",
+    description:
+      "Work out where AI pays off, then give your team the skills and the owner to follow through.",
+  },
+  {
+    slug: "agents",
+    number: "02",
+    title: "Agents",
+    description:
+      "AI agents that do real work in your systems, run and secured like any other part of the business.",
+  },
+  {
+    slug: "knowledge",
+    number: "03",
+    title: "Knowledge and models",
+    description:
+      "Your company's own knowledge and data, turned into something people and AI tools can rely on.",
+  },
+  {
+    slug: "revenue",
+    number: "04",
+    title: "Revenue",
+    description:
+      "Find where leads and sales slip away, then put follow-up, outreach and content on a system.",
+  },
+  {
+    slug: "build",
+    number: "05",
+    title: "Build",
+    description:
+      "Software, automations and websites built to a clear scope and kept running after launch.",
+  },
+];
+
+export function getFamily(slug: FamilySlug): Family {
+  return families.find((f) => f.slug === slug)!;
+}
+
+/**
+ * An offer on the 2027 roadmap that is not open yet. Listed on /services
+ * without a detail page; move it into `services` once it has a defined scope.
+ */
+export interface PlannedOffer {
+  title: string;
+  family: FamilySlug;
+  description: string;
+}
+
+export const plannedOffers: PlannedOffer[] = [
+  {
+    title: "Fractional AI Operators",
+    family: "strategy",
+    description: "Ongoing AI leadership and hands-on build capacity, without a full-time hire.",
+  },
+  {
+    title: "AI Training",
+    family: "strategy",
+    description: "Role-based sessions that get a team using AI in real work, safely.",
+  },
+  {
+    title: "Personal AI Stack",
+    family: "strategy",
+    description: "A configured set of AI tools and workflows matched to one person's role.",
+  },
+  {
+    title: "IT for Agents",
+    family: "agents",
+    description: "Access, secrets and security controls for the agents you already run.",
+  },
+  {
+    title: "Company Brain",
+    family: "knowledge",
+    description: "A maintained knowledge system your staff and AI tools can both draw on.",
+  },
+  {
+    title: "AI Outbound",
+    family: "revenue",
+    description:
+      "Targeted outbound research and follow-up, with a person reviewing before anything sends.",
+  },
+  {
+    title: "AEO, SEO and Paid Ads",
+    family: "revenue",
+    description: "Search, AI-answer and paid visibility run as one measured programme.",
+  },
+  {
+    title: "Revenue Pilots",
+    family: "revenue",
+    description:
+      "A time-boxed, paid experiment that tests a new offer or channel before you commit.",
+  },
+  {
+    title: "Content Factory",
+    family: "revenue",
+    description: "Your expertise turned into approved content on a steady schedule.",
+  },
+  {
+    title: "Software Factory",
+    family: "build",
+    description: "A repeatable path from a validated request to working software.",
+  },
+  {
+    title: "Reverse Engineering Legacy Tools",
+    family: "build",
+    description: "Undocumented legacy software mapped, documented and given a safe path forward.",
+  },
+];
+
+export interface ServiceCard {
+  title: string;
+  body: string;
+}
+
+export interface ServiceProof {
+  /** Mono label above the title, e.g. "Related work". */
+  label: string;
+  title: string;
+  href: string;
+  cta: string;
+  image?: string;
+  imageAlt?: string;
+}
 
 export interface ServiceSection {
   heading: string;
@@ -12,6 +159,22 @@ export interface ServiceFaq {
 
 export interface Service {
   slug: string;
+  family: FamilySlug;
+  /** Two-sentence direct answer under the H1: what this is and who it is for. */
+  answer: string;
+  /** "Who it is for": situations that make someone buy. */
+  audience: string[];
+  /** At-a-glance strip. */
+  format: string;
+  outcome: string;
+  /** Shown as the price line. Leave unset until a real price exists. */
+  price?: string;
+  /** Deliverable cards. When unset the page lists `features` instead. */
+  deliverables?: ServiceCard[];
+  /** Offer-specific steps. When unset the page shows the standard four-step process. */
+  steps?: ServiceCard[];
+  /** A case study or live page that backs the offer up. */
+  proof?: ServiceProof;
   icon: LucideIcon;
   title: string;
   /** <title> for the detail page, aligned to the page's primary search keyword. */
@@ -22,11 +185,11 @@ export interface Service {
   faqs: ServiceFaq[];
   /** One-line summary used on the services listing cards. */
   shortDescription: string;
-  /** Mono eyebrow shown above the title on cards and the detail page. */
+  /** Short mono label shown on the home page tiles. */
   eyebrow: string;
-  /** Cover image (a real case-study cover) shown on the listing and detail page. */
-  image: string;
-  imageAlt: string;
+  /** Share image (a real case-study cover). Falls back to the site default. */
+  image?: string;
+  imageAlt?: string;
   /** SEO meta description for the detail page. */
   metaDescription: string;
   keywords: string[];
@@ -39,8 +202,26 @@ export interface Service {
 export const services: Service[] = [
   {
     slug: "machine-learning-development",
+    family: "knowledge",
+    answer:
+      "A custom company model is a machine learning or computer vision model trained on your own data to make one defined decision, such as a forecast, a classification or a visual check. It is for businesses where a general AI tool keeps missing the cases that matter most.",
+    audience: [
+      "A general-purpose AI tool gets your everyday cases right and your costly edge cases wrong.",
+      "You have years of historical data and no model learning from it.",
+      "A decision made by hand thousands of times a month could be made consistently by a model.",
+    ],
+    format: "Discovery, build and deployment",
+    outcome: "A model running in production",
+    proof: {
+      label: "Related work",
+      title: "AI-generated image detection for insurance claims",
+      href: "/case-studies/ai-generated-image-detection-insurance-claims",
+      cta: "Read the case study",
+      image: "/images/case-studies/ai-generated-image-detection-insurance-claims.jpg",
+      imageAlt: "AI-generated image detection: a claim photo scored 87% likely AI-generated",
+    },
     icon: Brain,
-    title: "Machine Learning Development",
+    title: "Custom Company Models",
     seoTitle: "Custom AI Development & ML Consulting Services",
     h1: "Custom AI development and machine learning consulting",
     faqs: [
@@ -61,11 +242,11 @@ export const services: Service[] = [
         a: "Both. Some clients want a working model; others want a written assessment of whether ML is worth it for a problem before they invest. Either starts with a free 30-minute call.",
       },
     ],
-    eyebrow: "01 · Models",
+    eyebrow: "Knowledge and models",
     image: "/images/case-studies/ai-generated-image-detection-insurance-claims.jpg",
     imageAlt: "AI-generated image detection: a claim photo scored 87% likely AI-generated",
     shortDescription:
-      "Custom ML models designed for your specific business challenges — from data analysis to production deployment.",
+      "A model built on your data for one defined decision, deployed and monitored in production.",
     metaDescription:
       "Custom AI development and ML consulting: predictive models, classification, recommendations and NLP built on your data and deployed to production.",
     keywords: [
@@ -110,79 +291,25 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "computer-vision-solutions",
-    icon: Eye,
-    title: "Computer Vision Solutions",
-    seoTitle: "Computer Vision Development Services",
-    h1: "Computer vision development services",
-    faqs: [
-      {
-        q: "What kinds of computer vision projects do you take on?",
-        a: "Object detection and tracking, image classification, visual quality inspection, document and receipt processing, AI-generated image detection, and real-time video analytics.",
-      },
-      {
-        q: "Do you need my own images to train the model?",
-        a: "Yes. Models trained on stock imagery fail on real lighting, angles and defects. We train and evaluate on images from your environment, and help plan collection and labeling if you don't have them yet.",
-      },
-      {
-        q: "Can it run on-site or at the edge?",
-        a: "Yes. We deploy to the cloud or to edge hardware on the line or in the warehouse when latency or connectivity rules out a round-trip to the cloud.",
-      },
-      {
-        q: "What happens when the model isn't sure?",
-        a: "Every prediction carries a confidence score. High-confidence results flow through automatically and uncertain ones go to a person, so errors are caught where they are most likely.",
-      },
-    ],
-    eyebrow: "02 · Vision",
-    image: "/images/case-studies/real-time-poker-computer-vision.jpg",
-    imageAlt: "Real-time poker capture pipeline running at 66.95 FPS with 14.4 ms latency",
-    shortDescription:
-      "Visual AI systems that see, understand, and analyze images and video for automation and insight.",
-    metaDescription:
-      "Computer vision development services: object detection, visual inspection, document processing and video analytics, trained on your own images and deployed.",
-    keywords: [
-      "computer vision development services",
-      "computer vision development",
-      "custom computer vision software development",
-      "object detection",
-      "visual inspection AI",
-      "video analytics",
-    ],
-    intro:
-      "An enormous share of business-critical information arrives as images and video — products on a line, documents in a queue, footage from a camera. Computer vision turns that visual data into structured signals your systems can act on. We build vision systems that detect, classify, and analyze at speeds and consistency no human inspector can sustain.",
-    sections: [
-      {
-        heading: "Seeing What Matters, Reliably",
-        body: [
-          "Human visual inspection is powerful but fragile. Attention drifts, fatigue sets in, and consistency erodes over the course of a shift. Computer vision systems apply the same standard to the first item and the ten-thousandth. That reliability is the entire point: for quality control, safety monitoring, or high-volume processing, consistency is worth more than occasional brilliance.",
-          "We train models on your actual visual data — your products, your defects, your conditions — because a system trained on stock imagery fails the moment it meets your real-world lighting, angles, and edge cases. The goal is a system that holds up on the messy inputs of production, not one that only shines on a clean test set.",
-        ],
-      },
-      {
-        heading: "From Detection to Decision",
-        body: [
-          "Detecting an object or reading a label is only the first step. A useful vision system connects what it sees to a decision: flag this part as defective, route this document to accounts payable, alert an operator to this event. We design the full path from pixels to action, including the confidence thresholds that decide when the system acts automatically and when it escalates to a person.",
-          "That confidence-based routing is what makes vision practical at scale. High-certainty cases flow through automatically; ambiguous ones get human review. You capture the labor savings on the easy majority while keeping a safety net exactly where errors are most likely — and you raise the automation threshold as the system earns trust.",
-        ],
-      },
-      {
-        heading: "Deployed Where the Work Happens",
-        body: [
-          "Vision systems often need to run close to the action — on a production line, in a warehouse, at the edge — where latency and connectivity constraints rule out round-trips to the cloud. We deploy on the hardware that fits your environment, from cloud inference to edge devices delivering sub-second results on the factory floor.",
-          "Common applications include object detection and tracking, image classification, visual quality inspection, document and receipt processing, and video analytics. Whatever the surface, the discipline is the same: train on real data, wire in human review where it counts, and monitor accuracy over time so performance holds as conditions change.",
-        ],
-      },
-    ],
-    features: [
-      "Object detection and tracking",
-      "Image classification",
-      "Visual quality inspection",
-      "Document and receipt processing",
-      "Video analytics and edge deployment",
-    ],
-  },
-  {
     slug: "ai-process-automation",
+    family: "build",
+    answer:
+      "AI process automation uses AI to read documents and email, extract and check the data, and move it into the systems you already run. It is for teams where repetitive back-office work eats hours every week.",
+    audience: [
+      "Invoices, forms or emails arrive in many layouts and someone retypes them by hand.",
+      "A shared inbox needs a person to read, sort and route every message.",
+      "The same report is rebuilt from the same sources every week.",
+    ],
+    format: "One workflow at a time",
+    outcome: "An automation inside your tools",
+    proof: {
+      label: "Related work",
+      title: "AI email classification for an industrial manufacturer",
+      href: "/case-studies/ai-email-classification-industrial-manufacturer",
+      cta: "Read the case study",
+      image: "/images/case-studies/ai-email-classification-industrial-manufacturer.jpg",
+      imageAlt: "Inbound emails classified by Claude into 10 business categories with confidence scores",
+    },
     icon: Cog,
     title: "AI Process Automation",
     seoTitle: "AI Document Processing & Business Process Automation",
@@ -205,11 +332,11 @@ export const services: Service[] = [
         a: "Most tools with an API or export, including ERPs, CRMs, ticketing systems, email, Google Workspace and databases.",
       },
     ],
-    eyebrow: "03 · Automation",
+    eyebrow: "Build",
     image: "/images/case-studies/ai-email-classification-industrial-manufacturer.jpg",
     imageAlt: "Inbound emails classified by Claude into 10 business categories with confidence scores",
     shortDescription:
-      "Intelligent automation that reduces manual work, improves accuracy, and scales your operations.",
+      "Documents, email and repetitive back-office work handled by AI inside the tools you already use.",
     metaDescription:
       "AI document processing and business process automation: invoice and data extraction, email triage and workflow automation that plugs into your systems.",
     keywords: [
@@ -256,8 +383,18 @@ export const services: Service[] = [
   },
   {
     slug: "ai-agent-orchestration",
+    family: "agents",
+    answer:
+      "A managed agent fleet is a set of AI agents designed, deployed and looked after for you, each with a defined job, limited access and a full activity log. It is for teams that want agents doing real work without building an agent operations function of their own.",
+    audience: [
+      "You have tried an agent on one task and want it running reliably every day.",
+      "Several agents or automations exist and nobody owns their access, cost or failures.",
+      "A workflow spans several tools and still needs a person to carry work between them.",
+    ],
+    format: "Setup, then ongoing management",
+    outcome: "Agents you can see and control",
     icon: Network,
-    title: "AI Integration & Agent Orchestration",
+    title: "Managed Agent Fleet",
     seoTitle: "AI Agent Development & Orchestration",
     h1: "AI agent development and orchestration",
     faqs: [
@@ -274,11 +411,11 @@ export const services: Service[] = [
         a: "With one high-volume workflow that has a clear definition of done. We prove it on real work, then widen the agent's autonomy as it earns trust.",
       },
     ],
-    eyebrow: "04 · Agents",
+    eyebrow: "Agents",
     image: "/images/case-studies/ai-agent-orchestration.jpg",
     imageAlt: "A coordinated set of AI agents handing work between an inbox, a CRM and a human reviewer",
     shortDescription:
-      "Coordinated AI agent systems that handle complex, end-to-end workflows — giving lean teams enterprise-grade operational power.",
+      "Your AI agents deployed, monitored and maintained, with clear controls over what each one can do.",
     metaDescription:
       "AI agent development for business: multi-agent systems that run end-to-end workflows with approval gates and logging, integrated with the tools your team uses.",
     keywords: [
@@ -323,8 +460,26 @@ export const services: Service[] = [
   },
   {
     slug: "websites-and-maintenance",
+    family: "build",
+    answer:
+      "SIRA designs and builds small business websites on Shopify, WordPress or custom Next.js, then keeps them updated on a monthly care plan. It is for owners who want a site that looks like their business and does not need their attention every week.",
+    audience: [
+      "Your site looks dated or breaks on phones, where most customers arrive.",
+      "Menu, price or schedule changes pile up because nobody has time to make them.",
+      "A platform or theme update broke something and there is no one to call.",
+    ],
+    format: "Build, then monthly care plan",
+    outcome: "A site that stays current",
+    proof: {
+      label: "Related work",
+      title: "A direct-booking website for a Siesta Key vacation rental",
+      href: "/case-studies/jorge-siesta-key-vacation-rental",
+      cta: "Read the case study",
+      image: "/images/case-studies/jorge-siesta-key.jpg",
+      imageAlt: "A direct-booking vacation rental website shown on desktop and phone",
+    },
     icon: Globe,
-    title: "Websites & Maintenance",
+    title: "Websites and Maintenance",
     seoTitle: "Small Business Website Design & Maintenance",
     h1: "Small business website design and maintenance",
     faqs: [
@@ -341,7 +496,7 @@ export const services: Service[] = [
         a: "Yes. SIRA is based in the Charlotte, NC area and works with small businesses locally and remotely across the US.",
       },
     ],
-    eyebrow: "05 · Web",
+    eyebrow: "Build",
     image: "/images/case-studies/jorge-siesta-key.jpg",
     imageAlt: "A direct-booking vacation rental website shown on desktop and phone",
     shortDescription:
@@ -388,8 +543,351 @@ export const services: Service[] = [
       "Mobile-first checks on checkout, speed and links",
     ],
   },
+  {
+    slug: "ai-audit",
+    family: "strategy",
+    icon: ClipboardCheck,
+    title: "AI Audit",
+    seoTitle: "AI Audit for Small & Midsize Businesses",
+    h1: "AI audit for small and midsize businesses",
+    eyebrow: "Strategy and enablement",
+    answer:
+      "An AI audit is a fixed-scope review of how your business runs, ending in a ranked list of the places AI will save or earn the most. It is for owners and leaders who know AI matters but are not sure where to start.",
+    audience: [
+      "Your team is trying AI tools on their own and nobody can say what is working.",
+      "You have been quoted for an AI project and want an independent read before you spend.",
+      "Manual work is eating hours every week and you want to know which of it AI can take over.",
+    ],
+    format: "Fixed-scope assessment",
+    outcome: "A written, ranked roadmap",
+    deliverables: [
+      {
+        title: "Ranked opportunities",
+        body: "Every place AI could help, ordered by expected value and effort.",
+      },
+      {
+        title: "Risk and data review",
+        body: "What data each idea needs, and the privacy and accuracy risks to plan for.",
+      },
+      {
+        title: "Build or buy call",
+        body: "For each idea, whether an off-the-shelf tool does the job or it needs a custom build.",
+      },
+      {
+        title: "Next steps",
+        body: "A first project you could start right away, with scope and success measures.",
+      },
+    ],
+    steps: [
+      {
+        title: "Listen",
+        body: "Short interviews with the people who do the work, and a look at the tools and data they use.",
+      },
+      {
+        title: "Assess",
+        body: "Each workflow scored for value, effort and risk, and checked against what tools already exist.",
+      },
+      {
+        title: "Report",
+        body: "The written roadmap, walked through on a call, yours to act on with or without SIRA.",
+      },
+    ],
+    proof: {
+      label: "Related work",
+      title: "AI email classification for an industrial manufacturer",
+      href: "/case-studies/ai-email-classification-industrial-manufacturer",
+      cta: "Read the case study",
+      image: "/images/case-studies/ai-email-classification-industrial-manufacturer.jpg",
+      imageAlt: "Inbound emails classified by Claude into 10 business categories with confidence scores",
+    },
+    faqs: [
+      {
+        q: "What is an AI audit?",
+        a: "A structured review of your workflows, tools and data that ends in a written list of where AI is worth using, in priority order, and where it is not.",
+      },
+      {
+        q: "How much does an AI audit cost?",
+        a: "The price depends on how many teams and workflows are in scope, so it is quoted after a free 30-minute call. You get a fixed price before any work starts.",
+      },
+      {
+        q: "What do you need from us to start?",
+        a: "Time with the people who do the work, and a screenshare or read access to the tools and documents they use. Nothing has to be installed or integrated.",
+      },
+      {
+        q: "Do we have to hire SIRA to build what you recommend?",
+        a: "No. The roadmap is written so any capable team can act on it, including your own. Where an off-the-shelf tool is the right answer, the report says so.",
+      },
+      {
+        q: "Is our data safe during the audit?",
+        a: "The audit works from interviews, screenshares and samples you choose to share. It does not need production credentials, and we can sign an NDA before starting.",
+      },
+    ],
+    shortDescription:
+      "A ranked list of where AI will save or earn the most in your business, with risks and next steps.",
+    metaDescription:
+      "AI audit for small and midsize businesses: a fixed-scope review that ranks where AI will save or earn the most, with risks, build-or-buy calls and next steps.",
+    keywords: [
+      "ai audit",
+      "ai audit for small business",
+      "ai readiness assessment",
+      "ai opportunity assessment",
+      "ai consulting for small business",
+      "ai roadmap",
+    ],
+    intro:
+      "Most businesses do not have an AI problem. They have a prioritisation problem: a dozen places AI might help, a few vendors pitching tools, and no clear way to tell which idea is worth doing first. An AI audit answers that question in writing.",
+    sections: [
+      {
+        heading: "What the audit looks at",
+        body: [
+          "The audit follows the work, not the technology. We look at where time goes each week, where errors and delays come from, what data already exists, and which decisions are made the same way over and over. Those are the places AI tends to pay off.",
+          "Each candidate is then checked against three questions. Is the data there to support it? Does a tool already exist that does this well enough? And what happens when the AI is wrong? An idea that fails those checks is listed with the reason, so nobody has to rediscover it later.",
+        ],
+      },
+      {
+        heading: "An engineer's read, not a sales pitch",
+        body: [
+          "The audit is led by a licensed Professional Engineer who also builds these systems, so the estimates of effort and risk come from delivery experience. If the right answer is a subscription you can buy this afternoon, or to leave a process alone, that is what the report recommends.",
+        ],
+      },
+    ],
+    features: [
+      "Interviews with the people who do the work",
+      "Workflow, tool and data review",
+      "Ranked list of AI opportunities",
+      "Build-or-buy recommendation for each",
+      "Written roadmap and walkthrough call",
+    ],
+  },
+  {
+    slug: "lead-leak-teardown",
+    family: "revenue",
+    icon: Filter,
+    title: "Lead-Leak Teardown",
+    seoTitle: "Lead-Leak Teardown: Lead Follow-Up & Sales Funnel Audit",
+    h1: "Lead-leak teardown: find where your leads are getting lost",
+    eyebrow: "Revenue",
+    answer:
+      "A lead-leak teardown is a fixed-scope review of what happens to a lead between first contact and a booked job or closed sale. It is for businesses that get enquiries but suspect too many of them go unanswered, get a slow reply or are never followed up.",
+    audience: [
+      "Calls and form fills come in, and you cannot say how many turned into work.",
+      "Leads wait hours or days for a first reply, or get one reply and nothing after.",
+      "You are paying for ads or SEO and want to stop losing the leads they produce.",
+    ],
+    format: "Fixed-scope diagnostic",
+    outcome: "A ranked list of leaks to fix",
+    deliverables: [
+      {
+        title: "Lead path map",
+        body: "Every way a lead reaches you, and what happens to it at each step.",
+      },
+      {
+        title: "Response check",
+        body: "How quickly and how consistently new enquiries get a first reply.",
+      },
+      {
+        title: "Ranked leak list",
+        body: "Each place leads drop out, ordered by how much it is likely costing you.",
+      },
+      {
+        title: "Fix plan",
+        body: "What to change first, what can be automated, and what needs a person.",
+      },
+    ],
+    steps: [
+      {
+        title: "Trace",
+        body: "We walk the path of a lead through your phone, forms, inbox and CRM with you.",
+      },
+      {
+        title: "Test",
+        body: "We check recent enquiries to see how each was handled and where it stopped.",
+      },
+      {
+        title: "Report",
+        body: "A written findings report and a call to agree what to fix first.",
+      },
+    ],
+    proof: {
+      label: "See the fix in action",
+      title: "An AI receptionist that answers the phone and books the job",
+      href: "/ai-receptionist",
+      cta: "See the AI receptionist",
+    },
+    faqs: [
+      {
+        q: "What is a lead leak?",
+        a: "Any point where a potential customer contacts you and the conversation stops for a reason other than them saying no: a missed call, a slow reply, a quote that was never chased, a form that went to an unread inbox.",
+      },
+      {
+        q: "What do you need access to?",
+        a: "A walkthrough of how leads arrive and who handles them, plus a look at recent enquiries in whatever you use to track them, whether that is a CRM, an inbox or a spreadsheet.",
+      },
+      {
+        q: "How much does a lead-leak teardown cost?",
+        a: "It is a fixed-scope engagement quoted after a free 30-minute call, once we know how many lead sources and people are involved.",
+      },
+      {
+        q: "Do you fix the leaks as well?",
+        a: "The teardown is the diagnosis. Many of the fixes are things your team can do right away. Where automation makes sense, the Follow-up Department offer covers building and running it.",
+      },
+    ],
+    shortDescription:
+      "A fixed-scope review of your funnel that shows where leads are lost and what to fix first.",
+    metaDescription:
+      "Lead-leak teardown: a fixed-scope review of your lead handling that shows where enquiries are lost to missed calls, slow replies and no follow-up, and what to fix first.",
+    keywords: [
+      "lead follow up audit",
+      "sales funnel audit",
+      "lead leakage",
+      "lead response time",
+      "why am i losing leads",
+      "lead management audit",
+    ],
+    intro:
+      "Getting more leads is expensive. Keeping the ones you already get is usually cheaper, and most businesses have never looked closely at where theirs go. The teardown does that looking for you.",
+    sections: [
+      {
+        heading: "Where leads usually go missing",
+        body: [
+          "Leads are rarely lost in one dramatic place. They go missing in small gaps: a call that rings out after hours, a web form that lands in an inbox nobody checks on weekends, a quote sent with no reminder to chase it, an old enquiry nobody thought to contact again.",
+          "The teardown checks each of those gaps against what actually happened to your recent enquiries, so the findings describe your business and not a generic checklist.",
+        ],
+      },
+    ],
+    features: [
+      "Map of every lead source and handoff",
+      "Review of recent enquiries and outcomes",
+      "First-response time and consistency check",
+      "Ranked list of leaks",
+      "Written fix plan and review call",
+    ],
+  },
+  {
+    slug: "lead-follow-up-automation",
+    family: "revenue",
+    icon: PhoneForwarded,
+    title: "Follow-up Department",
+    seoTitle: "Lead Follow-Up Automation & Lead Reactivation",
+    h1: "Lead follow-up automation and dormant lead reactivation",
+    eyebrow: "Revenue",
+    answer:
+      "The Follow-up Department is a done-for-you system that replies to new leads straight away and keeps following up until they book, buy or say no. It is for businesses whose team is too busy doing the work to chase every enquiry, and it also works through old leads that went quiet.",
+    audience: [
+      "New enquiries wait because everyone is on a job, with a customer or off the clock.",
+      "Quotes go out and nobody has time to chase the ones that did not reply.",
+      "A list of old leads and past customers sits untouched in your CRM or inbox.",
+    ],
+    format: "Setup, then ongoing management",
+    outcome: "Every lead followed up",
+    deliverables: [
+      {
+        title: "Fast first reply",
+        body: "New enquiries are answered when they arrive, including outside working hours.",
+      },
+      {
+        title: "Follow-up sequences",
+        body: "Planned follow-ups that continue until the lead books, buys or declines.",
+      },
+      {
+        title: "Old-lead reactivation",
+        body: "Dormant leads and past customers contacted again with a reason to reply.",
+      },
+      {
+        title: "Handoff and reporting",
+        body: "Ready-to-talk leads passed to your team, with a regular report on what happened.",
+      },
+    ],
+    steps: [
+      {
+        title: "Map",
+        body: "We agree which leads are covered, what gets said, and when a person takes over.",
+      },
+      {
+        title: "Build",
+        body: "The follow-up system is set up on your channels and tested on real enquiries.",
+      },
+      {
+        title: "Run",
+        body: "It runs day to day while we monitor it, adjust the messaging and report back.",
+      },
+    ],
+    proof: {
+      label: "See it in action",
+      title: "An AI receptionist that answers the phone and books the job",
+      href: "/ai-receptionist",
+      cta: "See the AI receptionist",
+    },
+    faqs: [
+      {
+        q: "What is lead follow-up automation?",
+        a: "Software that replies to a new enquiry as soon as it arrives and continues with planned follow-ups, so no lead depends on someone remembering to chase it.",
+      },
+      {
+        q: "What is lead reactivation?",
+        a: "Contacting leads and past customers who went quiet, with a relevant reason to reply. It turns a list you already own into conversations without paying to acquire new leads.",
+      },
+      {
+        q: "Will it sound like a robot to my customers?",
+        a: "The messages are written in your business's voice and approved by you before anything is sent. Anything the system is unsure about is passed to a person.",
+      },
+      {
+        q: "Does it replace my sales or office staff?",
+        a: "No. It covers the first reply and the chasing, and hands over to your team once a lead is ready to talk or book.",
+      },
+      {
+        q: "How much does it cost?",
+        a: "It depends on lead volume and the channels covered, so it is quoted after a free 30-minute call.",
+      },
+    ],
+    shortDescription:
+      "Every lead answered and followed up on time, including the old ones that went quiet.",
+    metaDescription:
+      "Lead follow-up automation and reactivation: new enquiries answered straight away, planned follow-ups until they book, and dormant leads contacted again.",
+    keywords: [
+      "lead follow up automation",
+      "lead reactivation",
+      "database reactivation",
+      "speed to lead",
+      "automated lead follow up",
+      "ai lead follow up",
+    ],
+    intro:
+      "Most leads are not lost to a competitor. They are lost to silence: nobody replied quickly, or nobody replied a second time. The Follow-up Department makes the reply and the chasing someone's job, every time.",
+    sections: [
+      {
+        heading: "Why follow-up is the first thing to slip",
+        body: [
+          "In a small business the people who could follow up are the same people doing the work. When it is busy, chasing a quote from last Tuesday loses to the customer standing in front of you. That is reasonable, and it is also where revenue goes missing.",
+          "Handing the first reply and the chasing to a system removes that trade-off. Your team keeps doing the work, and leads still hear back.",
+        ],
+      },
+      {
+        heading: "A person stays in control",
+        body: [
+          "You approve what gets said and to whom before the system goes live. It hands over to a person when a lead asks for one, when it is unsure, or when the lead is ready to book. Leads who say no are left alone.",
+        ],
+      },
+    ],
+    features: [
+      "Fast first reply to new enquiries",
+      "Planned follow-up until a clear yes or no",
+      "Reactivation of dormant leads",
+      "Handoff to your team when a lead is ready",
+      "Monitoring, tuning and regular reporting",
+    ],
+  },
 ];
 
 export function getService(slug: string): Service | undefined {
   return services.find((s) => s.slug === slug);
+}
+
+/** Launched offers in a family, in listing order. */
+export function getServicesByFamily(family: FamilySlug): Service[] {
+  return services.filter((s) => s.family === family);
+}
+
+export function getPlannedByFamily(family: FamilySlug): PlannedOffer[] {
+  return plannedOffers.filter((o) => o.family === family);
 }

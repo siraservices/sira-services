@@ -6,7 +6,7 @@ import { services } from "@/lib/services";
 
 const companyLinks = [
   { href: "/case-studies", label: "Case studies" },
-  { href: "/about", label: "About" },
+  { href: "/services#founder", label: "About the founder" },
   { href: "/blog", label: "Blog" },
   { href: "/clips", label: "Free clip toolkit" },
   { href: "/contact", label: "Contact" },
