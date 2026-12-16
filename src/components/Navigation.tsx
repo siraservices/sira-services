@@ -219,7 +219,7 @@ export function Navigation({ authEnabled = true }: { authEnabled?: boolean }) {
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 pt-4 border-t border-text-muted/20 animate-fade-in">
+          <div className="md:hidden mt-4 max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain pb-4 pt-4 border-t border-text-muted/20 animate-fade-in">
             <div className="space-y-1">
               {navLinks.map((link) => (
                 <Link

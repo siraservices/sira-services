@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export interface FamilyTab {
   slug: string;
@@ -14,6 +14,7 @@ export interface FamilyTab {
  */
 export function FamilySwitcher({ tabs, summary }: { tabs: FamilyTab[]; summary: string }) {
   const [active, setActive] = useState(tabs[0]?.slug);
+  const listRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
     const sections = tabs
@@ -34,13 +35,22 @@ export function FamilySwitcher({ tabs, summary }: { tabs: FamilyTab[]; summary: 
     return () => obs.disconnect();
   }, [tabs]);
 
+  // On narrow screens the tabs scroll sideways; keep the current one in view.
+  useEffect(() => {
+    const list = listRef.current;
+    const link = list?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!list || !link) return;
+    const left = link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2;
+    list.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+  }, [active]);
+
   return (
     <nav
       aria-label="Offer families"
       className="sticky top-[68px] z-40 border-y border-divider bg-paper/95 backdrop-blur-md"
     >
       <div className="mx-auto flex max-w-7xl items-center gap-6 px-6 sm:px-10 lg:px-16">
-        <ul className="-mx-2 flex flex-1 gap-1 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <ul ref={listRef} className="relative -mx-2 flex flex-1 gap-1 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {tabs.map((tab) => {
             const current = tab.slug === active;
             return (
