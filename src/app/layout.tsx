@@ -1,10 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Plus_Jakarta_Sans,
-  Cormorant_Garamond,
-  Inter,
-  JetBrains_Mono,
-} from "next/font/google";
+import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ConvexClientProvider } from "@/components/ConvexClientProvider";
 import { Navigation } from "@/components/Navigation";
@@ -14,24 +9,13 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import { SITE_URL, DEFAULT_OG_IMAGE, organizationJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { OpenAIPixel } from "@/components/OpenAIPixel";
-import { SiteBackdrop } from "@/components/SiteBackdrop";
 import { AUTH_ENABLED } from "@/lib/auth-config";
 
-/* Type roles: display = Plus Jakarta Sans (headings, numbers, brand);
-   serif italic = Cormorant Garamond (second hero line, flourishes);
-   body = Inter; mono = JetBrains Mono (eyebrows, labels, status). */
-const display = Plus_Jakarta_Sans({
+/* Type roles: display = Space Grotesk; body = Inter; mono = JetBrains Mono. */
+const display = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-display",
-  display: "swap",
-});
-
-const serif = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
   display: "swap",
 });
 
@@ -97,12 +81,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${serif.variable} ${body.variable} ${mono.variable}`}
+      className={`${display.variable} ${body.variable} ${mono.variable}`}
     >
       <body className="font-body antialiased bg-background text-text-body">
         <JsonLd data={organizationJsonLd()} />
-        <div className="noise-overlay" aria-hidden="true" />
-        <SiteBackdrop />
         <OpenAIPixel />
         {AUTH_ENABLED ? <AuthKitProvider>{shell}</AuthKitProvider> : shell}
         <script async src="https://webchat.instantly.ai/widget/loader.js" data-widget-id="wc_7hj3Ygwo4QNnrs4Mib79ws"></script>

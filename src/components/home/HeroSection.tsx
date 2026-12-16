@@ -1,220 +1,68 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ArrowUpRight, Hexagon, ScanLine, Cpu } from "lucide-react";
+import Image from "next/image";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { QualificationIntake } from "@/components/home/QualificationIntake";
 import { BOOKING_URL } from "@/lib/seo";
-import { prefersReducedMotion } from "@/components/ui/motion";
-import { btn } from "@/components/ui/section-heading";
 
-/**
- * Hero: a deep, full-height section. The visual is an inline SVG
- * "inspection frame" (what a vision system actually produces) instead of a
- * stock photo, so the headline paints with zero network weight.
- */
+/** A direct, editorial introduction built around a real SIRA project visual. */
 export function HeroSection() {
-  const root = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (!root.current || prefersReducedMotion()) return;
-    const ctx = gsap.context(() => {
-      gsap.from(".hero-line-1", { y: 40, opacity: 0, duration: 1, delay: 0.3, ease: "power3.out" });
-      gsap.from(".hero-line-2", { y: 60, opacity: 0, duration: 1.2, delay: 0.5, ease: "power3.out" });
-      gsap.from(".hero-cta, .hero-meta", {
-        y: 24,
-        opacity: 0,
-        duration: 0.8,
-        delay: 0.8,
-        stagger: 0.12,
-        ease: "power3.out",
-      });
-      gsap.from(".hero-visual", { y: 40, opacity: 0, duration: 1.2, delay: 0.6, ease: "power3.out" });
-    }, root);
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section
-      ref={root}
-      className="relative isolate min-h-[100dvh] overflow-hidden bg-deep text-white"
-    >
-      {/* Backdrop: grid, glow pools, bottom fade */}
-      <div className="grid-bg-dark absolute inset-0" aria-hidden="true" />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(60rem_40rem_at_80%_10%,rgba(31,122,77,0.35),transparent_60%),radial-gradient(40rem_30rem_at_10%_90%,rgba(20,184,166,0.16),transparent_60%)]"
-      />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-deep to-transparent" />
+    <section className="relative overflow-hidden bg-paper px-6 pb-16 pt-32 text-ink sm:px-10 sm:pb-20 sm:pt-40 lg:px-16 lg:pt-44">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <div className="max-w-2xl">
+            <p className="eyebrow text-primary-dark">Independent AI &amp; software studio · Charlotte, NC</p>
+            <h1 className="mt-7 font-display text-[clamp(3.5rem,7.3vw,6.8rem)] font-semibold leading-[0.91] tracking-[-0.065em] text-balance">
+              AI that works <span className="text-primary">past the demo.</span>
+            </h1>
+            <p className="mt-7 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
+              SIRA builds practical AI, computer vision, and automation around
+              the way your team already works — then gets it into production.
+              We also make clear, capable websites for small businesses.
+            </p>
 
-      {/* Themed particles */}
-      <div aria-hidden="true" className="pointer-events-none absolute right-[8%] top-28 hidden text-primary-light/70 lg:block">
-        <Hexagon className="animate-float h-8 w-8" strokeWidth={1.6} />
-      </div>
-      <div aria-hidden="true" className="pointer-events-none absolute right-[22%] top-44 hidden text-accent/70 lg:block">
-        <ScanLine className="animate-float h-6 w-6 [animation-delay:1.2s]" strokeWidth={1.6} />
-      </div>
-      <div aria-hidden="true" className="pointer-events-none absolute right-[14%] top-72 hidden text-white/40 lg:block">
-        <Cpu className="animate-float h-7 w-7 [animation-delay:2.4s]" strokeWidth={1.6} />
-      </div>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 bg-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              >
+                Talk through a project <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <QualificationIntake variant="secondary" buttonText="Check project fit" />
+            </div>
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 pb-24 pt-36 sm:px-10 lg:min-h-[100dvh] lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:px-16 lg:pb-28 lg:pt-40">
-        <div className="max-w-2xl">
-          <p className="hero-line-1 eyebrow text-primary-light">
-            ╱ AI agents · automation · machine learning · websites
-          </p>
-          <h1 className="mt-6 font-display text-5xl font-bold leading-[0.98] tracking-tighter text-balance sm:text-7xl lg:text-8xl">
-            <span className="hero-line-1 block">AI agents and automation,</span>
-            <span className="hero-line-2 block font-serif font-medium italic tracking-normal text-primary-light">
-              engineered for production.
-            </span>
-          </h1>
-          <p className="hero-meta mt-7 max-w-lg text-base leading-relaxed text-white/70 sm:text-lg">
-            SIRA designs and ships AI agents, automation, and machine learning
-            for teams that need it to work on real, messy data, not just in a
-            demo. And we build the websites that bring small
-            businesses their customers.
-          </p>
-
-          <div className="hero-cta mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={btn.primary}>
-              Book a free 30-min call
-              <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} />
-            </a>
-            <QualificationIntake variant="secondary" tone="dark" buttonText="Check project fit" />
+            <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-divider pt-5 font-mono text-[10px] uppercase tracking-[0.15em] text-muted sm:text-[11px]">
+              <span>AI systems</span>
+              <span>Computer vision</span>
+              <span>Workflow automation</span>
+              <span>Websites</span>
+            </div>
           </div>
-          <p className="hero-meta mt-5 text-sm text-white/50">
-            No prep needed. Bring the problem; leave with a clear next step.
-          </p>
+
+          <figure className="relative">
+            <div className="overflow-hidden bg-[#171716]">
+              <Image
+                src="/images/case-studies/real-time-poker-computer-vision.jpg"
+                alt="A real-time computer vision system reading a live poker table, with measured frame rate and latency"
+                width={1600}
+                height={900}
+                priority
+                className="block h-auto w-full"
+                sizes="(min-width: 1024px) 55vw, 100vw"
+              />
+            </div>
+            <figcaption className="mt-3 flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.13em] text-muted sm:text-[11px]">
+              <span>Computer vision · Real-time capture</span>
+              <span>67 FPS · 14 ms latency</span>
+            </figcaption>
+          </figure>
         </div>
 
-        <div className="hero-visual">
-          <InspectionFrame />
-        </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div
-        aria-hidden="true"
-        className="hero-meta absolute bottom-8 left-1/2 hidden -translate-x-1/2 items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-white/40 lg:flex"
-      >
-        <span className="h-px w-10 bg-white/30" />
-        scroll
+        <a href="#what-we-build" className="mt-16 hidden w-fit items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted transition-colors hover:text-primary-dark lg:flex">
+          Explore the studio <ArrowDown className="h-3.5 w-3.5" />
+        </a>
       </div>
     </section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-
-type Detection = {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  label: string;
-  flagged?: boolean;
-};
-
-const DETECTIONS: Detection[] = [
-  { x: 64, y: 68, w: 118, h: 118, label: "hex nut 0.99" },
-  { x: 258, y: 52, w: 180, h: 104, label: "bracket 0.97" },
-  { x: 318, y: 212, w: 96, h: 64, label: "scratch 0.91", flagged: true },
-  { x: 82, y: 230, w: 154, h: 54, label: "bolt 0.98" },
-];
-
-function InspectionFrame() {
-  return (
-    <figure className="relative w-full">
-      <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] shadow-[0_40px_90px_-30px_rgba(0,0,0,0.7)] backdrop-blur-sm">
-        <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">
-          <span className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_0_4px_rgba(20,184,166,0.25)]" />
-            Live inspection
-          </span>
-          <span>cam 02 · 60 fps</span>
-        </div>
-        <svg
-          viewBox="0 0 480 330"
-          className="block h-auto w-full"
-          role="img"
-          aria-labelledby="inspection-title inspection-desc"
-        >
-          <title id="inspection-title">Computer vision inspection frame</title>
-          <desc id="inspection-desc">
-            Machined parts outlined with bounding boxes and confidence scores. A
-            scratch on a plate is flagged for human review.
-          </desc>
-
-          <defs>
-            <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
-              <circle cx="1" cy="1" r="0.9" fill="#FFFFFF" opacity="0.14" />
-            </pattern>
-          </defs>
-          <rect width="480" height="330" fill="url(#grid)" />
-
-          <g fill="none" stroke="#FFFFFF" strokeWidth="1.6" strokeLinejoin="round" opacity="0.7">
-            <polygon points="123,78 170,105 170,149 123,176 76,149 76,105" />
-            <circle cx="123" cy="127" r="22" />
-            <path d="M268 62 H428 V96 H330 V146 H268 Z" />
-            <circle cx="298" cy="82" r="8" />
-            <circle cx="398" cy="79" r="8" />
-            <circle cx="299" cy="124" r="7" />
-            <rect x="92" y="240" width="40" height="34" rx="4" />
-            <path d="M132 249 H226 M132 265 H226" />
-            <path d="M146 249 v16 M160 249 v16 M174 249 v16 M188 249 v16 M202 249 v16 M216 249 v16" opacity="0.55" />
-            <rect x="326" y="220" width="80" height="48" rx="3" />
-          </g>
-          <path
-            d="M340 256 l14 -9 l9 4 l16 -13 l10 3"
-            fill="none"
-            stroke="#C2410C"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-
-          {DETECTIONS.map((d, i) => (
-            <g key={d.label} className="det" style={{ animationDelay: `${0.25 + i * 0.22}s` }}>
-              <rect
-                x={d.x}
-                y={d.y}
-                width={d.w}
-                height={d.h}
-                fill="none"
-                stroke={d.flagged ? "#C2410C" : "#1F8A52"}
-                strokeWidth={d.flagged ? 2 : 1.4}
-                strokeDasharray={d.flagged ? "6 4" : undefined}
-                pathLength={100}
-                className={d.flagged ? undefined : "det-box"}
-              />
-              <rect
-                x={d.x - 0.7}
-                y={d.y - 17}
-                width={d.label.length * 6.2 + 12}
-                height={17}
-                rx={3}
-                fill={d.flagged ? "#C2410C" : "#0B4A2F"}
-              />
-              <text
-                x={d.x + 5.5}
-                y={d.y - 5}
-                fontSize="10.5"
-                fontFamily="var(--font-mono), ui-monospace, monospace"
-                fontWeight={600}
-                fill={d.flagged ? "#0F1419" : "#FFFFFF"}
-                style={{ fontVariantNumeric: "tabular-nums" }}
-              >
-                {d.label}
-              </text>
-            </g>
-          ))}
-        </svg>
-
-        <figcaption className="flex items-center justify-between border-t border-white/10 px-4 py-3 font-mono text-[11px] text-white/55 [font-variant-numeric:tabular-nums]">
-          <span>Line 2 · frame 0412</span>
-          <span className="text-white/85">4 parts found · 1 flagged for review</span>
-        </figcaption>
-      </div>
-    </figure>
   );
 }

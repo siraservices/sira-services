@@ -97,7 +97,7 @@ export function ConversionSection() {
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-4 rounded-3xl border border-primary/30 bg-primary/5 p-5 transition-colors hover:border-primary/60 hover:bg-primary/10"
+              className="group flex items-center gap-4 border-t border-divider py-5 transition-colors hover:text-primary-dark"
             >
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary text-white shadow-lg shadow-primary/30">
                 <Calendar className="h-5 w-5" strokeWidth={2.2} />
@@ -110,7 +110,7 @@ export function ConversionSection() {
             </a>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="flex items-center gap-4 rounded-3xl border border-divider bg-surface p-5 transition-colors hover:border-primary/40"
+              className="flex items-center gap-4 border-t border-divider py-5 transition-colors hover:text-primary-dark"
             >
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary-dark">
                 <Mail className="h-5 w-5" strokeWidth={2.2} />
@@ -121,11 +121,11 @@ export function ConversionSection() {
               </span>
             </a>
             <div className="grid grid-cols-2 gap-3">
-              <div className="flex items-center gap-3 rounded-3xl border border-divider bg-surface p-5">
+              <div className="flex items-center gap-3 border-t border-divider py-5">
                 <MapPin className="h-5 w-5 shrink-0 text-primary-dark" strokeWidth={2.2} />
                 <span className="text-xs leading-snug text-muted">Charlotte, NC · remote worldwide</span>
               </div>
-              <div className="flex items-center gap-3 rounded-3xl border border-divider bg-surface p-5">
+              <div className="flex items-center gap-3 border-t border-divider py-5">
                 <Clock className="h-5 w-5 shrink-0 text-primary-dark" strokeWidth={2.2} />
                 <span className="text-xs leading-snug text-muted">Eastern time · English / Español</span>
               </div>
@@ -140,7 +140,7 @@ export function ConversionSection() {
 
         {/* Right: form */}
         <Reveal className="lg:col-span-7">
-          <div data-reveal className="rounded-4xl border border-divider bg-surface p-6 shadow-card sm:p-10">
+          <div data-reveal className="border-t border-divider pt-6 sm:pt-8">
             {submitted ? (
               <div className="flex flex-col items-center justify-center gap-4 py-10 text-center">
                 <span className="flex h-16 w-16 items-center justify-center rounded-full bg-accent/15 text-accent-dark">

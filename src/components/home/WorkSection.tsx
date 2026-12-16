@@ -42,7 +42,7 @@ export async function WorkSection() {
               key={cs._id}
               data-reveal
               href={`/case-studies/${cs.slug}`}
-              className={`group flex flex-col overflow-hidden rounded-3xl border border-divider bg-surface shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-elevated ${
+              className={`group flex flex-col overflow-hidden border-b border-divider bg-transparent transition-colors duration-300 ${
                 i === 0 ? "sm:col-span-2 lg:grid lg:grid-cols-2" : ""
               }`}
             >
@@ -52,7 +52,7 @@ export async function WorkSection() {
                   src={cs.imageUrl}
                   alt={cs.title}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  className="h-full w-full object-cover"
                 />
               </div>
               <div className="flex flex-1 flex-col p-6 sm:p-8">

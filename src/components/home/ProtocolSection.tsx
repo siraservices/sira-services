@@ -1,12 +1,5 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { prefersReducedMotion, Reveal } from "@/components/ui/motion";
+import { Reveal } from "@/components/ui/motion";
 import { SectionHeading } from "@/components/ui/section-heading";
-
-if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
 const STEPS = [
   {
@@ -39,35 +32,6 @@ const STEPS = [
 ];
 
 export function ProtocolSection() {
-  const root = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = root.current;
-    if (!el || prefersReducedMotion()) return;
-    // The stacked scrub only runs on desktop; on phones the cards just stack.
-    if (typeof window.matchMedia !== "function" || !window.matchMedia("(min-width: 1024px)").matches) return;
-    const cards = Array.from(el.querySelectorAll<HTMLElement>("[data-step]"));
-    const last = cards[cards.length - 1];
-    const ctx = gsap.context(() => {
-      cards.slice(0, -1).forEach((card) => {
-        gsap.to(card, {
-          scrollTrigger: {
-            trigger: card,
-            start: "top top+=100",
-            endTrigger: last,
-            end: "top top+=120",
-            scrub: 1,
-          },
-          scale: 0.92,
-          filter: "blur(6px) saturate(0.7)",
-          opacity: 0.5,
-          ease: "none",
-        });
-      });
-    }, el);
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section className="px-6 py-24 sm:px-10 sm:py-32 lg:px-16 lg:py-40">
       <div className="mx-auto max-w-7xl">
@@ -80,12 +44,11 @@ export function ProtocolSection() {
           />
         </Reveal>
 
-        <div ref={root} className="mt-16 space-y-8">
+        <div className="mt-14 divide-y divide-divider border-y border-divider">
           {STEPS.map((s) => (
             <article
               key={s.n}
-              data-step
-              className="grid gap-8 lg:sticky lg:top-24 overflow-hidden rounded-4xl border border-divider bg-surface p-6 shadow-card sm:p-10 lg:grid-cols-5 lg:gap-12"
+              className="grid gap-8 py-8 sm:py-10 lg:grid-cols-5 lg:gap-12"
             >
               <div className="lg:col-span-3">
                 <p className="font-display text-5xl font-bold tracking-tighter text-primary/25 sm:text-6xl">{s.n}</p>
@@ -98,7 +61,7 @@ export function ProtocolSection() {
                   {s.points.map((p) => (
                     <li
                       key={p}
-                      className="rounded-full border border-divider bg-background px-3 py-1.5 font-mono text-[11px] text-text-body"
+                      className="border-l border-divider py-1 pl-3 font-mono text-[11px] text-muted"
                     >
                       {p}
                     </li>

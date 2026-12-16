@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, LogOut, User, ArrowUpRight } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useAuth } from "@workos-inc/authkit-nextjs/components";
 import { BOOKING_URL } from "@/lib/seo";
 
@@ -76,41 +76,18 @@ function NavUserMenu({
 export function Navigation({ authEnabled = true }: { authEnabled?: boolean }) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 80);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Over the homepage hero (dark) the pill is dark glass with white text;
-  // everywhere else, and once scrolled, it is light glass with ink text.
-  const dark = pathname === "/" && !scrolled && !mobileMenuOpen;
-  const linkBase = dark
-    ? "text-white/75 hover:text-white hover:bg-white/10"
-    : "text-text-muted hover:text-text hover:bg-surface-hover";
-  const linkActive = dark ? "text-white bg-white/15" : "text-primary-dark bg-primary/10";
+  const linkBase = "text-text-muted hover:text-text hover:bg-surface-hover";
+  const linkActive = "text-primary-dark bg-primary/10";
 
   return (
     <header
-      // A centred pill. Glass deepens once content scrolls under it; only
-      // colour and shadow transition, the blur itself is never animated.
-      className={`fixed top-4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2 transition-[background-color,box-shadow,color] duration-300 ${
-        mobileMenuOpen
-          ? "glass-strong rounded-3xl bg-paper/[0.96]"
-          : dark
-            ? "glass-dark rounded-full border border-white/10"
-            : scrolled
-              ? "glass-strong rounded-full"
-              : "glass rounded-full"
-      }`}
+      className="fixed inset-x-0 top-0 z-50 border-b border-divider bg-paper/95 text-ink backdrop-blur-md"
     >
-      <nav className="px-4 py-2.5 sm:px-6">
+      <nav className="mx-auto max-w-7xl px-6 py-4 sm:px-10 lg:px-16">
         <div className="flex items-center justify-between">
           <Link href="/" className="group flex items-center gap-2.5 cursor-pointer">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary ring-2 ring-primary/30 transition group-hover:ring-primary/60">
+            <span className="flex h-9 w-9 items-center justify-center bg-deep">
               <Image
                 src="/sira-mark-white.svg"
                 alt="SIRA mark"
@@ -119,7 +96,7 @@ export function Navigation({ authEnabled = true }: { authEnabled?: boolean }) {
                 className="h-5 w-5"
               />
             </span>
-            <span className={`text-xl font-display font-extrabold tracking-tight ${dark ? "text-white" : "text-text"}`}>
+            <span className="text-xl font-display font-extrabold tracking-tight text-text">
               SIRA
             </span>
           </Link>
@@ -130,7 +107,7 @@ export function Navigation({ authEnabled = true }: { authEnabled?: boolean }) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`lift-on-hover relative px-3.5 py-2 text-sm font-medium transition-colors duration-200 rounded-full cursor-pointer ${
+                className={`lift-on-hover relative px-3.5 py-2 text-sm font-medium transition-colors duration-200 cursor-pointer ${
                   isActive(pathname, link.href) ? linkActive : linkBase
                 }`}
               >
@@ -142,7 +119,7 @@ export function Navigation({ authEnabled = true }: { authEnabled?: boolean }) {
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="magnetic-btn ml-3 inline-flex h-9 items-center gap-1.5 rounded-full bg-primary px-4 font-display text-sm font-semibold text-white shadow-lg shadow-primary/30 transition-colors duration-200 hover:bg-primary-dark"
+              className="ml-3 inline-flex h-9 items-center gap-1.5 bg-primary px-4 font-display text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary-dark"
             >
               Book a call
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -153,7 +130,7 @@ export function Navigation({ authEnabled = true }: { authEnabled?: boolean }) {
 
           {/* Mobile Menu Button */}
           <button
-            className={`md:hidden p-2 transition-colors duration-200 cursor-pointer ${dark ? "text-white/80 hover:text-white" : "text-text-muted hover:text-text"}`}
+            className="p-2 text-text-muted transition-colors duration-200 hover:text-text md:hidden"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           >
@@ -173,7 +150,7 @@ export function Navigation({ authEnabled = true }: { authEnabled?: boolean }) {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`block px-4 py-2.5 text-sm font-medium rounded-full transition-colors duration-200 cursor-pointer ${
+                  className={`block px-4 py-2.5 text-sm font-medium transition-colors duration-200 cursor-pointer ${
                     isActive(pathname, link.href)
                       ? "text-primary-dark bg-primary/10"
                       : "text-text-muted hover:text-text hover:bg-surface-hover"
@@ -190,7 +167,7 @@ export function Navigation({ authEnabled = true }: { authEnabled?: boolean }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
-              className="magnetic-btn mt-4 flex h-11 items-center justify-center rounded-full bg-primary font-display text-sm font-semibold text-white shadow-lg shadow-primary/30"
+              className="mt-4 flex h-11 items-center justify-center bg-primary font-display text-sm font-semibold text-white"
             >
               Book a free call
             </a>

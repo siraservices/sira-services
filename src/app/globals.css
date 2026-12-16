@@ -4,24 +4,25 @@
 
 /* SIRA design system v2 tokens (see tailwind.config.ts for the slots) */
 :root {
-  --ink: #1A1A1A;
-  --paper: #F9F9F9;
-  --charcoal: #2A2A2A;
-  --muted: #6A6A6A;
-  --primary: #0B4A2F;
-  --primary-dark: #083524;
-  --primary-light: #1F8A52;
-  --primary-rgb: 11, 74, 47;
-  --accent: #C2410C;
-  --deep: #0F1419;
+  --ink: #231F1B;
+  --paper: #F5F2EB;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --charcoal: #302D29;
+  --muted: #6C655E;
+  --primary: #C15D3B;
+  --primary-dark: #9D4126;
+  --primary-light: #E79776;
+  --primary-rgb: 193, 93, 59;
+  --accent: #AF7139;
+  --deep: #201F1D;
   --radius-pill: 999px;
 
   /* Glass system: frosted paper floating over the page. */
-  --glass-tint: 249 249 249;
-  --glass-alpha-subtle: 0.45;
-  --glass-alpha: 0.62;
-  --glass-alpha-strong: 0.78;
-  --glass-border: rgba(var(--primary-rgb), 0.16);
+  --glass-tint: 245 242 235;
+  --glass-alpha-subtle: 0.72;
+  --glass-alpha: 0.88;
+  --glass-alpha-strong: 0.96;
+  --glass-border: rgba(35, 31, 27, 0.12);
   --glass-highlight: rgba(255, 255, 255, 0.75);
   --glass-shadow: 0 12px 32px -16px rgba(26, 26, 26, 0.18);
   --glass-shadow-strong: 0 24px 60px -24px rgba(26, 26, 26, 0.28);
@@ -163,13 +164,13 @@
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass-subtle,
   .glass {
-    background-color: #F9F9F9;
+    background-color: #F5F2EB;
   }
   .glass-strong {
-    background-color: #FFFFFF;
+    background-color: #FBF9F4;
   }
   .glass-dark {
-    background-color: #0F1419;
+    background-color: #201F1D;
   }
   .modal-scrim {
     background-color: rgba(26, 26, 26, 0.5);
@@ -188,13 +189,13 @@
   }
   .glass-subtle,
   .glass {
-    background-color: #F9F9F9;
+    background-color: #F5F2EB;
   }
   .glass-strong {
     background-color: #FFFFFF;
   }
   .glass-dark {
-    background-color: #0F1419;
+    background-color: #201F1D;
   }
   .site-backdrop,
   .noise-overlay {
@@ -219,20 +220,20 @@
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #F9F9F9;
+  background: #F5F2EB;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1F8A52;
+  background: #C15D3B;
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0B4A2F;
+  background: #9D4126;
 }
 
 /* Selection */
 ::selection {
-  background: #1F8A52;
-  color: #1A1A1A;
+  background: #C15D3B;
+  color: #231F1B;
 }
 
 /* Hero inspection frame: one orchestrated load moment — each detection box

@@ -46,10 +46,7 @@ const testimonials: Testimonial[] = [
 
 function Attribution({ t, dark = false }: { t: Testimonial; dark?: boolean }) {
   return (
-    <figcaption className="mt-5 flex items-center gap-3">
-      <span className={`flex h-9 w-9 items-center justify-center rounded-full font-display text-sm font-bold ${dark ? "bg-white/15 text-white" : "bg-primary/10 text-primary-dark"}`}>
-        {t.name.charAt(0)}
-      </span>
+    <figcaption className="mt-5">
       <span>
         <span className={`block font-display text-sm font-semibold ${dark ? "text-white" : "text-ink"}`}>{t.name}</span>
         {t.role !== null && <span className={`block text-xs ${dark ? "text-white/60" : "text-muted"}`}>{t.role}</span>}
@@ -74,9 +71,8 @@ export function TestimonialsSection() {
           {/* Featured quote */}
           <figure
             data-reveal
-            className="relative overflow-hidden rounded-4xl bg-primary p-8 text-white shadow-cta-glow sm:p-10 lg:col-span-3"
+            className="relative border-l-2 border-primary bg-deep p-8 text-white sm:p-10 lg:col-span-3"
           >
-            <div aria-hidden="true" className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-white/10 blur-3xl" />
             <Quote className="h-8 w-8 text-white/40" strokeWidth={1.8} />
             <blockquote className="mt-5 font-display text-lg font-semibold leading-snug tracking-tight sm:text-xl lg:text-2xl">
               &ldquo;{featured.quote}&rdquo;
@@ -90,7 +86,7 @@ export function TestimonialsSection() {
               <figure
                 key={t.name}
                 data-reveal
-                className="lift-on-hover rounded-3xl border border-divider bg-surface p-6 shadow-soft transition-shadow hover:shadow-card sm:p-7"
+                className="border-t border-divider py-6 sm:py-7"
               >
                 <blockquote className="text-sm leading-relaxed text-text-body sm:text-[15px]">
                   &ldquo;{t.quote}&rdquo;
@@ -105,7 +101,7 @@ export function TestimonialsSection() {
               <figure
                 key={t.name}
                 data-reveal
-                className="lift-on-hover rounded-3xl border border-divider bg-surface p-6 shadow-soft transition-shadow hover:shadow-card sm:p-7"
+                className="border-t border-divider py-6 sm:py-7"
               >
                 <blockquote className="text-sm leading-relaxed text-text-body sm:text-[15px]">
                   &ldquo;{t.quote}&rdquo;

@@ -8,9 +8,8 @@ import { BOOKING_URL } from "@/lib/seo";
 /** Dark services grid: every service line, one tile each, from lib/services. */
 export function ServicesSection() {
   return (
-    <section className="relative bg-deep px-6 py-24 text-white sm:px-10 sm:py-32 lg:px-16 lg:py-40">
-      <div className="grid-bg-dark absolute inset-0 opacity-60" aria-hidden="true" />
-      <div className="relative mx-auto max-w-7xl">
+    <section id="what-we-build" className="bg-deep px-6 py-24 text-white sm:px-10 sm:py-32 lg:px-16 lg:py-36">
+      <div className="mx-auto max-w-7xl">
         <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             tone="dark"
@@ -29,16 +28,16 @@ export function ServicesSection() {
           </Link>
         </Reveal>
 
-        <Reveal className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/5 sm:grid-cols-2 lg:grid-cols-3" stagger={0.1}>
+        <Reveal className="mt-14 grid gap-x-8 gap-y-10 border-t border-white/20 sm:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
           {services.map(({ slug, icon: Icon, title, shortDescription, eyebrow }) => (
             <Link
               key={slug}
               data-reveal
               href={`/services/${slug}`}
-              className="group relative flex flex-col bg-deep p-8 transition-colors duration-300 hover:bg-white/[0.03] sm:p-10"
+              className="group relative flex flex-col border-b border-white/20 py-7 transition-colors duration-300 sm:py-8"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/15 text-primary-light transition-transform duration-300 group-hover:scale-110">
+                <span className="flex h-10 w-10 items-center justify-center text-primary-light transition-transform duration-300 group-hover:-translate-y-0.5">
                   <Icon className="h-6 w-6" strokeWidth={2.2} />
                 </span>
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/35">{eyebrow}</span>
@@ -57,7 +56,7 @@ export function ServicesSection() {
             href={BOOKING_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative flex flex-col justify-between bg-primary p-8 text-white transition-colors duration-300 hover:bg-primary-dark sm:p-10"
+            className="group relative flex flex-col justify-between border-b border-primary/60 bg-primary px-6 py-7 text-white transition-colors duration-300 hover:bg-primary-dark sm:px-7 sm:py-8"
           >
             <p className="eyebrow text-white/70">╱ Not sure which</p>
             <div>

@@ -5,10 +5,8 @@ import { SectionHeading } from "@/components/ui/section-heading";
 export function CtaBanner() {
   return (
     <section className="px-6 pb-8 sm:px-10 lg:px-16">
-      <Reveal className="relative mx-auto max-w-7xl overflow-hidden rounded-5xl border border-divider bg-surface px-6 py-16 text-center shadow-card sm:px-12 sm:py-20">
-        <div aria-hidden="true" className="grid-bg absolute inset-0" />
-        <div aria-hidden="true" className="absolute -top-24 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
-        <div className="relative">
+      <Reveal className="mx-auto max-w-7xl border-y border-divider px-6 py-16 text-center sm:px-12 sm:py-20">
+        <div>
           <SectionHeading
             align="center"
             eyebrow="Two minutes"

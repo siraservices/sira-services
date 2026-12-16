@@ -10,17 +10,17 @@ import type { Config } from "tailwindcss";
  * The older semantic names (surface.*, text.*, cta.*) are kept so existing
  * class names keep working; they now map onto the v2 slots.
  */
-const PRIMARY = "#0B4A2F";
-const PRIMARY_DARK = "#083524";
-const PRIMARY_LIGHT = "#1F8A52";
-const ACCENT = "#C2410C";
-const ACCENT_DARK = "#9A3412";
-const BACKGROUND = "#F9F9F9";
-const SURFACE = "#FFFFFF";
-const INK = "#1A1A1A";
-const MUTED = "#6A6A6A";
-const DIVIDER = "#E0E0E0";
-const DEEP = "#0F1419";
+const PRIMARY = "#C15D3B";
+const PRIMARY_DARK = "#9D4126";
+const PRIMARY_LIGHT = "#E79776";
+const ACCENT = "#AF7139";
+const ACCENT_DARK = "#835126";
+const BACKGROUND = "#F5F2EB";
+const SURFACE = "#FBF9F4";
+const INK = "#231F1B";
+const MUTED = "#6C655E";
+const DIVIDER = "#D9D1C5";
+const DEEP = "#201F1D";
 
 const config: Config = {
   content: [
@@ -34,7 +34,7 @@ const config: Config = {
         /* v2 slots */
         ink: INK,
         paper: BACKGROUND,
-        charcoal: "#2A2A2A",
+        charcoal: "#302D29",
         muted: MUTED,
         divider: DIVIDER,
         deep: DEEP,
@@ -47,7 +47,7 @@ const config: Config = {
           DEFAULT: PRIMARY,
           dark: PRIMARY_DARK,
           light: PRIMARY_LIGHT,
-          50: "rgba(11, 74, 47, 0.08)",
+          50: "rgba(193, 93, 59, 0.08)",
           foreground: "#FFFFFF",
         },
 
@@ -56,15 +56,15 @@ const config: Config = {
           DEFAULT: BACKGROUND,
           alt: SURFACE,
           nav: BACKGROUND,
-          muted: "#F2F2F4",
-          hover: "rgba(26, 26, 26, 0.04)",
+          muted: "#EEE9DF",
+          hover: "rgba(35, 31, 27, 0.04)",
           border: DIVIDER,
         },
         text: {
           DEFAULT: INK,
-          body: "#2A2A2A",
+          body: "#302D29",
           muted: MUTED,
-          dim: "#9A9A9A",
+          dim: "#968D83",
         },
         cta: {
           DEFAULT: PRIMARY,

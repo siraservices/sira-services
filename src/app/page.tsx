@@ -28,8 +28,8 @@ export default function Home() {
       <ScrollTriggerRefresh />
       <HeroSection />
       <FeaturesSection />
-      <PillarsSection />
       <ProtocolSection />
+      <PillarsSection />
       <ServicesSection />
       <WorkSection />
       <TestimonialsSection />
