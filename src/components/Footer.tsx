@@ -22,7 +22,7 @@ const footerLink = "text-ink transition-colors duration-200 ease-site hover:text
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h4 className="label text-text-muted">{title}</h4>
+      <h2 className="label text-text-muted">{title}</h2>
       <ul className="p-s mt-4 space-y-2">{children}</ul>
     </div>
   );
@@ -77,8 +77,8 @@ export function Footer() {
               </a>
             </li>
             <li>
-              <a href="tel:+19804148105" className={footerLink}>
-                (980) 414-8105
+              <a href="tel:+14722368130" className={footerLink}>
+                (472) 236-8130
               </a>
             </li>
             <li className="text-text-muted">Charlotte, NC · remote worldwide</li>
@@ -106,8 +106,8 @@ export function Footer() {
       <div className="mt-16 border-t border-dashed border-divider pt-8 text-sm text-text-muted">
         <p className="font-display font-semibold text-ink">
           Call SIRA:{" "}
-          <a href="tel:+19804148105" className="underline-offset-4 transition-colors hover:underline">
-            (980) 414-8105
+          <a href="tel:+14722368130" className="underline-offset-4 transition-colors hover:underline">
+            (472) 236-8130
           </a>
         </p>
         <p className="mt-2 max-w-3xl text-xs leading-relaxed text-text-muted">
