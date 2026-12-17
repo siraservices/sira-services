@@ -14,6 +14,7 @@ export interface FamilyTab {
  */
 export function FamilySwitcher({ tabs, summary }: { tabs: FamilyTab[]; summary: string }) {
   const [active, setActive] = useState(tabs[0]?.slug);
+  const [headerHidden, setHeaderHidden] = useState(false);
   const listRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
@@ -44,13 +45,31 @@ export function FamilySwitcher({ tabs, summary }: { tabs: FamilyTab[]; summary: 
     list.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
   }, [active]);
 
+  // The site header slides away on scroll down (same rule as Navigation), so
+  // the bar moves up to the top edge then and back under the header after.
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setHeaderHidden(y > last && y > 120);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <nav
       aria-label="Offer families"
-      className="sticky top-[68px] z-40 border-y border-divider bg-paper/95 backdrop-blur-md"
+      className={`sticky z-40 border-y border-divider bg-paper transition-[top] duration-[400ms] ease-site ${
+        headerHidden ? "top-0" : "top-[70px]"
+      }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center gap-6 px-6 sm:px-10 lg:px-16">
-        <ul ref={listRef} className="relative -mx-2 flex flex-1 gap-1 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex items-center gap-[var(--grid-gutter)] px-[var(--grid-margin)]">
+        <ul
+          ref={listRef}
+          className="relative flex flex-1 gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {tabs.map((tab) => {
             const current = tab.slug === active;
             return (
@@ -58,22 +77,20 @@ export function FamilySwitcher({ tabs, summary }: { tabs: FamilyTab[]; summary: 
                 <a
                   href={`#${tab.slug}`}
                   aria-current={current ? "true" : undefined}
-                  className={`flex items-center gap-2 px-3 py-2 font-display text-sm font-semibold transition-colors duration-200 ${
+                  className={`label flex items-center gap-2 border-b py-4 transition-colors duration-[400ms] ease-site ${
                     current
-                      ? "bg-deep text-white"
-                      : "text-muted hover:bg-primary/10 hover:text-primary-dark"
+                      ? "border-ink text-ink"
+                      : "border-transparent text-text-muted hover:text-primary"
                   }`}
                 >
-                  <span className={`font-mono text-[10px] ${current ? "text-primary-light" : "text-primary-dark"}`}>
-                    {tab.number}
-                  </span>
+                  <span aria-hidden="true">{tab.number}</span>
                   {tab.title}
                 </a>
               </li>
             );
           })}
         </ul>
-        <p className="eyebrow hidden shrink-0 text-muted lg:block">{summary}</p>
+        <p className="label hidden shrink-0 text-text-muted lg:block">{summary}</p>
       </div>
     </nav>
   );

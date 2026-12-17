@@ -3,16 +3,14 @@
 import { useQuery } from "convex/react";
 import { api } from "../../../../convex/_generated/api";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  Building2,
-  Target,
-  Lightbulb,
-  TrendingUp,
-} from "lucide-react";
 import type { Doc } from "../../../../convex/_generated/dataModel";
 import { BOOKING_URL } from "@/lib/seo";
+import { Arrow, CtaButton } from "@/components/ui/cta-button";
+
+const shell = "px-[var(--grid-margin)] pb-[var(--section-y)] pt-32 sm:pt-40";
+const backLink =
+  "label inline-flex items-center gap-2 text-text-muted transition-colors duration-[400ms] ease-site hover:text-primary";
+const metaRow = "flex items-baseline justify-between gap-6 border-t border-divider py-4";
 
 export function CaseStudyContent({
   slug,
@@ -27,18 +25,14 @@ export function CaseStudyContent({
 
   if (cs === undefined) {
     return (
-      <div className="min-h-screen px-6 pb-24 pt-36">
-        <div className="max-w-3xl mx-auto animate-pulse">
-          <div className="h-4 w-24 bg-surface-hover rounded mb-10" />
-          <div className="flex gap-2 mb-5">
-            <div className="h-5 w-16 bg-surface-hover rounded" />
-            <div className="h-5 w-20 bg-surface-hover rounded" />
-          </div>
-          <div className="h-10 w-3/4 bg-surface-hover rounded mb-3" />
-          <div className="h-4 w-40 bg-surface-hover rounded mb-12" />
-          <div className="space-y-4">
+      <div className={`min-h-screen ${shell}`}>
+        <div className="max-w-4xl animate-pulse">
+          <div className="h-3 w-32 rounded bg-divider/40" />
+          <div className="mt-10 h-3 w-40 rounded bg-divider/40" />
+          <div className="mt-6 h-14 w-3/4 rounded bg-divider/40" />
+          <div className="mt-12 space-y-4">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="h-24 bg-surface-hover rounded-xl" />
+              <div key={i} className="h-24 rounded bg-divider/40" />
             ))}
           </div>
         </div>
@@ -48,19 +42,14 @@ export function CaseStudyContent({
 
   if (cs === null) {
     return (
-      <div className="min-h-screen px-6 pb-24 pt-36">
-        <div className="max-w-3xl mx-auto text-center">
-          <h1 className="text-2xl font-display font-bold text-text mb-4">
-            Case Study Not Found
-          </h1>
-          <p className="text-text-muted font-body mb-6">
+      <div className={`min-h-screen ${shell}`}>
+        <div className="max-w-2xl">
+          <h1 className="h2 text-ink">Case Study Not Found</h1>
+          <p className="p-l mt-6 text-muted">
             The case study you are looking for does not exist or has been removed.
           </p>
-          <Link
-            href="/case-studies"
-            className="inline-flex items-center gap-2 text-sm font-display font-semibold text-primary hover:text-primary-light transition-colors duration-200 cursor-pointer"
-          >
-            <ArrowLeft className="h-4 w-4" />
+          <Link href="/case-studies" className={`${backLink} mt-8`}>
+            <Arrow className="h-2.5 w-2.5 rotate-180" />
             Back to Case Studies
           </Link>
         </div>
@@ -68,139 +57,100 @@ export function CaseStudyContent({
     );
   }
 
+  const sections: [string, string][] = [
+    ["The Challenge", cs.challenge],
+    ["Our Solution", cs.solution],
+    ["Results", cs.results],
+  ];
+
   return (
-    <article className="pb-24 pt-36 sm:pt-40">
-      <div className="max-w-3xl mx-auto">
-        <Link
-          href="/case-studies"
-          className="group inline-flex items-center text-sm font-display text-text-muted hover:text-primary transition-colors duration-200 mb-10 cursor-pointer"
-        >
-          <ArrowLeft className="h-4 w-4 mr-2 group-hover:-translate-x-1 transition-transform duration-200" />
+    <article>
+      <div className={shell}>
+        <Link href="/case-studies" className={backLink}>
+          <Arrow className="h-2.5 w-2.5 rotate-180" />
           Back to Case Studies
         </Link>
 
         {/* Header */}
-        <header className="mb-12">
-          <div className="flex flex-wrap gap-2 mb-5">
-            {cs.tags.map((tag: string) => (
-              <span
-                key={tag}
-                className="rounded-md bg-primary/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-primary-dark"
-              >
+        <header className="mt-10 max-w-5xl">
+          <p className="flex flex-wrap gap-x-4 gap-y-1">
+            {cs.tags.map((tag: string, i: number) => (
+              <span key={tag} className={i === 0 ? "label label-sq text-ink" : "label text-text-muted"}>
                 {tag}
               </span>
             ))}
-          </div>
-          <h1 className="mb-5 font-display text-3xl font-bold leading-[1.02] tracking-tighter text-ink sm:text-5xl">
-            {cs.title}
-          </h1>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <p className="flex items-center gap-2 text-sm text-text-dim font-display">
-              <Building2 className="h-4 w-4 shrink-0" />
-              {cs.client}
-            </p>
-            {cs.liveUrl && (
-              <a
-                href={cs.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm font-display font-semibold text-primary hover:text-primary-light transition-colors duration-200"
-              >
-                Visit live site
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-            )}
-          </div>
+          </p>
+          <h1 className="h1 mt-6 text-ink">{cs.title}</h1>
         </header>
 
         {/* Cover image */}
         {cs.imageUrl && (
-          <figure className="mb-12">
+          <figure className="mt-12">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={cs.imageUrl}
               alt={`${cs.title} — ${cs.client}`}
-              className="aspect-[16/10] w-full rounded-4xl border border-divider object-cover shadow-card"
+              className="aspect-[16/10] w-full rounded object-cover"
             />
           </figure>
         )}
 
-        {/* Summary */}
-        <p className="mb-12 border-l-4 border-primary/40 pl-5 font-serif text-2xl italic leading-snug text-ink sm:text-3xl">
-          {cs.description}
-        </p>
-
-        {/* Challenge → Solution → Results */}
-        <div className="space-y-8">
-          <section className="rounded-3xl border border-divider bg-surface p-6 shadow-soft sm:p-8">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-9 h-9 rounded-lg bg-red-50 flex items-center justify-center shrink-0">
-                <Target className="h-5 w-5 text-red-500" />
+        <div className="mt-12 grid gap-x-[var(--grid-gutter)] gap-y-12 lg:grid-cols-12">
+          {/* Meta */}
+          <div className="lg:col-span-3">
+            <div className="border-b border-divider">
+              <div className={metaRow}>
+                <span className="label text-text-muted">Client</span>
+                <span className="text-right text-ink">{cs.client}</span>
               </div>
-              <h2 className="text-xl font-display font-bold text-text">
-                The Challenge
-              </h2>
+              {cs.liveUrl && (
+                <div className={metaRow}>
+                  <span className="label text-text-muted">Live</span>
+                  <CtaButton
+                    href={cs.liveUrl}
+                    external
+                    label="Visit live site"
+                    variant="text"
+                    className="!py-0"
+                  />
+                </div>
+              )}
             </div>
-            <p className="font-body text-text-muted leading-relaxed">
-              {cs.challenge}
-            </p>
-          </section>
+          </div>
 
-          <section className="rounded-3xl border border-divider bg-surface p-6 shadow-soft sm:p-8">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-9 h-9 rounded-lg bg-primary-50 flex items-center justify-center shrink-0">
-                <Lightbulb className="h-5 w-5 text-primary" />
-              </div>
-              <h2 className="text-xl font-display font-bold text-text">
-                Our Solution
-              </h2>
+          {/* Body */}
+          <div className="lg:col-span-8 lg:col-start-5">
+            <p className="h4 max-w-[46rem] text-ink">{cs.description}</p>
+
+            <div className="mt-14 max-w-[46rem]">
+              {sections.map(([heading, body]) => (
+                <section key={heading} className="border-t border-divider py-8">
+                  <h2 className="label label-sq text-ink">{heading}</h2>
+                  <p className="p-l mt-5 text-muted">{body}</p>
+                </section>
+              ))}
             </div>
-            <p className="font-body text-text-muted leading-relaxed">
-              {cs.solution}
-            </p>
-          </section>
-
-          <section className="rounded-3xl border border-divider bg-surface p-6 shadow-soft sm:p-8">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center shrink-0">
-                <TrendingUp className="h-5 w-5 text-emerald-500" />
-              </div>
-              <h2 className="text-xl font-display font-bold text-text">
-                Results
-              </h2>
-            </div>
-            <p className="font-body text-text-muted leading-relaxed">
-              {cs.results}
-            </p>
-          </section>
-        </div>
-
-        {/* CTA */}
-        <div className="mt-16 pt-10 border-t border-surface-border text-center">
-          <p className="font-display font-semibold text-xl text-text mb-2">
-            Have a similar problem?
-          </p>
-          <p className="text-text-muted font-body mb-6">
-            Talk it through on a free 30-minute call, or send a short note first.
-          </p>
-          <div className="flex flex-wrap justify-center gap-3">
-            <a
-              href={BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="magnetic-btn inline-flex h-11 items-center justify-center rounded-full bg-primary px-6 font-display text-sm font-semibold text-white shadow-lg shadow-primary/30 hover:bg-primary-dark transition-colors duration-200"
-            >
-              Book a free call
-            </a>
-            <Link
-              href="/contact"
-              className="magnetic-btn inline-flex h-11 items-center justify-center rounded-full border border-ink/15 bg-surface px-6 font-display text-sm font-semibold text-ink hover:border-primary/50 hover:text-primary-dark transition-colors duration-200"
-            >
-              Send a message
-            </Link>
           </div>
         </div>
       </div>
+
+      {/* CTA */}
+      <aside className="border-t border-divider px-[var(--grid-margin)] pb-[var(--section-y)] pt-[clamp(6rem,9vw+3.9rem,12rem)]">
+        <div className="flex flex-col gap-y-10 lg:flex-row lg:items-end lg:gap-x-[var(--grid-gutter)]">
+          <div className="lg:w-2/3">
+            <p className="h1 text-ink">Have a similar problem?</p>
+          </div>
+          <div className="border-t border-dashed border-divider pt-8 lg:w-1/3 lg:border-l lg:border-t-0 lg:pl-9 lg:pt-16">
+            <p className="max-w-sm text-muted">
+              Talk it through on a free 30-minute call, or send a short note first.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <CtaButton href={BOOKING_URL} external label="Book a free call" />
+              <CtaButton href="/contact" label="Send a message" variant="outline" />
+            </div>
+          </div>
+        </div>
+      </aside>
     </article>
   );
 }

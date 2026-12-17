@@ -31,56 +31,52 @@ const STEPS = [
   },
 ];
 
+/** Numbered list: one ruled row per step, with the project visual at the end. */
 export function ProtocolSection() {
   return (
-    <section className="px-6 py-24 sm:px-10 sm:py-32 lg:px-16 lg:py-40">
-      <div className="mx-auto max-w-7xl">
-        <Reveal>
-          <SectionHeading
-            eyebrow="The protocol"
-            title="Three steps."
-            flourish="No surprises."
-            description="The same path whether the project is a vision model, an inbox automation, or a Shopify store."
-          />
-        </Reveal>
+    <section className="section-pad">
+      <Reveal>
+        <SectionHeading
+          eyebrow="The protocol"
+          title="Three steps."
+          flourish="No surprises."
+          description="The same path whether the project is a vision model, an inbox automation, or a Shopify store."
+        />
+      </Reveal>
 
-        <div className="mt-14 divide-y divide-divider border-y border-divider">
-          {STEPS.map((s) => (
-            <article
-              key={s.n}
-              className="grid gap-8 py-8 sm:py-10 lg:grid-cols-5 lg:gap-12"
-            >
-              <div className="lg:col-span-3">
-                <p className="font-display text-5xl font-bold tracking-tighter text-primary/25 sm:text-6xl">{s.n}</p>
-                <p className="eyebrow mt-4 text-primary-dark">╱ {s.eyebrow}</p>
-                <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                  {s.title}
-                </h3>
-                <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">{s.body}</p>
-                <ul className="mt-6 flex flex-wrap gap-2">
-                  {s.points.map((p) => (
-                    <li
-                      key={p}
-                      className="border-l border-divider py-1 pl-3 font-mono text-[11px] text-muted"
-                    >
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="lg:col-span-2">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={s.image}
-                  alt={s.alt}
-                  loading="lazy"
-                  className="aspect-[16/10] w-full rounded-2xl border border-divider object-cover"
-                />
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
+      <ol className="mt-14 border-b border-divider">
+        {STEPS.map((s) => (
+          <li
+            key={s.n}
+            className="grid gap-x-[var(--grid-gutter)] gap-y-5 border-t border-divider py-8 lg:grid-cols-12 lg:py-10"
+          >
+            <p className="label text-text-muted lg:col-span-1">{s.n}</p>
+            <div className="lg:col-span-4">
+              <p className="label label-sq text-ink">{s.eyebrow}</p>
+              <h3 className="h5 mt-4 text-ink">{s.title}</h3>
+            </div>
+            <div className="lg:col-span-4">
+              <p className="text-muted">{s.body}</p>
+              <ul className="mt-6 space-y-2">
+                {s.points.map((p) => (
+                  <li key={p} className="label border-l border-divider pl-3 text-text-muted">
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="lg:col-span-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={s.image}
+                alt={s.alt}
+                loading="lazy"
+                className="aspect-[4/3] w-full rounded object-cover"
+              />
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

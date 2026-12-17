@@ -6,10 +6,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useMutation } from "convex/react";
 import { api } from "../../../convex/_generated/api";
-import { ArrowUpRight, Calendar, CheckCircle2, Clock, Mail, MapPin } from "lucide-react";
 import { BOOKING_URL, CONTACT_EMAIL } from "@/lib/seo";
 import { Reveal } from "@/components/ui/motion";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { SectionHeading, btn } from "@/components/ui/section-heading";
+import { Arrow } from "@/components/ui/cta-button";
 import { Field, inputClass } from "@/components/ui/field";
 import { trackOpenAILead } from "@/lib/openai-pixel";
 
@@ -80,10 +80,12 @@ export function ConversionSection() {
     }
   };
 
+  const metaRow = "flex items-baseline justify-between gap-6 border-t border-divider py-4";
+
   return (
-    <section id="booking" className="px-6 py-24 sm:px-10 sm:py-32 lg:px-16 lg:py-40">
-      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12">
-        {/* Left: heading + contact cards */}
+    <section id="booking" className="section-pad border-t border-divider">
+      <div className="grid gap-x-[var(--grid-gutter)] gap-y-12 lg:grid-cols-12">
+        {/* Left: heading + contact details */}
         <Reveal className="lg:col-span-5">
           <SectionHeading
             eyebrow="Start here"
@@ -92,62 +94,54 @@ export function ConversionSection() {
             description="Book a free 30-minute call, or send a note and get a reply within 24–48 hours."
           />
 
-          <div data-reveal className="mt-10 space-y-3">
+          <div data-reveal className="mt-10 border-b border-divider">
             <a
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-4 border-t border-divider py-5 transition-colors hover:text-primary-dark"
+              className={`cta ${metaRow} transition-colors duration-[400ms] ease-site hover:text-primary`}
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary text-white shadow-lg shadow-primary/30">
-                <Calendar className="h-5 w-5" strokeWidth={2.2} />
+              <span>
+                <span className="h6 block">Book a free 30-minute call</span>
+                <span className="p-s mt-1 block text-muted">Google Meet · leave with a clear next step</span>
               </span>
-              <span className="flex-1">
-                <span className="block font-display text-sm font-semibold text-ink">Book a free 30-minute call</span>
-                <span className="block text-xs text-muted">Google Meet · leave with a clear next step</span>
-              </span>
-              <ArrowUpRight className="h-4 w-4 text-primary-dark transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <Arrow />
             </a>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="flex items-center gap-4 border-t border-divider py-5 transition-colors hover:text-primary-dark"
+              className={`${metaRow} transition-colors duration-[400ms] ease-site hover:text-primary`}
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary-dark">
-                <Mail className="h-5 w-5" strokeWidth={2.2} />
-              </span>
-              <span>
-                <span className="block font-display text-sm font-semibold text-ink">{CONTACT_EMAIL}</span>
-                <span className="block text-xs text-muted">Reply within 24–48 hours</span>
-              </span>
+              <span className="label text-text-muted">Email</span>
+              <span className="text-right">{CONTACT_EMAIL}</span>
             </a>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="flex items-center gap-3 border-t border-divider py-5">
-                <MapPin className="h-5 w-5 shrink-0 text-primary-dark" strokeWidth={2.2} />
-                <span className="text-xs leading-snug text-muted">Charlotte, NC · remote worldwide</span>
-              </div>
-              <div className="flex items-center gap-3 border-t border-divider py-5">
-                <Clock className="h-5 w-5 shrink-0 text-primary-dark" strokeWidth={2.2} />
-                <span className="text-xs leading-snug text-muted">Eastern time · English / Español</span>
-              </div>
+            <div className={metaRow}>
+              <span className="label text-text-muted">Reply time</span>
+              <span className="text-right">Within 24–48 hours</span>
+            </div>
+            <div className={metaRow}>
+              <span className="label text-text-muted">Location</span>
+              <span className="text-right">Charlotte, NC · remote worldwide</span>
+            </div>
+            <div className={metaRow}>
+              <span className="label text-text-muted">Hours</span>
+              <span className="text-right">Eastern time · English / Español</span>
             </div>
           </div>
 
-          <p data-reveal className="mt-6 text-xs leading-relaxed text-text-dim">
+          <p data-reveal className="p-s mt-6 text-text-muted">
             What you send here goes only to SIRA and is used to reply to you. No
             newsletters, no sharing.
           </p>
         </Reveal>
 
         {/* Right: form */}
-        <Reveal className="lg:col-span-7">
-          <div data-reveal className="border-t border-divider pt-6 sm:pt-8">
+        <Reveal className="lg:col-span-6 lg:col-start-7">
+          <div data-reveal>
             {submitted ? (
-              <div className="flex flex-col items-center justify-center gap-4 py-10 text-center">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-accent/15 text-accent-dark">
-                  <CheckCircle2 className="h-8 w-8" strokeWidth={2.2} />
-                </span>
-                <h3 className="font-display text-2xl font-bold tracking-tight text-ink">Message received.</h3>
-                <p className="max-w-sm text-sm leading-relaxed text-muted">
+              <div className="border-t border-divider pt-8">
+                <p className="label label-sq text-ink">Sent</p>
+                <h3 className="h4 mt-4 text-ink">Message received.</h3>
+                <p className="mt-4 max-w-sm text-muted">
                   Thanks. You&apos;ll hear back within 24–48 hours. If it&apos;s urgent, book a
                   call and we&apos;ll talk sooner.
                 </p>
@@ -155,10 +149,8 @@ export function ConversionSection() {
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
                 <div>
-                  <p className="eyebrow text-primary-dark">╱ Send a message</p>
-                  <h3 className="mt-2 font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
-                    Tell us about the project.
-                  </h3>
+                  <p className="label label-sq text-ink">Send a message</p>
+                  <h3 className="h5 mt-3 text-ink">Tell us about the project.</h3>
                 </div>
 
                 <div className="grid gap-5 sm:grid-cols-2">
@@ -200,15 +192,15 @@ export function ConversionSection() {
                   />
                 </Field>
 
-                {error && <p className="text-center text-sm text-red-500">{error}</p>}
+                {error && <p className="label text-red-600">{error}</p>}
 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="magnetic-btn inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-display text-sm font-semibold text-white shadow-lg shadow-primary/30 hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                  className={`cta ${btn.primary} w-full`}
                 >
                   {loading ? "Sending…" : "Send message"}
-                  <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} />
+                  <Arrow />
                 </button>
               </form>
             )}

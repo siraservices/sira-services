@@ -294,16 +294,16 @@ describe("ConversionSection", () => {
     expect(ctaLink!.getAttribute("href")).toMatch(/^https:\/\//);
   });
 
-  // BOOK-02: the booking card is the highlighted (primary-tinted) option and the
-  // form submit is a primary magnetic button.
+  // BOOK-02: the booking row is a real external link and the form submit uses
+  // the primary button style.
   it("BOOK-02: booking card is highlighted and the submit button is a primary CTA", () => {
     const allBookingLinks = screen.getAllByRole("link", { name: /book a free 30-minute call/i });
     const ctaLink = allBookingLinks.find(
-      (link) => link.getAttribute("target") === "_blank" && link.className.includes("border-primary"),
+      (link) => link.getAttribute("target") === "_blank" && link.className.includes("border-t"),
     );
     expect(ctaLink).toBeDefined();
 
     const submitButton = screen.getByRole("button", { name: /send message/i });
-    expect(submitButton.className).toContain("bg-primary");
+    expect(submitButton.className).toContain("bg-[color:var(--clr-header)]");
   });
 });

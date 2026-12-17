@@ -34,7 +34,7 @@ export default function Home() {
       <ServicesSection />
       <WorkSection />
       <TestimonialsSection />
-      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
+      <div className="px-[var(--grid-margin)]">
         <FounderBlock id="about" />
       </div>
       <CtaBanner />

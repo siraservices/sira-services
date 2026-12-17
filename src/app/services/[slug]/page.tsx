@@ -1,7 +1,7 @@
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import {
   BOOKING_URL,
   DEFAULT_OG_IMAGE,
@@ -12,7 +12,7 @@ import {
 } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { getFamily, getService, services, type ServiceCard } from "@/lib/services";
-import { btn } from "@/components/ui/section-heading";
+import { Arrow, CtaButton } from "@/components/ui/cta-button";
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -78,7 +78,32 @@ const DEFAULT_STEPS: ServiceCard[] = [
 
 const DEFAULT_PRICE = "Scoped on a free call";
 
-const h2 = "font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl";
+/** One ruled section: label (and optional heading) left, content right. */
+function Block({
+  label,
+  title,
+  children,
+}: {
+  label: string;
+  title?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="grid gap-x-[var(--grid-gutter)] gap-y-8 border-t border-divider py-[var(--section-y)] lg:grid-cols-12">
+      <div className="lg:col-span-4">
+        {title ? (
+          <>
+            <p className="label label-sq text-ink">{label}</p>
+            <h2 className="h4 mt-5 max-w-md text-ink">{title}</h2>
+          </>
+        ) : (
+          <h2 className="label label-sq text-ink">{label}</h2>
+        )}
+      </div>
+      <div className="lg:col-span-8">{children}</div>
+    </section>
+  );
+}
 
 export default function ServiceDetailPage({
   params,
@@ -91,7 +116,6 @@ export default function ServiceDetailPage({
     notFound();
   }
 
-  const Icon = service.icon;
   const path = `/services/${service.slug}`;
   const family = getFamily(service.family);
   const steps = service.steps ?? DEFAULT_STEPS;
@@ -110,8 +134,19 @@ export default function ServiceDetailPage({
     ...others.filter((s) => s.family !== service.family),
   ].slice(0, 3);
 
+  const crumb = "transition-colors duration-[400ms] ease-site hover:text-primary";
+  const featureList = (
+    <ul className="grid gap-x-[var(--grid-gutter)] border-b border-divider sm:grid-cols-2">
+      {service.features.map((feature) => (
+        <li key={feature} className="border-t border-divider py-4 text-ink">
+          {feature}
+        </li>
+      ))}
+    </ul>
+  );
+
   return (
-    <div className="pb-24 pt-36 sm:pt-40">
+    <div>
       <JsonLd
         data={serviceJsonLd({
           name: service.seoTitle,
@@ -127,246 +162,232 @@ export default function ServiceDetailPage({
           { name: service.title, path },
         ])}
       />
-      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
+      <div className="px-[var(--grid-margin)] pt-32 lg:pt-40">
         <nav aria-label="Breadcrumb">
-          <ol className="eyebrow flex flex-wrap items-center gap-2 text-muted">
+          <ol className="label flex flex-wrap items-center gap-2 text-text-muted">
             <li>
-              <Link href="/services" className="transition-colors hover:text-primary-dark">
+              <Link href="/services" className={crumb}>
                 Services
               </Link>
             </li>
-            <li aria-hidden="true">╱</li>
+            <li aria-hidden="true">/</li>
             <li>
-              <Link href={`/services#${family.slug}`} className="transition-colors hover:text-primary-dark">
+              <Link href={`/services#${family.slug}`} className={crumb}>
                 {family.title}
               </Link>
             </li>
-            <li aria-hidden="true">╱</li>
-            <li aria-current="page" className="text-primary-dark">
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-ink">
               {service.title}
             </li>
           </ol>
         </nav>
 
         {/* Hero: keyword H1, then the direct answer */}
-        <header className="mt-8 max-w-4xl">
-          <span className="flex h-11 w-11 items-center justify-center bg-primary/10 text-primary-dark">
-            <Icon className="h-5 w-5" strokeWidth={2.2} />
-          </span>
-          <h1 className="mt-6 font-display text-4xl font-bold leading-[1] tracking-tighter text-ink text-balance sm:text-5xl lg:text-6xl">
-            {service.h1}
-          </h1>
-          <p className="mt-6 text-lg leading-relaxed text-text-body sm:text-xl">{service.answer}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={btn.primary}>
-              Book a free call
-              <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} />
-            </a>
-            <Link href="/contact" className={btn.secondary}>
-              Send a message
-              <ArrowRight className="h-4 w-4" strokeWidth={2.4} />
-            </Link>
+        <header className="mt-10 pb-[var(--section-y)]">
+          <h1 className="h1 max-w-5xl text-ink text-balance">{service.h1}</h1>
+          <p className="p-l mt-8 max-w-3xl text-muted">{service.answer}</p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <CtaButton href={BOOKING_URL} external label="Book a free call" />
+            <CtaButton href="/contact" label="Send a message" variant="outline" />
           </div>
         </header>
 
         {/* At a glance */}
-        <dl className="mt-14 grid border-y border-divider sm:grid-cols-2 lg:grid-cols-4">
-          {glance.map((item) => (
+        <div className="rule" aria-hidden="true" />
+        <dl className="grid sm:grid-cols-2 lg:grid-cols-4">
+          {glance.map((item, i) => (
             <div
               key={item.label}
-              className="border-b border-divider py-5 last:border-b-0 sm:px-6 sm:first:pl-0 sm:[&:nth-child(n+3)]:border-b-0 lg:border-b-0 lg:border-l lg:first:border-l-0"
+              className={[
+                "border-dashed border-divider py-6 sm:pr-6",
+                i > 0 && "max-sm:border-t",
+                i > 1 && "sm:max-lg:border-t",
+                i % 2 === 1 && "sm:border-l sm:pl-6",
+                i === 2 && "lg:border-l lg:pl-6",
+              ]
+                .filter(Boolean)
+                .join(" ")}
             >
-              <dt className="eyebrow text-muted">{item.label}</dt>
-              <dd className="mt-2 font-display text-base font-semibold text-ink">{item.value}</dd>
+              <dt className="label text-text-muted">{item.label}</dt>
+              <dd className="h6 mt-4 text-ink">{item.value}</dd>
             </div>
           ))}
         </dl>
 
-        <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="space-y-16 lg:col-span-8">
-            {/* Who it is for */}
-            <section>
-              <p className="eyebrow text-primary-dark">╱ Who it is for</p>
-              <h2 className={`mt-3 ${h2}`}>This fits if one of these sounds familiar.</h2>
-              <ul className="mt-6 divide-y divide-divider border-y border-divider">
-                {service.audience.map((line, i) => (
-                  <li key={line} className="flex gap-4 py-4">
-                    <span aria-hidden="true" className="font-mono text-xs text-primary-dark">
-                      {String.fromCharCode(65 + i)}
-                    </span>
-                    <span className="leading-relaxed text-text-body">{line}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
+        {/* Who it is for */}
+        <Block label="Who it is for" title="This fits if one of these sounds familiar.">
+          <ul className="border-b border-divider">
+            {service.audience.map((line, i) => (
+              <li key={line} className="flex gap-6 border-t border-divider py-5">
+                <span aria-hidden="true" className="label pt-1 text-text-muted">
+                  {String.fromCharCode(65 + i)}
+                </span>
+                <span className="text-ink">{line}</span>
+              </li>
+            ))}
+          </ul>
+        </Block>
 
-            {/* What you get */}
-            <section>
-              <p className="eyebrow text-primary-dark">╱ What you get</p>
-              {service.deliverables ? (
-                <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                  {service.deliverables.map((card, i) => (
-                    <div key={card.title} className="border border-divider bg-surface p-6">
-                      <p className="font-mono text-xs text-primary-dark">{String(i + 1).padStart(2, "0")}</p>
-                      <h2 className="mt-3 font-display text-lg font-bold tracking-tight text-ink">{card.title}</h2>
-                      <p className="mt-2 text-sm leading-relaxed text-muted">{card.body}</p>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                  {service.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2.5 text-sm text-text-body">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" strokeWidth={2.4} />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
-
-            {/* How it runs */}
-            <section>
-              <p className="eyebrow text-primary-dark">╱ How it runs</p>
-              <ol className="mt-6 divide-y divide-divider border-y border-divider">
-                {steps.map((step, i) => (
-                  <li key={step.title} className="grid gap-2 py-5 sm:grid-cols-12 sm:gap-6">
-                    <p className="font-display text-3xl font-bold tracking-tighter text-primary/30 sm:col-span-2">
-                      {String(i + 1).padStart(2, "0")}
-                    </p>
-                    <h2 className="font-display text-lg font-bold text-ink sm:col-span-3">{step.title}</h2>
-                    <p className="text-sm leading-relaxed text-muted sm:col-span-7">{step.body}</p>
-                  </li>
-                ))}
-              </ol>
-            </section>
-
-            {/* Long-form detail */}
-            <section>
-              <p className="text-lg leading-relaxed text-text-body sm:text-xl">{service.intro}</p>
-              <div className="mt-12 space-y-12">
-                {service.sections.map((section) => (
-                  <div key={section.heading}>
-                    <h2 className={h2}>{section.heading}</h2>
-                    {section.body.map((paragraph, i) => (
-                      <p key={i} className="mt-4 leading-relaxed text-text-body">
-                        {paragraph}
-                      </p>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Proof */}
-            {service.proof && (
-              <section>
-                <Link
-                  href={service.proof.href}
-                  className="group grid overflow-hidden border border-divider bg-surface transition-shadow hover:shadow-card sm:grid-cols-2"
+        {/* What you get */}
+        <Block label="What you get">
+          {service.deliverables ? (
+            <ol className="border-b border-divider">
+              {service.deliverables.map((card, i) => (
+                <li
+                  key={card.title}
+                  className="grid gap-x-[var(--grid-gutter)] gap-y-2 border-t border-divider py-6 sm:grid-cols-8"
                 >
-                  {service.proof.image && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={service.proof.image}
-                      alt={service.proof.imageAlt ?? ""}
-                      loading="lazy"
-                      className="aspect-[16/10] h-full w-full object-cover"
-                    />
-                  )}
-                  <div className={`flex flex-col justify-center p-6 sm:p-8 ${service.proof.image ? "" : "sm:col-span-2"}`}>
-                    <p className="eyebrow text-primary-dark">╱ {service.proof.label}</p>
-                    <h2 className="mt-3 font-display text-xl font-bold tracking-tight text-ink group-hover:text-primary-dark sm:text-2xl">
-                      {service.proof.title}
-                    </h2>
-                    <span className={`${btn.link} mt-5`}>
-                      {service.proof.cta}
-                      <ArrowRight className="h-4 w-4" strokeWidth={2.4} />
-                    </span>
-                  </div>
-                </Link>
-              </section>
-            )}
+                  <p className="label pt-1 text-text-muted sm:col-span-1">
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="h6 text-ink sm:col-span-3">{card.title}</h3>
+                  <p className="text-muted sm:col-span-4">{card.body}</p>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            featureList
+          )}
+        </Block>
 
-            {/* FAQ */}
-            <section>
-              <h2 className={h2}>Frequently asked questions</h2>
-              <div className="mt-6 divide-y divide-divider border-y border-divider">
-                {service.faqs.map((faq) => (
-                  <details key={faq.q} className="group py-5">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-semibold text-ink">
-                      <h3>{faq.q}</h3>
-                      <span aria-hidden="true" className="text-primary-dark transition-transform group-open:rotate-45">+</span>
-                    </summary>
-                    <p className="mt-3 leading-relaxed text-text-body">{faq.a}</p>
-                  </details>
-                ))}
-              </div>
-            </section>
+        {/* What's included */}
+        {service.deliverables && <Block label="What's included">{featureList}</Block>}
+
+        {/* How it runs */}
+        <Block label="How it runs">
+          <ol className="border-b border-divider">
+            {steps.map((step, i) => (
+              <li
+                key={step.title}
+                className="grid gap-x-[var(--grid-gutter)] gap-y-2 border-t border-divider py-6 sm:grid-cols-8"
+              >
+                <p className="label pt-1 text-text-muted sm:col-span-1">
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+                <h3 className="h5 text-ink sm:col-span-3">{step.title}</h3>
+                <p className="text-muted sm:col-span-4">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </Block>
+
+        {/* Long-form detail */}
+        <section className="border-t border-divider py-[var(--section-y)]">
+          <div className="grid gap-x-[var(--grid-gutter)] lg:grid-cols-12">
+            <p className="p-l text-ink lg:col-span-8 lg:col-start-5">{service.intro}</p>
           </div>
-
-          <aside className="lg:col-span-4">
-            <div className="sticky top-28 space-y-6">
-              {service.deliverables && (
-                <section className="border border-divider bg-surface p-6">
-                  <p className="eyebrow text-primary-dark">╱ What&apos;s included</p>
-                  <ul className="mt-4 space-y-3">
-                    {service.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2.5 text-sm text-text-body">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" strokeWidth={2.4} />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
-              <section className="bg-deep p-6 text-white">
-                <p className="eyebrow text-primary-light">╱ Price</p>
-                <p className="mt-3 font-display text-lg font-bold tracking-tight">
-                  {service.price ?? "Scoped on a free 30-minute call."}
-                </p>
-                <p className="mt-2 text-sm text-white/65">
-                  You get a written read on fit, scope and price before any work starts.
-                </p>
-                <div className="mt-5 flex flex-col gap-2">
-                  <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={btn.primary}>
-                    Book a free call
-                    <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} />
-                  </a>
-                  <Link href="/contact" className={btn.secondaryDark}>
-                    Send a message
-                    <ArrowRight className="h-4 w-4" strokeWidth={2.4} />
-                  </Link>
+          <div className="mt-14">
+            {service.sections.map((section) => (
+              <div
+                key={section.heading}
+                className="grid gap-x-[var(--grid-gutter)] gap-y-4 border-t border-divider py-8 lg:grid-cols-12 lg:py-10"
+              >
+                <h2 className="h5 text-ink lg:col-span-4">{section.heading}</h2>
+                <div className="space-y-4 lg:col-span-8">
+                  {section.body.map((paragraph, i) => (
+                    <p key={i} className="text-muted">
+                      {paragraph}
+                    </p>
+                  ))}
                 </div>
-              </section>
-            </div>
-          </aside>
-        </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Proof */}
+        {service.proof && (
+          <section className="border-t border-divider py-[var(--section-y)]">
+            <Link
+              href={service.proof.href}
+              className="cta group grid items-end gap-x-[var(--grid-gutter)] gap-y-8 text-ink transition-colors duration-[400ms] ease-site hover:text-primary lg:grid-cols-12"
+            >
+              <div className={service.proof.image ? "lg:col-span-5" : "lg:col-span-12"}>
+                <p className="label label-sq text-ink">{service.proof.label}</p>
+                <h2 className="h4 mt-5">{service.proof.title}</h2>
+                <span className="label mt-8 inline-flex items-center gap-2 border-b border-current pb-1">
+                  {service.proof.cta}
+                  <Arrow />
+                </span>
+              </div>
+              {service.proof.image && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={service.proof.image}
+                  alt={service.proof.imageAlt ?? ""}
+                  loading="lazy"
+                  className="aspect-[16/10] w-full rounded object-cover lg:col-span-7"
+                />
+              )}
+            </Link>
+          </section>
+        )}
+
+        {/* FAQ */}
+        <section className="grid gap-x-[var(--grid-gutter)] gap-y-8 border-t border-divider py-[var(--section-y)] lg:grid-cols-12">
+          <h2 className="h4 text-ink lg:col-span-4">Frequently asked questions</h2>
+          <div className="border-b border-divider lg:col-span-8">
+            {service.faqs.map((faq) => (
+              <details key={faq.q} className="group border-t border-divider py-6">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-ink transition-colors duration-[400ms] ease-site hover:text-primary [&::-webkit-details-marker]:hidden">
+                  <h3 className="h5">{faq.q}</h3>
+                  <span
+                    aria-hidden="true"
+                    className="h5 text-ink transition-transform duration-[400ms] ease-site group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="mt-4 max-w-3xl text-muted">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
 
         {/* Related offers */}
-        <section className="mt-24 border-t border-divider pt-14">
+        <section className="border-t border-divider py-[var(--section-y)]">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <p className="eyebrow text-primary-dark">╱ Often comes next</p>
-            <Link href="/services" className={btn.link}>
-              All services
-              <ArrowRight className="h-4 w-4" strokeWidth={2.4} />
-            </Link>
+            <h2 className="label label-sq text-ink">Often comes next</h2>
+            <CtaButton href="/services" label="All services" variant="text" />
           </div>
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+          <div className="mt-10 border-t border-divider">
             {related.map((r) => (
               <Link
                 key={r.slug}
                 href={`/services/${r.slug}`}
-                className="lift-on-hover group border border-divider bg-surface p-5 transition-shadow hover:shadow-card"
+                className="cta group grid items-baseline gap-x-[var(--grid-gutter)] gap-y-2 border-b border-divider py-6 text-ink transition-colors duration-[400ms] ease-site hover:text-primary lg:grid-cols-12 lg:py-8"
               >
-                <r.icon className="h-5 w-5 text-primary-dark" strokeWidth={2.2} />
-                <p className="mt-3 font-display text-base font-bold text-ink group-hover:text-primary-dark">{r.title}</p>
-                <p className="mt-1 line-clamp-2 text-xs text-muted">{r.shortDescription}</p>
+                <span className="label text-text-muted lg:col-span-2">{r.eyebrow}</span>
+                <h3 className="h4 lg:col-span-5">{r.title}</h3>
+                <p className="p-s text-muted lg:col-span-4">{r.shortDescription}</p>
+                <span className="hidden justify-self-end text-base lg:col-span-1 lg:block">
+                  <Arrow />
+                </span>
               </Link>
             ))}
           </div>
         </section>
       </div>
+
+      {/* Price band */}
+      <section className="bg-deep px-[var(--grid-margin)] pb-[var(--section-y)] pt-[clamp(6rem,9vw+3.9rem,12rem)] text-white">
+        <div className="flex flex-col gap-y-10 lg:flex-row lg:items-end lg:gap-x-[var(--grid-gutter)]">
+          <div className="lg:w-2/3">
+            <h2 className="label label-sq text-white/70">Price</h2>
+            <p className="h2 mt-6">{service.price ?? "Scoped on a free 30-minute call."}</p>
+          </div>
+          <div className="border-t border-dashed border-[color:var(--clr-border)] pt-8 lg:w-1/3 lg:border-l lg:border-t-0 lg:pl-9 lg:pt-16">
+            <p className="max-w-sm text-white/65">
+              You get a written read on fit, scope and price before any work starts.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <CtaButton href={BOOKING_URL} external label="Book a free call" />
+              <CtaButton href="/contact" label="Send a message" variant="outline" />
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

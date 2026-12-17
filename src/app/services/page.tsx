@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { BOOKING_URL, breadcrumbJsonLd, buildMetadata, itemListJsonLd } from "@/lib/seo";
 import {
   families,
@@ -12,7 +11,8 @@ import {
 import { JsonLd } from "@/components/JsonLd";
 import { FounderBlock } from "@/components/FounderBlock";
 import { Reveal } from "@/components/ui/motion";
-import { SectionHeading, btn } from "@/components/ui/section-heading";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { Arrow, CtaButton } from "@/components/ui/cta-button";
 import { FamilySwitcher } from "./FamilySwitcher";
 
 export const metadata: Metadata = buildMetadata({
@@ -29,13 +29,11 @@ const PROCESS = [
   { step: "04", title: "Deploy", desc: "Shipped, monitored, documented, and handed over." },
 ];
 
-const container = "mx-auto max-w-7xl px-6 sm:px-10 lg:px-16";
-
 export default function ServicesPage() {
   const summary = `${services.length} open · ${plannedOffers.length} planned`;
 
   return (
-    <div className="pb-24 pt-36 sm:pt-40">
+    <div>
       <JsonLd
         data={itemListJsonLd(
           "SIRA services",
@@ -50,8 +48,8 @@ export default function ServicesPage() {
       />
 
       {/* Hero */}
-      <div className={container}>
-        <Reveal className="grid items-end gap-10 lg:grid-cols-12 lg:gap-16">
+      <section className="px-[var(--grid-margin)] pb-[var(--section-y)] pt-32 lg:pt-40">
+        <Reveal className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-x-[var(--grid-gutter)]">
           <SectionHeading
             as="h1"
             size="lg"
@@ -59,162 +57,139 @@ export default function ServicesPage() {
             title="Every way SIRA puts AI"
             flourish="to work in your business."
             description={`Engineer-led offers in five families. ${services.length} are open now. The other ${plannedOffers.length} open through 2027 as each one is scoped.`}
-            className="lg:col-span-8"
           />
-          <div data-reveal className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={btn.primary}>
-              Book a free call
-              <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} />
-            </a>
+          <div data-reveal className="shrink-0">
+            <CtaButton href={BOOKING_URL} external label="Book a free call" />
           </div>
         </Reveal>
-      </div>
+      </section>
 
       {/* Families */}
-      <div className="mt-16 sm:mt-20">
-        <FamilySwitcher
-          tabs={families.map(({ slug, number, title }) => ({ slug, number, title }))}
-          summary={summary}
-        />
+      <FamilySwitcher
+        tabs={families.map(({ slug, number, title }) => ({ slug, number, title }))}
+        summary={summary}
+      />
 
-        <div className={container}>
-          {families.map((family) => {
-            const open = getServicesByFamily(family.slug);
-            const planned = getPlannedByFamily(family.slug);
-            return (
-              <section
-                key={family.slug}
-                id={family.slug}
-                aria-labelledby={`${family.slug}-title`}
-                className="scroll-mt-36 border-b border-divider py-16 sm:py-24"
-              >
-                <Reveal className="grid gap-10 lg:grid-cols-12 lg:gap-16" stagger={0.06}>
-                  <div className="lg:col-span-4">
-                    <div className="lg:sticky lg:top-44">
-                      <p
-                        data-reveal
-                        aria-hidden="true"
-                        className="font-display text-6xl font-bold tracking-tighter text-primary/25 sm:text-7xl"
-                      >
-                        {family.number}
-                      </p>
-                      <h2
-                        data-reveal
-                        id={`${family.slug}-title`}
-                        className="mt-4 font-display text-3xl font-bold tracking-tighter text-ink sm:text-4xl"
-                      >
-                        {family.title}
-                      </h2>
-                      <p data-reveal className="mt-4 max-w-sm text-base leading-relaxed text-muted">
-                        {family.description}
-                      </p>
-                    </div>
-                  </div>
+      {families.map((family) => {
+        const open = getServicesByFamily(family.slug);
+        const planned = getPlannedByFamily(family.slug);
+        return (
+          <section
+            key={family.slug}
+            id={family.slug}
+            aria-labelledby={`${family.slug}-title`}
+            className="section-pad scroll-mt-28 border-b border-divider"
+          >
+            <Reveal
+              className="grid gap-x-[var(--grid-gutter)] gap-y-10 lg:grid-cols-12"
+              stagger={0.06}
+            >
+              <div className="lg:col-span-4">
+                <div className="lg:sticky lg:top-40">
+                  <p data-reveal aria-hidden="true" className="label label-sq text-ink">
+                    {family.number}
+                  </p>
+                  <h2 data-reveal id={`${family.slug}-title`} className="h3 mt-5 text-ink">
+                    {family.title}
+                  </h2>
+                  <p data-reveal className="mt-5 max-w-sm text-muted">
+                    {family.description}
+                  </p>
+                </div>
+              </div>
 
-                  <ul className="border-t border-divider lg:col-span-8">
-                    {open.map((offer) => {
-                      const Icon = offer.icon;
-                      return (
-                        <li key={offer.slug} data-reveal className="border-b border-divider">
-                          <Link
-                            href={`/services/${offer.slug}`}
-                            className="group grid gap-x-6 gap-y-2 py-6 transition-colors duration-300 hover:bg-surface sm:grid-cols-12 sm:items-center sm:px-4 sm:py-7"
-                          >
-                            <span className="flex items-center gap-3 sm:col-span-5">
-                              <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-primary/10 text-primary-dark transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
-                                <Icon className="h-5 w-5" strokeWidth={2.2} />
-                              </span>
-                              <span className="font-display text-xl font-bold tracking-tight text-ink group-hover:text-primary-dark">
-                                {offer.title}
-                              </span>
-                            </span>
-                            <span className="text-sm leading-relaxed text-muted sm:col-span-5">
-                              {offer.shortDescription}
-                            </span>
-                            <span className="flex items-center gap-2 sm:col-span-2 sm:justify-end">
-                              <span className="eyebrow text-primary-dark">Open</span>
-                              <ArrowRight
-                                className="h-4 w-4 text-primary-dark transition-transform duration-300 group-hover:translate-x-1"
-                                strokeWidth={2.4}
-                              />
-                            </span>
-                          </Link>
-                        </li>
-                      );
-                    })}
-                    {planned.map((offer) => (
-                      <li
-                        key={offer.title}
-                        data-reveal
-                        className="grid gap-x-6 gap-y-2 border-b border-divider py-6 sm:grid-cols-12 sm:items-center sm:px-4"
-                      >
-                        <h3 className="font-display text-lg font-semibold tracking-tight text-ink/60 sm:col-span-5 sm:pl-[52px]">
-                          {offer.title}
-                        </h3>
-                        <p className="text-sm leading-relaxed text-muted sm:col-span-5">
-                          {offer.description}
-                        </p>
-                        <p className="eyebrow text-muted sm:col-span-2 sm:text-right">Planned 2027</p>
-                      </li>
-                    ))}
-                  </ul>
-                </Reveal>
-              </section>
-            );
-          })}
-        </div>
-      </div>
+              <ul className="border-t border-divider lg:col-span-8">
+                {open.map((offer) => (
+                  <li key={offer.slug} data-reveal className="border-b border-divider">
+                    <Link
+                      href={`/services/${offer.slug}`}
+                      className="cta group grid items-baseline gap-x-[var(--grid-gutter)] gap-y-2 py-6 text-ink transition-colors duration-[400ms] ease-site hover:text-primary sm:grid-cols-12 lg:py-8"
+                    >
+                      <h3 className="h4 sm:col-span-5">{offer.title}</h3>
+                      <span className="p-s text-muted sm:col-span-5">{offer.shortDescription}</span>
+                      <span className="flex items-center gap-3 sm:col-span-2 sm:justify-end">
+                        <span className="label">Open</span>
+                        <Arrow />
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+                {planned.map((offer) => (
+                  <li
+                    key={offer.title}
+                    data-reveal
+                    className="grid items-baseline gap-x-[var(--grid-gutter)] gap-y-2 border-b border-divider py-6 sm:grid-cols-12"
+                  >
+                    <h3 className="h6 text-muted sm:col-span-5">{offer.title}</h3>
+                    <p className="p-s text-muted sm:col-span-5">{offer.description}</p>
+                    <p className="label text-text-muted sm:col-span-2 sm:text-right">Planned 2027</p>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </section>
+        );
+      })}
 
-      <div className={container}>
-        {/* Process */}
-        <Reveal className="py-20 sm:py-28">
+      {/* Process */}
+      <section className="section-pad">
+        <Reveal>
           <SectionHeading
-            align="center"
             eyebrow="How it runs"
             title="Four steps."
             flourish="Same for every project."
           />
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PROCESS.map((phase) => (
-              <div key={phase.step} data-reveal className="rounded-3xl border border-divider bg-surface p-6 shadow-soft">
-                <p className="font-display text-4xl font-bold tracking-tighter text-primary/30">{phase.step}</p>
-                <h3 className="mt-4 font-display text-lg font-bold text-ink">{phase.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{phase.desc}</p>
-              </div>
+          <div className="rule mt-14" aria-hidden="true" />
+          <ol className="grid sm:grid-cols-2 lg:grid-cols-4">
+            {PROCESS.map((phase, i) => (
+              <li
+                key={phase.step}
+                data-reveal
+                className={[
+                  "border-dashed border-divider py-8 sm:pr-6",
+                  i > 0 && "max-sm:border-t",
+                  i > 1 && "sm:max-lg:border-t",
+                  i % 2 === 1 && "sm:border-l sm:pl-6",
+                  i === 2 && "lg:border-l lg:pl-6",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+              >
+                <p className="label text-text-muted">{phase.step}</p>
+                <h3 className="h5 mt-6 text-ink">{phase.title}</h3>
+                <p className="mt-3 text-muted">{phase.desc}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </Reveal>
+      </section>
 
+      <div className="px-[var(--grid-margin)]">
         <FounderBlock />
+      </div>
 
-        {/* CTA */}
-        <Reveal className="bg-deep px-6 py-14 text-white sm:px-12 sm:py-20">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl">
-              <h2 data-reveal className="font-display text-3xl font-bold leading-[1.02] tracking-tighter sm:text-5xl">
-                Not sure which one fits?
-                <br />
-                <span className="font-serif font-medium italic tracking-normal text-primary-light">
-                  Start with a call.
-                </span>
-              </h2>
-              <p data-reveal className="mt-5 text-base leading-relaxed text-white/65 sm:text-lg">
-                Thirty minutes, free. You leave with a written read on fit, scope and price.
-              </p>
-            </div>
-            <div data-reveal className="flex flex-wrap gap-3">
-              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={btn.primary}>
-                Book a free call
-                <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} />
-              </a>
-              <Link href="/contact" className={btn.secondaryDark}>
-                Send a message
-                <ArrowRight className="h-4 w-4" strokeWidth={2.4} />
-              </Link>
+      {/* CTA */}
+      <section className="bg-deep px-[var(--grid-margin)] pb-[var(--section-y)] pt-[clamp(6rem,9vw+3.9rem,12rem)] text-white">
+        <Reveal className="flex flex-col gap-y-10 lg:flex-row lg:items-end lg:gap-x-[var(--grid-gutter)]">
+          <div className="lg:w-2/3">
+            <h2 data-reveal className="h1">
+              Not sure which one fits? Start with a call.
+            </h2>
+          </div>
+          <div
+            data-reveal
+            className="border-t border-dashed border-[color:var(--clr-border)] pt-8 lg:w-1/3 lg:border-l lg:border-t-0 lg:pl-9 lg:pt-16"
+          >
+            <p className="max-w-sm text-white/65">
+              Thirty minutes, free. You leave with a written read on fit, scope and price.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <CtaButton href={BOOKING_URL} external label="Book a free call" />
+              <CtaButton href="/contact" label="Send a message" variant="outline" />
             </div>
           </div>
         </Reveal>
-      </div>
+      </section>
     </div>
   );
 }

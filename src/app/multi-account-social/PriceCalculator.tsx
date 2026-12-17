@@ -9,11 +9,11 @@ export function PriceCalculator() {
   const { seats, per, total, minApplied } = monthlyPrice(accounts, platforms);
 
   return (
-    <div className="rounded-4xl border border-divider bg-surface p-8 shadow-card">
-      <p className="font-display text-sm font-semibold text-muted">Price your plan</p>
-      <label htmlFor="mas-accounts" className="mt-6 flex items-center justify-between text-sm font-semibold text-ink">
+    <div className="border-t border-divider pt-6">
+      <p className="label label-sq text-ink">Price your plan</p>
+      <label htmlFor="mas-accounts" className="mt-8 flex items-baseline justify-between gap-4 text-ink">
         Accounts (locations, product lines or audiences)
-        <span className="font-mono text-primary-dark">{accounts}</span>
+        <span className="label text-ink">{accounts}</span>
       </label>
       <input
         id="mas-accounts"
@@ -22,11 +22,11 @@ export function PriceCalculator() {
         max={25}
         value={accounts}
         onChange={(e) => setAccounts(Number(e.target.value))}
-        className="mt-2 w-full accent-primary"
+        className="mt-3 w-full accent-[color:var(--clr-header)]"
       />
-      <label htmlFor="mas-platforms" className="mt-5 flex items-center justify-between text-sm font-semibold text-ink">
+      <label htmlFor="mas-platforms" className="mt-6 flex items-baseline justify-between gap-4 text-ink">
         Platforms per account
-        <span className="font-mono text-primary-dark">{platforms}</span>
+        <span className="label text-ink">{platforms}</span>
       </label>
       <input
         id="mas-platforms"
@@ -35,14 +35,14 @@ export function PriceCalculator() {
         max={PLATFORMS.length}
         value={platforms}
         onChange={(e) => setPlatforms(Number(e.target.value))}
-        className="mt-2 w-full accent-primary"
+        className="mt-3 w-full accent-[color:var(--clr-header)]"
       />
-      <p className="mt-2 text-xs text-muted">{PLATFORMS.slice(0, platforms).join(", ")}</p>
-      <p className="mt-7 font-display text-5xl font-bold tracking-tighter text-ink">
+      <p className="label mt-3 text-text-muted">{PLATFORMS.slice(0, platforms).join(", ")}</p>
+      <p className="h1 mt-8 border-t border-divider pt-6 text-ink">
         ${total.toLocaleString("en-US")}
-        <span className="ml-1 text-lg font-semibold tracking-normal text-muted">a month</span>
+        <span className="p-l ml-2 text-muted">a month</span>
       </p>
-      <p className="mt-2 text-sm text-muted">
+      <p className="p-s mt-3 text-muted">
         {seats} account-platforms at ${per} each.
         {per < 250 ? " Volume price applied." : ` $200 each from ${VOLUME_FROM} account-platforms.`}
         {minApplied ? ` Plans start at ${MIN_SEATS} account-platforms.` : ""}

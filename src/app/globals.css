@@ -2,30 +2,56 @@
 @tailwind components;
 @tailwind utilities;
 
-/* SIRA design system v2 tokens (see tailwind.config.ts for the slots) */
+/* SIRA design system v3 tokens. Reference: design-system/ntop-mirror/GUIDE.md.
+   Five semantic colors drive everything; [data-theme="dark"] swaps them. */
 :root {
-  --ink: #231F1B;
-  --paper: #F5F2EB;
-  --font-serif: Georgia, "Times New Roman", serif;
-  --charcoal: #302D29;
-  --muted: #6C655E;
+  --clr-bg: #F6F2EF;
+  --clr-header: #0D0C0B;
+  --clr-text: #6D6C6A;
+  --clr-border: #C8C4BF;
+  --clr-highlight: #C15D3B; /* terracotta, hover states only */
+  --clr-highlight-fill: #9D4126; /* button hover fill: white label reads at 6.6:1 */
+  --clr-on-highlight: #FFFFFF;
+
+  /* Legacy names still read by a few components */
+  --ink: #0D0C0B;
+  --paper: #F6F2EF;
+  --charcoal: #323232;
+  --muted: #6D6C6A;
   --primary: #C15D3B;
   --primary-dark: #9D4126;
   --primary-light: #E79776;
   --primary-rgb: 193, 93, 59;
   --accent: #AF7139;
-  --deep: #201F1D;
-  --radius-pill: 999px;
+  --deep: #0D0C0B;
 
-  /* Glass system: frosted paper floating over the page. */
-  --glass-tint: 245 242 235;
-  --glass-alpha-subtle: 0.72;
-  --glass-alpha: 0.88;
-  --glass-alpha-strong: 0.96;
-  --glass-border: rgba(35, 31, 27, 0.12);
-  --glass-highlight: rgba(255, 255, 255, 0.75);
-  --glass-shadow: 0 12px 32px -16px rgba(26, 26, 26, 0.18);
-  --glass-shadow-strong: 0 24px 60px -24px rgba(26, 26, 26, 0.28);
+  --radius: 0.25rem;
+  --ease: cubic-bezier(.15, 1, .3, 1);
+  --grid-gutter: clamp(1rem, .751vw + .824rem, 1.5rem);
+  --grid-margin: clamp(1.5rem, 3.756vw + .62rem, 4rem);
+  --section-y: clamp(3rem, 4.507vw + 1.944rem, 6rem);
+}
+/* Dark surfaces set the same variables, so theme-aware buttons work on them. */
+.bg-deep,
+.glass-dark {
+  --clr-bg: #0D0C0B;
+  --clr-header: #F6F2EF;
+  --clr-text: #C8C4BF;
+  --clr-border: #323232;
+  --clr-highlight: #E79776;
+  --clr-highlight-fill: #E79776;
+  --clr-on-highlight: #0D0C0B;
+}
+[data-theme="dark"] {
+  --clr-bg: #0D0C0B;
+  --clr-header: #F6F2EF;
+  --clr-text: #C8C4BF;
+  --clr-border: #323232;
+  --clr-highlight: #E79776;
+  --clr-highlight-fill: #E79776;
+  --clr-on-highlight: #0D0C0B;
+  background-color: var(--clr-bg);
+  color: var(--clr-header);
 }
 
 @layer base {
@@ -35,228 +61,171 @@
   }
   body {
     overflow-x: hidden;
+    font-weight: 500;
+    letter-spacing: -0.01em;
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* Glass tiers. Glass marks elevation: things that float above the     */
-/* page. Long reading content stays solid.                             */
-/* ------------------------------------------------------------------ */
 @layer components {
-  .glass-subtle,
-  .glass,
-  .glass-strong {
-    border: 1px solid var(--glass-border);
-    /* 1px top highlight sells the "pane of glass" edge */
-    box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+  /* Fluid type scale, 375px to 1440px viewports. Ratio 1.2 on phones, 1.25 on desktop. */
+  .h0, .h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
-  .glass-subtle {
-    background-color: rgb(var(--glass-tint) / var(--glass-alpha-subtle));
-    -webkit-backdrop-filter: blur(8px) saturate(140%);
-    backdrop-filter: blur(8px) saturate(140%);
+  .h0 { font-size: clamp(2.613rem, 7.967vw + .746rem, 7.916rem); line-height: .92; }
+  .h1 { font-size: clamp(2.488rem, 3.874vw + 1.58rem, 5.066rem); line-height: .97; }
+  .h2 { font-size: clamp(2.074rem, 2.973vw + 1.377rem, 4.053rem); line-height: 1; }
+  .h3 { font-size: clamp(1.728rem, 2.275vw + 1.195rem, 3.243rem); line-height: 1.1; }
+  .h4 { font-size: clamp(1.44rem, 1.734vw + 1.034rem, 2.594rem); line-height: 1.15; }
+  .h5 { font-size: clamp(1.2rem, 1.315vw + .892rem, 2.075rem); line-height: 1.2; }
+  .h6 { font-size: clamp(1.2rem, .691vw + 1.038rem, 1.66rem); line-height: 1.3; letter-spacing: -0.01em; }
+  .p-l { font-size: clamp(.875rem, .681vw + .715rem, 1.328rem); line-height: 1.4; }
+  .p-s { font-size: .875rem; line-height: 1.4; }
+
+  /* Mono uppercase label: nav, buttons, eyebrows, captions, form labels. */
+  .label, .eyebrow {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: .75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: normal;
+    text-transform: uppercase;
   }
-  .glass {
-    background-color: rgb(var(--glass-tint) / var(--glass-alpha));
-    -webkit-backdrop-filter: blur(20px) saturate(150%);
-    backdrop-filter: blur(20px) saturate(150%);
+  /* Eyebrow marker: 8px solid square before the label. */
+  .label-sq {
+    display: inline-flex;
+    align-items: baseline;
+    column-gap: .5rem;
   }
-  .glass-strong {
-    background-color: rgb(var(--glass-tint) / var(--glass-alpha-strong));
-    -webkit-backdrop-filter: blur(22px) saturate(160%);
-    backdrop-filter: blur(22px) saturate(160%);
-    box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow-strong);
-  }
-  /* Dark glass for buttons and panels over photography / deep sections */
-  .glass-dark {
-    background: rgba(15, 20, 25, 0.75);
-    -webkit-backdrop-filter: blur(20px);
-    backdrop-filter: blur(20px);
+  .label-sq::before {
+    content: "";
+    flex: none;
+    width: .5rem;
+    height: .5rem;
+    background: currentColor;
   }
 
-  /* 5% film grain over the whole page; fixed, so it is composited once. */
-  .noise-overlay {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.05;
-    mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  /* CTA shimmer + lift */
-  .magnetic-btn {
+  /* Section rule: hairline with a 12px tick at each end. */
+  .rule {
     position: relative;
-    overflow: hidden;
-    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    height: .75rem;
   }
-  .magnetic-btn:hover {
-    transform: scale(1.03) translateY(-1px);
+  .rule::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: var(--clr-border);
   }
-  .magnetic-btn:active {
-    transform: scale(0.98);
-  }
-  .magnetic-btn::before {
+  .rule::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0));
-    transform: translateY(100%);
-    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    pointer-events: none;
+    border-inline: 1px solid var(--clr-border);
   }
-  .magnetic-btn:hover::before {
-    transform: translateY(0);
+
+  /* Full-bleed section padding on the fluid grid margin. */
+  .section-pad {
+    padding: var(--section-y) var(--grid-margin);
   }
+
+  /* Former glass tiers, now flat. The class names stay until each component
+     is rebuilt; they draw a solid surface with a hairline border. */
+  .glass-subtle,
+  .glass,
+  .glass-strong {
+    background-color: #F6F2EF;
+    border: 1px solid #C8C4BF;
+  }
+  .glass-dark {
+    background-color: #0D0C0B;
+  }
+
+  /* CtaButton: rolling label and turning arrow (see ui/cta-button.tsx). */
+  .cta-roll {
+    display: block;
+    overflow: clip;
+    line-height: 1.2;
+  }
+  .cta-roll > span {
+    display: block;
+    position: relative;
+    transition: transform .8s var(--ease);
+  }
+  .cta-roll > span::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 100%;
+    left: 0;
+  }
+  .cta-arrow {
+    flex: none;
+    height: .6em;
+    width: auto;
+    transform: rotate(-45deg);
+    transition: transform .8s var(--ease);
+  }
+  .cta:hover .cta-roll > span {
+    transform: translateY(-100%);
+  }
+  .cta:hover .cta-arrow {
+    transform: rotate(0);
+  }
+  .cta-text::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform-origin: 0;
+    transition: transform .8s var(--ease);
+  }
+  .cta-text:hover::after {
+    transform: scaleX(0);
+    transform-origin: 100%;
+  }
+
   .lift-on-hover {
-    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition: transform .4s var(--ease);
   }
   .lift-on-hover:hover {
     transform: translateY(-1px);
   }
-  .gradient-text {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .ring-pulse {
-    animation: ring-pulse 2s infinite;
-  }
-  .grid-bg {
-    background-image: linear-gradient(rgba(var(--primary-rgb), 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(var(--primary-rgb), 0.07) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-  .grid-bg-dark {
-    background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
   .text-balance {
     text-wrap: balance;
   }
-  /* Type roles */
-  .eyebrow {
-    @apply font-mono text-[10px] uppercase tracking-[0.18em] sm:text-xs;
-  }
 }
 
-@keyframes ring-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(var(--primary-rgb), 0.6); }
-  70% { box-shadow: 0 0 0 14px rgba(var(--primary-rgb), 0); }
-  100% { box-shadow: 0 0 0 0 rgba(var(--primary-rgb), 0); }
-}
-@keyframes pillar-sweep {
-  0% { transform: translateX(-100%); }
-  50%, 100% { transform: translateX(100%); }
-}
-
-/* Frosted scrim behind modals: the page stays visible but out of focus,
-   so the dialog reads as a layer above it rather than a new screen. */
+/* Scrim behind modals: a flat dim, no blur. */
 .modal-scrim {
-  background-color: rgb(var(--glass-tint) / 0.55);
-  -webkit-backdrop-filter: blur(10px) saturate(120%);
-  backdrop-filter: blur(10px) saturate(120%);
+  background-color: rgba(13, 12, 11, 0.5);
 }
-
-/* No backdrop-filter support: fall back to solid surfaces. */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass-subtle,
-  .glass {
-    background-color: #F5F2EB;
-  }
-  .glass-strong {
-    background-color: #FBF9F4;
-  }
-  .glass-dark {
-    background-color: #201F1D;
-  }
-  .modal-scrim {
-    background-color: rgba(26, 26, 26, 0.5);
-  }
-}
-
-/* Reduce transparency: swap glass for opaque surfaces with the same
-   borders and hierarchy, instead of just stripping the effect. */
-@media (prefers-reduced-transparency: reduce) {
-  .glass-subtle,
-  .glass,
-  .glass-strong,
-  .glass-dark {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  .glass-subtle,
-  .glass {
-    background-color: #F5F2EB;
-  }
-  .glass-strong {
-    background-color: #FFFFFF;
-  }
-  .glass-dark {
-    background-color: #201F1D;
-  }
-  .site-backdrop,
-  .noise-overlay {
-    display: none;
-  }
-  .modal-scrim {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background-color: rgba(26, 26, 26, 0.55);
-  }
-}
-
-/* Staggered animation delays */
-.stagger-1 { animation-delay: 0.1s; }
-.stagger-2 { animation-delay: 0.2s; }
-.stagger-3 { animation-delay: 0.3s; }
-.stagger-4 { animation-delay: 0.4s; }
-.stagger-5 { animation-delay: 0.5s; }
 
 /* Smooth scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #F5F2EB;
+  background: #F6F2EF;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C15D3B;
-  border-radius: 10px;
+  background: #C8C4BF;
+  border-radius: 0;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9D4126;
+  background: #6D6C6A;
 }
 
 /* Selection */
 ::selection {
-  background: #C15D3B;
-  color: #231F1B;
-}
-
-/* Hero inspection frame: one orchestrated load moment — each detection box
-   draws itself, then its label appears. Static under reduced motion. */
-.det {
-  opacity: 0;
-  animation: det-in 0.5s ease-out forwards;
-}
-.det-box {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: det-draw 0.7s ease-out forwards;
-  animation-delay: inherit;
-}
-@keyframes det-in {
-  to { opacity: 1; }
-}
-@keyframes det-draw {
-  to { stroke-dashoffset: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .det { opacity: 1; animation: none; }
-  .det-box { stroke-dashoffset: 0; animation: none; }
+  background: #0D0C0B;
+  color: #F6F2EF;
 }
 
 /* Reduced motion */
@@ -271,49 +240,115 @@
 
 /* Prose styling for blog posts */
 .prose {
-  @apply max-w-none;
+  @apply max-w-none text-text-body;
+  line-height: 1.6;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  @apply font-display text-ink;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 .prose h1 {
-  @apply text-3xl font-bold mt-8 mb-4 font-display text-text;
+  font-size: clamp(1.75rem, 1.127vw + 1.486rem, 2.5rem);
+  margin: 3rem 0 1rem;
 }
 
 .prose h2 {
-  @apply text-2xl font-semibold mt-6 mb-3 font-display text-text;
+  font-size: clamp(1.5rem, 0.751vw + 1.324rem, 2rem);
+  margin: 2.75rem 0 1rem;
 }
 
 .prose h3 {
-  @apply text-xl font-semibold mt-4 mb-2 font-display text-text;
+  font-size: clamp(1.25rem, 0.376vw + 1.162rem, 1.5rem);
+  margin: 2rem 0 0.75rem;
+}
+
+.prose h4 {
+  font-size: 1.125rem;
+  margin: 1.75rem 0 0.5rem;
 }
 
 .prose p {
-  @apply mb-4 leading-relaxed text-text-body;
+  margin-bottom: 1.25rem;
+}
+
+.prose ul,
+.prose ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.25rem;
 }
 
 .prose ul {
-  @apply list-disc list-inside mb-4 text-text-body;
+  list-style: disc;
 }
 
 .prose ol {
-  @apply list-decimal list-inside mb-4 text-text-body;
+  list-style: decimal;
+}
+
+.prose li {
+  margin-bottom: 0.4rem;
+}
+
+.prose li::marker {
+  @apply text-text-muted;
 }
 
 .prose code {
-  @apply bg-surface-alt text-primary px-1.5 py-0.5 rounded text-sm;
+  @apply rounded border border-divider font-mono text-ink;
+  padding: 0.1em 0.35em;
+  font-size: 0.875em;
 }
 
 .prose pre {
-  @apply bg-slate-900 text-slate-100 p-4 rounded-lg overflow-x-auto mb-4;
+  @apply overflow-x-auto rounded bg-deep;
+  color: #f6f2ef;
+  padding: 1.25rem;
+  margin: 1.75rem 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.prose pre code {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
 }
 
 .prose blockquote {
-  @apply border-l-4 border-primary pl-4 italic my-4 text-text-body;
+  @apply border-l border-divider text-ink;
+  padding-left: 1.25rem;
+  margin: 1.75rem 0;
+  font-style: normal;
 }
 
 .prose a {
-  @apply text-primary hover:text-primary-light transition-colors underline underline-offset-2;
+  @apply text-ink underline underline-offset-4 transition-colors duration-[400ms] ease-site hover:text-primary;
+  text-decoration-thickness: 1px;
 }
 
 .prose strong {
-  @apply text-text font-semibold;
+  @apply font-semibold text-ink;
+}
+
+.prose img {
+  @apply rounded;
+  margin: 2rem 0;
+}
+
+.prose hr {
+  @apply border-divider;
+  margin: 2.5rem 0;
 }

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { DUR, STAGGER, siteEase } from "@/lib/motion";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -23,8 +24,8 @@ export function prefersReducedMotion() {
 export function Reveal({
   children,
   className,
-  stagger = 0.12,
-  y = 36,
+  stagger = STAGGER,
+  y = 24,
   as: Tag = "div",
 }: {
   children: ReactNode;
@@ -50,9 +51,9 @@ export function Reveal({
       gsap.to(targets, {
         y: 0,
         opacity: 1,
-        duration: 0.8,
+        duration: DUR.slow,
         stagger,
-        ease: "power3.out",
+        ease: siteEase,
         clearProps: "transform,opacity",
       });
     };
@@ -94,7 +95,7 @@ export function CountUp({
   suffix = "",
   prefix = "",
   decimals = 0,
-  duration = 2000,
+  duration = DUR.slow * 2000,
   className,
 }: {
   end: number;
@@ -125,7 +126,7 @@ export function CountUp({
         const t0 = performance.now();
         const tick = (now: number) => {
           const t = Math.min(1, (now - t0) / duration);
-          render(end * (1 - Math.pow(1 - t, 3)));
+          render(end * siteEase(t));
           if (t < 1) requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);

@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // The geist font package ships untranspiled next/font calls.
+  transpilePackages: ["geist"],
   async redirects() {
     return [
       // /about was folded into the founder block on /services.
