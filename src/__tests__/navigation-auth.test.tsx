@@ -145,11 +145,11 @@ describe("Navigation - Auth States", () => {
     render(<Navigation />);
 
     expect(screen.getByText("Services")).toBeInTheDocument();
-    expect(screen.getByText("About")).toBeInTheDocument();
+    expect(screen.queryByText("About")).not.toBeInTheDocument();
     expect(screen.getByText("Blog")).toBeInTheDocument();
     expect(screen.getByText("Contact")).toBeInTheDocument();
-    // Services/About pages were restored after the initial scaffold and carry
-    // the core SEO content, so they belong in the primary nav.
+    // The Services page carries the core SEO content, so it belongs in the
+    // primary nav. The About page was removed (Dec 2026).
     expect(screen.getByText("Case studies")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Book a call/ })).toHaveAttribute(
       "href",

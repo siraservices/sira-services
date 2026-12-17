@@ -76,7 +76,7 @@ const ORG_ID = `${SITE_URL}/#organization`;
 
 /**
  * Service-area business: city/region only, no street address. Matches the
- * "Charlotte, NC" location shown on /about.
+ * "Charlotte, NC" service area.
  */
 const ORG_ADDRESS = {
   "@type": "PostalAddress",
@@ -89,7 +89,7 @@ const AREA_SERVED = [
   { "@type": "City", name: "Charlotte", containedInPlace: { "@type": "State", name: "North Carolina" } },
   { "@type": "Country", name: "United States" },
 ];
-const FOUNDER_ID = `${SITE_URL}/about#founder`;
+const FOUNDER_ID = `${SITE_URL}/#founder`;
 
 export function organizationJsonLd() {
   return {
@@ -145,7 +145,7 @@ export function organizationJsonLd() {
         description:
           "Licensed Professional Engineer and AI engineer building machine learning, computer vision and automation systems.",
         worksFor: { "@id": ORG_ID },
-        url: `${SITE_URL}/about`,
+        url: SITE_URL,
       },
       {
         "@type": "WebSite",

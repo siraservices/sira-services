@@ -19,7 +19,6 @@ Sira Services is a freelancing/consulting website built with **Next.js 14** (App
 ```
 src/
   app/              # Next.js App Router pages
-    about/          # About page
     admin/          # Admin dashboard (leads, posts)
     auth/           # Auth route handler
     blog/           # Blog listing + [slug] detail
