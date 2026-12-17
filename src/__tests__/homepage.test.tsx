@@ -134,18 +134,18 @@ describe("Homepage", () => {
 
   // HERO-02: page renders a paragraph with supporting subtext
   it("HERO-02: renders supporting subtext paragraph with key business/AI phrases", () => {
-    // HeroSection has a <p> positioning SIRA around production-grade ML/CV work
-    const subtext = screen.getByText(/real, messy data/i);
+    // HeroSection has a <p> positioning SIRA around getting AI into production
+    const subtext = screen.getByText(/gets it into production/i);
     expect(subtext).toBeInTheDocument();
   });
 
   // HERO-03: hero renders a "Check project fit" button that opens the intake modal,
-  // next to a primary "Book a free 30-min call" link that points at a real URL.
+  // next to a primary "Talk through a project" link that points at a real URL.
   it("HERO-03: renders the fit-check button and a working booking link in the hero", () => {
     const ctaButtons = screen.getAllByRole("button", { name: /check project fit/i });
     expect(ctaButtons.length).toBeGreaterThanOrEqual(1);
 
-    const heroBooking = screen.getByRole("link", { name: /book a free 30-min call/i });
+    const heroBooking = screen.getByRole("link", { name: /talk through a project/i });
     expect(heroBooking.getAttribute("href")).toMatch(/^https:\/\//);
   });
 
