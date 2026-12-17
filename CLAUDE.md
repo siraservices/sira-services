@@ -9,7 +9,7 @@ Sira Services is a freelancing/consulting website built with **Next.js 14** (App
 - **Framework:** Next.js 14 (App Router, `src/app/`)
 - **Backend/Database:** Convex (`convex/`)
 - **Auth:** WorkOS AuthKit (`@workos-inc/authkit-nextjs`)
-- **Styling:** Tailwind CSS 3 — design system v2 (racing-green primary `#0B4A2F`, rust accent `#C2410C`, deep `#0F1419`; Plus Jakarta Sans / Cormorant Garamond italic / Inter / JetBrains Mono). Tokens in `tailwind.config.ts`, utilities (`.glass*`, `.magnetic-btn`, `.eyebrow`, `.noise-overlay`) in `globals.css`, shared heading + button styles in `src/components/ui/section-heading.tsx`, scroll reveals in `src/components/ui/motion.tsx`
+- **Styling:** Tailwind CSS 3 — design system v3 (near-monochrome: paper `#F6F2EF`, ink `#0D0C0B`, muted `#6D6C6A`, divider `#C8C4BF`; terracotta `#C15D3B` on hover only; Geist / Geist Mono from the `geist` package; 4px radius, no shadows). Rules in `design-system/sira-services/MASTER.md`. Tokens in `tailwind.config.ts`, variables and utilities (`.h0`–`.h6`, `.p-l`, `.label`, `.label-sq`, `.section-pad`, `.rule`, `.cta`) in `globals.css`, `SectionHeading` + `btn` styles in `src/components/ui/section-heading.tsx`, `CtaButton` in `src/components/ui/cta-button.tsx`, form fields in `src/components/ui/field.tsx`, scroll reveals in `src/components/ui/motion.tsx`, motion tokens in `src/lib/motion.ts`
 - **Language:** TypeScript (strict mode)
 - **Forms:** react-hook-form
 - **Icons:** lucide-react
@@ -23,7 +23,7 @@ src/
     auth/           # Auth route handler
     blog/           # Blog listing + [slug] detail
     contact/        # Contact form
-    services/       # Services page
+    services/       # Offer families (/services) + [slug] offer pages, data in src/lib/services.ts
     signin/         # Sign in page
     signup/         # Sign up page
     actions/auth.ts # Server actions for auth

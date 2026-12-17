@@ -17,33 +17,36 @@ export default async function SitemapPage() {
   const sections = await getSiteSections();
 
   return (
-    <div className="px-6 pb-24 pt-36 sm:pt-40">
-      <div className="mx-auto max-w-4xl">
-        <p className="eyebrow mb-5 text-primary-dark">╱ Index</p>
-        <h1 className="mb-4 font-display text-4xl font-bold tracking-tighter text-ink sm:text-5xl">Sitemap</h1>
-        <p className="text-xl text-text-muted mb-12">
+    <div className="px-[var(--grid-margin)] pb-[var(--section-y)] pt-32 sm:pt-40">
+      <header className="max-w-4xl">
+        <p className="label label-sq text-ink">Index</p>
+        <h1 className="h1 mt-6 text-ink">Sitemap</h1>
+        <p className="p-l mt-6 max-w-2xl text-muted">
           A complete, human-readable index of every public page on sira.services.
         </p>
+      </header>
 
-        <div className="space-y-12">
-          {sections.map((section) => (
-            <section key={section.title}>
-              <h2 className="text-2xl font-bold text-text mb-4">{section.title}</h2>
-              <ul className="space-y-2">
-                {section.urls.map((entry) => (
-                  <li key={entry.path}>
-                    <Link
-                      href={entry.path}
-                      className="text-primary font-medium hover:text-primary-light transition-colors duration-200"
-                    >
-                      {entry.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+      <div className="mt-14 border-b border-divider">
+        {sections.map((section) => (
+          <section
+            key={section.title}
+            className="grid gap-x-[var(--grid-gutter)] gap-y-4 border-t border-divider py-8 lg:grid-cols-12"
+          >
+            <h2 className="label label-sq text-ink lg:col-span-4">{section.title}</h2>
+            <ul className="lg:col-span-8">
+              {section.urls.map((entry, i) => (
+                <li key={entry.path} className={i > 0 ? "border-t border-dashed border-divider" : ""}>
+                  <Link
+                    href={entry.path}
+                    className="block py-3 text-ink transition-colors duration-[400ms] ease-site hover:text-primary"
+                  >
+                    {entry.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </div>
     </div>
   );

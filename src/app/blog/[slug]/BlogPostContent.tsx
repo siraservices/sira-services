@@ -4,9 +4,14 @@ import { useQuery } from "convex/react";
 import { api } from "../../../../convex/_generated/api";
 import Link from "next/link";
 import { format } from "date-fns";
-import { ArrowLeft } from "lucide-react";
 import type { Doc } from "../../../../convex/_generated/dataModel";
 import { BOOKING_URL } from "@/lib/seo";
+import { Arrow, CtaButton } from "@/components/ui/cta-button";
+
+const shell = "px-[var(--grid-margin)] pb-[var(--section-y)] pt-32 sm:pt-40";
+const backLink =
+  "label inline-flex items-center gap-2 text-text-muted transition-colors duration-[400ms] ease-site hover:text-primary";
+const metaRow = "flex items-baseline justify-between gap-6 border-t border-divider py-4";
 
 export function BlogPostContent({
   slug,
@@ -21,23 +26,17 @@ export function BlogPostContent({
 
   if (post === undefined) {
     return (
-      <div className="px-6 pb-24 pt-36 sm:pt-40">
-        <div className="max-w-3xl mx-auto">
-          <div className="animate-pulse">
-            <div className="h-4 w-24 bg-surface-hover rounded mb-10" />
-            <div className="flex gap-2 mb-5">
-              <div className="h-5 w-16 bg-surface-hover rounded" />
-              <div className="h-5 w-20 bg-surface-hover rounded" />
-            </div>
-            <div className="h-10 w-3/4 bg-surface-hover rounded mb-4" />
-            <div className="h-4 w-32 bg-surface-hover rounded mb-12" />
-            <div className="space-y-3">
-              <div className="h-4 w-full bg-surface-hover rounded" />
-              <div className="h-4 w-full bg-surface-hover rounded" />
-              <div className="h-4 w-5/6 bg-surface-hover rounded" />
-              <div className="h-4 w-full bg-surface-hover rounded" />
-              <div className="h-4 w-2/3 bg-surface-hover rounded" />
-            </div>
+      <div className={shell}>
+        <div className="max-w-4xl animate-pulse">
+          <div className="h-3 w-24 rounded bg-divider/40" />
+          <div className="mt-10 h-3 w-40 rounded bg-divider/40" />
+          <div className="mt-6 h-14 w-3/4 rounded bg-divider/40" />
+          <div className="mt-12 space-y-3">
+            <div className="h-4 w-full rounded bg-divider/40" />
+            <div className="h-4 w-full rounded bg-divider/40" />
+            <div className="h-4 w-5/6 rounded bg-divider/40" />
+            <div className="h-4 w-full rounded bg-divider/40" />
+            <div className="h-4 w-2/3 rounded bg-divider/40" />
           </div>
         </div>
       </div>
@@ -46,19 +45,14 @@ export function BlogPostContent({
 
   if (post === null) {
     return (
-      <div className="px-6 pb-24 pt-36 sm:pt-40">
-        <div className="max-w-3xl mx-auto text-center">
-          <h1 className="text-2xl font-display font-bold text-text mb-4">
-            Post Not Found
-          </h1>
-          <p className="text-text-muted font-body mb-6">
+      <div className={shell}>
+        <div className="max-w-2xl">
+          <h1 className="h2 text-ink">Post Not Found</h1>
+          <p className="p-l mt-6 text-muted">
             The post you are looking for does not exist or has been removed.
           </p>
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-2 text-sm font-display font-semibold text-primary hover:text-primary-light transition-colors duration-200 cursor-pointer"
-          >
-            <ArrowLeft className="h-4 w-4" />
+          <Link href="/blog" className={`${backLink} mt-8`}>
+            <Arrow className="h-2.5 w-2.5 rotate-180" />
             Back to Blog
           </Link>
         </div>
@@ -67,67 +61,71 @@ export function BlogPostContent({
   }
 
   return (
-    <article className="px-6 pb-24 pt-36 sm:pt-40">
-      <div className="max-w-3xl mx-auto">
-        <Link
-          href="/blog"
-          className="group inline-flex items-center text-sm font-display text-text-muted hover:text-primary transition-colors duration-200 mb-10 cursor-pointer"
-        >
-          <ArrowLeft className="h-4 w-4 mr-2 group-hover:-translate-x-1 transition-transform duration-200" />
+    <article>
+      <div className={shell}>
+        <Link href="/blog" className={backLink}>
+          <Arrow className="h-2.5 w-2.5 rotate-180" />
           Back to Blog
         </Link>
 
-        <header className="mb-12">
-          <div className="flex flex-wrap gap-2 mb-5">
-            {post.tags.map((tag) => (
-              <span
-                key={tag}
-                className="text-[11px] font-display font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-primary-50 text-primary"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-          <h1 className="mb-5 font-display text-3xl font-bold leading-[1.02] tracking-tighter text-ink sm:text-5xl">
-            {post.title}
-          </h1>
-          <time className="text-sm text-text-dim font-display">
-            {post.publishedAt
-              ? format(new Date(post.publishedAt), "MMMM d, yyyy")
-              : "Draft"}
-          </time>
+        <header className="mt-10 max-w-5xl">
+          <p className="label label-sq text-ink">Blog</p>
+          <h1 className="h1 mt-6 text-ink">{post.title}</h1>
         </header>
 
-        <div
-          className="prose prose-lg max-w-none font-body text-text prose-headings:font-display prose-headings:text-text prose-a:text-primary hover:prose-a:text-primary-light prose-strong:text-text prose-code:text-primary prose-code:bg-primary-50 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm prose-code:before:content-none prose-code:after:content-none"
-          dangerouslySetInnerHTML={{ __html: post.content }}
-        />
-
-        <aside className="mt-16 pt-10 border-t border-surface-border">
-          <p className="font-display font-semibold text-xl text-text mb-2">
-            Working on something like this?
-          </p>
-          <p className="font-body text-text-muted mb-6">
-            Book a free 30-minute call to talk through your project, or send a short note first.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center h-11 px-6 rounded-full bg-cta text-cta-text font-display font-semibold text-sm hover:bg-primary-dark transition-colors duration-200"
-            >
-              Book a free call
-            </a>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center h-11 px-6 rounded-full border border-text/20 text-text font-display font-semibold text-sm hover:border-text/50 transition-colors duration-200"
-            >
-              Send a message
-            </Link>
+        <div className="mt-12 grid gap-x-[var(--grid-gutter)] gap-y-12 lg:grid-cols-12">
+          {/* Meta */}
+          <div className="lg:col-span-3">
+            <div className="border-b border-divider">
+              <div className={metaRow}>
+                <span className="label text-text-muted">Published</span>
+                <time className="text-right text-ink">
+                  {post.publishedAt
+                    ? format(new Date(post.publishedAt), "MMMM d, yyyy")
+                    : "Draft"}
+                </time>
+              </div>
+              {post.tags.length > 0 && (
+                <div className={metaRow}>
+                  <span className="label text-text-muted">Topics</span>
+                  <span className="flex flex-wrap justify-end gap-x-3 gap-y-1">
+                    {post.tags.map((tag) => (
+                      <span key={tag} className="label text-ink">
+                        {tag}
+                      </span>
+                    ))}
+                  </span>
+                </div>
+              )}
+            </div>
           </div>
-        </aside>
+
+          {/* Body */}
+          <div className="lg:col-span-8 lg:col-start-5">
+            <div
+              className="prose max-w-[46rem]"
+              dangerouslySetInnerHTML={{ __html: post.content }}
+            />
+          </div>
+        </div>
       </div>
+
+      <aside className="border-t border-divider px-[var(--grid-margin)] pb-[var(--section-y)] pt-[clamp(6rem,9vw+3.9rem,12rem)]">
+        <div className="flex flex-col gap-y-10 lg:flex-row lg:items-end lg:gap-x-[var(--grid-gutter)]">
+          <div className="lg:w-2/3">
+            <p className="h1 text-ink">Working on something like this?</p>
+          </div>
+          <div className="border-t border-dashed border-divider pt-8 lg:w-1/3 lg:border-l lg:border-t-0 lg:pl-9 lg:pt-16">
+            <p className="max-w-sm text-muted">
+              Book a free 30-minute call to talk through your project, or send a short note first.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <CtaButton href={BOOKING_URL} external label="Book a free call" />
+              <CtaButton href="/contact" label="Send a message" variant="outline" />
+            </div>
+          </div>
+        </div>
+      </aside>
     </article>
   );
 }

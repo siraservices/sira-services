@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { getSignUpUrlAction } from "@/app/actions/auth";
+import { btn } from "@/components/ui/section-heading";
+import { Arrow } from "@/components/ui/cta-button";
 
 export default function SignUpPage() {
   const [loading, setLoading] = useState(false);
@@ -19,19 +21,18 @@ export default function SignUpPage() {
   };
 
   return (
-    <div className="min-h-screen bg-surface flex items-center justify-center px-4">
-      <div className="w-full max-w-md">
-        <h1 className="text-3xl font-semibold text-primary text-center mb-8">
-          Sign up
-        </h1>
+    <div className="flex min-h-screen items-center justify-center px-[var(--grid-margin)] py-32">
+      <div className="w-full max-w-[32rem]">
+        <p className="label label-sq text-ink">Account</p>
+        <h1 className="h2 mt-6 text-ink">Sign up</h1>
 
-        <div className="bg-surface-alt rounded-lg p-8">
-          <button
-            onClick={handleGoogleSignUp}
-            disabled={loading}
-            className="w-full py-3 bg-surface-muted border border-surface-border text-text font-medium rounded-full hover:bg-surface-hover transition-colors flex items-center justify-center gap-3 disabled:opacity-50"
-          >
-            <svg className="w-5 h-5" viewBox="0 0 24 24">
+        <button
+          onClick={handleGoogleSignUp}
+          disabled={loading}
+          className={`cta ${btn.secondary} mt-10 w-full`}
+        >
+          <span className="inline-flex items-center gap-3">
+            <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24">
               <path
                 fill="#4285F4"
                 d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -50,15 +51,19 @@ export default function SignUpPage() {
               />
             </svg>
             {loading ? "Loading..." : "Continue with Google"}
-          </button>
+          </span>
+          <Arrow />
+        </button>
 
-          <p className="mt-6 text-center text-text-muted text-sm">
-            Already have an account?{" "}
-            <Link href="/signin" className="text-primary hover:text-primary-light">
-              Sign in
-            </Link>
-          </p>
-        </div>
+        <p className="p-s mt-8 border-t border-divider pt-6 text-muted">
+          Already have an account?{" "}
+          <Link
+            href="/signin"
+            className="text-ink underline underline-offset-4 transition-colors duration-[400ms] ease-site hover:text-primary"
+          >
+            Sign in
+          </Link>
+        </p>
       </div>
     </div>
   );

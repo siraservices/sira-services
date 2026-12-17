@@ -1,15 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
-import { BOOKING_URL, buildMetadata } from "@/lib/seo";
-import { services } from "@/lib/services";
+import { BOOKING_URL, breadcrumbJsonLd, buildMetadata, itemListJsonLd } from "@/lib/seo";
+import {
+  families,
+  getPlannedByFamily,
+  getServicesByFamily,
+  plannedOffers,
+  services,
+} from "@/lib/services";
+import { JsonLd } from "@/components/JsonLd";
+import { FounderBlock } from "@/components/FounderBlock";
 import { Reveal } from "@/components/ui/motion";
-import { SectionHeading, btn } from "@/components/ui/section-heading";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { Arrow, CtaButton } from "@/components/ui/cta-button";
+import { FamilySwitcher } from "./FamilySwitcher";
 
 export const metadata: Metadata = buildMetadata({
-  title: "AI Consulting & Automation Services",
+  title: "AI Services: Audits, Agents, Automation & Custom Models",
   description:
-    "AI consulting services, custom AI development, computer vision, document processing, AI agents and small business websites, scoped and built for production.",
+    "Engineer-led AI services in five families: AI audits, managed AI agents, custom company models, lead follow-up automation, process automation and websites.",
   path: "/services",
 });
 
@@ -21,103 +30,166 @@ const PROCESS = [
 ];
 
 export default function ServicesPage() {
+  const summary = `${services.length} open · ${plannedOffers.length} planned`;
+
   return (
-    <div className="pb-24 pt-36 sm:pt-40">
-      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
-        <Reveal>
+    <div>
+      <JsonLd
+        data={itemListJsonLd(
+          "SIRA services",
+          services.map((s) => ({ name: s.title, path: `/services/${s.slug}` })),
+        )}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+        ])}
+      />
+
+      {/* Hero */}
+      <section className="px-[var(--grid-margin)] pb-[var(--section-y)] pt-32 lg:pt-40">
+        <Reveal className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-x-[var(--grid-gutter)]">
           <SectionHeading
             as="h1"
             size="lg"
             eyebrow="Services"
-            title="Five ways to work"
-            flourish="with SIRA."
-            description="AI and computer vision systems built for production, plus websites built and maintained for the small businesses that run on them."
+            title="Every way SIRA puts AI"
+            flourish="to work in your business."
+            description={`Engineer-led offers in five families. ${services.length} are open now. The other ${plannedOffers.length} open through 2027 as each one is scoped.`}
           />
+          <div data-reveal className="shrink-0">
+            <CtaButton href={BOOKING_URL} external label="Book a free call" />
+          </div>
         </Reveal>
+      </section>
 
-        <div className="mt-20 space-y-16 sm:space-y-24">
-          {services.map((service, index) => {
-            const Icon = service.icon;
-            const flip = index % 2 === 1;
-            return (
-              <Reveal
-                key={service.slug}
-                className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16"
-                stagger={0.1}
-              >
-                <div data-reveal className={flip ? "lg:order-2" : ""}>
-                  <p className="eyebrow flex items-center gap-2 text-primary-dark">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10">
-                      <Icon className="h-4 w-4" strokeWidth={2.4} />
-                    </span>
-                    {service.eyebrow}
+      {/* Families */}
+      <FamilySwitcher
+        tabs={families.map(({ slug, number, title }) => ({ slug, number, title }))}
+        summary={summary}
+      />
+
+      {families.map((family) => {
+        const open = getServicesByFamily(family.slug);
+        const planned = getPlannedByFamily(family.slug);
+        return (
+          <section
+            key={family.slug}
+            id={family.slug}
+            aria-labelledby={`${family.slug}-title`}
+            className="section-pad scroll-mt-28 border-b border-divider"
+          >
+            <Reveal
+              className="grid gap-x-[var(--grid-gutter)] gap-y-10 lg:grid-cols-12"
+              stagger={0.06}
+            >
+              <div className="lg:col-span-4">
+                <div className="lg:sticky lg:top-40">
+                  <p data-reveal aria-hidden="true" className="label label-sq text-ink">
+                    {family.number}
                   </p>
-                  <h2 className="mt-4 font-display text-3xl font-bold tracking-tighter text-ink sm:text-4xl">
-                    {service.title}
+                  <h2 data-reveal id={`${family.slug}-title`} className="h3 mt-5 text-ink">
+                    {family.title}
                   </h2>
-                  <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">{service.shortDescription}</p>
-                  <ul className="mt-6 space-y-2.5">
-                    {service.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2.5 text-sm text-text-body">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" strokeWidth={2.4} />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link href={`/services/${service.slug}`} className={`${btn.link} mt-7`}>
-                    Explore {service.title}
-                    <ArrowRight className="h-4 w-4" strokeWidth={2.4} />
-                  </Link>
+                  <p data-reveal className="mt-5 max-w-sm text-muted">
+                    {family.description}
+                  </p>
                 </div>
-                <Link
-                  data-reveal
-                  href={`/services/${service.slug}`}
-                  className={`group block overflow-hidden rounded-4xl border border-divider bg-surface shadow-card ${flip ? "lg:order-1" : ""}`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={service.image}
-                    alt={service.imageAlt}
-                    loading="lazy"
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
-                </Link>
-              </Reveal>
-            );
-          })}
-        </div>
+              </div>
 
-        {/* Process */}
-        <Reveal className="mt-28 border-t border-divider pt-20 sm:mt-36">
+              <ul className="border-t border-divider lg:col-span-8">
+                {open.map((offer) => (
+                  <li key={offer.slug} data-reveal className="border-b border-divider">
+                    <Link
+                      href={`/services/${offer.slug}`}
+                      className="cta group grid items-baseline gap-x-[var(--grid-gutter)] gap-y-2 py-6 text-ink transition-colors duration-[400ms] ease-site hover:text-primary sm:grid-cols-12 lg:py-8"
+                    >
+                      <h3 className="h4 sm:col-span-5">{offer.title}</h3>
+                      <span className="p-s text-muted sm:col-span-5">{offer.shortDescription}</span>
+                      <span className="flex items-center gap-3 sm:col-span-2 sm:justify-end">
+                        <span className="label">Open</span>
+                        <Arrow />
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+                {planned.map((offer) => (
+                  <li
+                    key={offer.title}
+                    data-reveal
+                    className="grid items-baseline gap-x-[var(--grid-gutter)] gap-y-2 border-b border-divider py-6 sm:grid-cols-12"
+                  >
+                    <h3 className="h6 text-muted sm:col-span-5">{offer.title}</h3>
+                    <p className="p-s text-muted sm:col-span-5">{offer.description}</p>
+                    <p className="label text-text-muted sm:col-span-2 sm:text-right">Planned 2027</p>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </section>
+        );
+      })}
+
+      {/* Process */}
+      <section className="section-pad">
+        <Reveal>
           <SectionHeading
-            align="center"
             eyebrow="How it runs"
             title="Four steps."
             flourish="Same for every project."
           />
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PROCESS.map((phase) => (
-              <div key={phase.step} data-reveal className="rounded-3xl border border-divider bg-surface p-6 shadow-soft">
-                <p className="font-display text-4xl font-bold tracking-tighter text-primary/30">{phase.step}</p>
-                <h3 className="mt-4 font-display text-lg font-bold text-ink">{phase.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{phase.desc}</p>
-              </div>
+          <div className="rule mt-14" aria-hidden="true" />
+          <ol className="grid sm:grid-cols-2 lg:grid-cols-4">
+            {PROCESS.map((phase, i) => (
+              <li
+                key={phase.step}
+                data-reveal
+                className={[
+                  "border-dashed border-divider py-8 sm:pr-6",
+                  i > 0 && "max-sm:border-t",
+                  i > 1 && "sm:max-lg:border-t",
+                  i % 2 === 1 && "sm:border-l sm:pl-6",
+                  i === 2 && "lg:border-l lg:pl-6",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+              >
+                <p className="label text-text-muted">{phase.step}</p>
+                <h3 className="h5 mt-6 text-ink">{phase.title}</h3>
+                <p className="mt-3 text-muted">{phase.desc}</p>
+              </li>
             ))}
+          </ol>
+        </Reveal>
+      </section>
+
+      <div className="px-[var(--grid-margin)]">
+        <FounderBlock />
+      </div>
+
+      {/* CTA */}
+      <section className="bg-deep px-[var(--grid-margin)] pb-[var(--section-y)] pt-[clamp(6rem,9vw+3.9rem,12rem)] text-white">
+        <Reveal className="flex flex-col gap-y-10 lg:flex-row lg:items-end lg:gap-x-[var(--grid-gutter)]">
+          <div className="lg:w-2/3">
+            <h2 data-reveal className="h1">
+              Not sure which one fits? Start with a call.
+            </h2>
+          </div>
+          <div
+            data-reveal
+            className="border-t border-dashed border-[color:var(--clr-border)] pt-8 lg:w-1/3 lg:border-l lg:border-t-0 lg:pl-9 lg:pt-16"
+          >
+            <p className="max-w-sm text-white/65">
+              Thirty minutes, free. You leave with a written read on fit, scope and price.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <CtaButton href={BOOKING_URL} external label="Book a free call" />
+              <CtaButton href="/contact" label="Send a message" variant="outline" />
+            </div>
           </div>
         </Reveal>
-
-        {/* CTA */}
-        <Reveal className="mt-16 flex flex-wrap justify-center gap-3">
-          <a data-reveal href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={btn.primary}>
-            Book a free call
-            <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} />
-          </a>
-          <Link data-reveal href="/contact" className={btn.secondary}>
-            Send a message
-            <ArrowRight className="h-4 w-4" strokeWidth={2.4} />
-          </Link>
-        </Reveal>
-      </div>
+      </section>
     </div>
   );
 }

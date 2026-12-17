@@ -2,11 +2,13 @@
 
 import { useState, useCallback } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { DUR, EASE } from "@/lib/motion";
 import { X, ArrowLeft, ArrowRight, ChevronRight, Check } from "lucide-react";
 import { useMutation } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { btn } from "@/components/ui/section-heading";
 import { computeTier } from "../../../convex/qualification";
 import { BOOKING_URL } from "@/lib/seo";
 import { trackOpenAILead } from "@/lib/openai-pixel";
@@ -98,12 +100,12 @@ interface EmailCapture {
 }
 
 const slideVariants = {
-  enter: (d: number) => ({ x: d > 0 ? "60%" : "-60%", opacity: 0 }),
+  enter: (d: number) => ({ x: d > 0 ? 24 : -24, opacity: 0 }),
   center: { x: 0, opacity: 1 },
-  exit: (d: number) => ({ x: d > 0 ? "-60%" : "60%", opacity: 0 }),
+  exit: (d: number) => ({ x: d > 0 ? -24 : 24, opacity: 0 }),
 };
 
-const transition = { duration: 0.28, ease: "easeInOut" } as const;
+const transition = { duration: DUR.fast, ease: EASE } as const;
 
 interface Props {
   buttonText?: string;
@@ -214,15 +216,7 @@ export function QualificationIntake({
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className={cn(
-            "magnetic-btn inline-flex items-center justify-center rounded-full px-6 py-3",
-            "font-display text-sm font-semibold transition-colors duration-200",
-            tone === "dark"
-              ? "glass-dark border border-white/15 text-white hover:border-white/40 focus-visible:ring-white/60"
-              : "border border-ink/15 bg-surface text-ink hover:border-primary/50 hover:text-primary-dark focus-visible:ring-primary focus-visible:ring-offset-2",
-            "focus-visible:outline-none focus-visible:ring-2",
-            className
-          )}
+          className={cn(btn.secondary, className)}
         >
           {buttonText}
         </button>
@@ -230,24 +224,15 @@ export function QualificationIntake({
         <Button
           onClick={() => setIsOpen(true)}
           size="lg"
-          className={cn(
-            "magnetic-btn h-12 rounded-full pl-6 pr-4 text-base font-display font-semibold",
-            "bg-primary text-white shadow-lg shadow-primary/30 hover:bg-primary-dark transition-all duration-200",
-            className
-          )}
+          className={cn(btn.primary, className)}
         >
           <span className="text-nowrap">{buttonText}</span>
-          <ChevronRight className="ml-1 h-5 w-5" />
+          <ChevronRight className="h-4 w-4" />
         </Button>
       ) : (
         <button
           onClick={() => setIsOpen(true)}
-          className={cn(
-            "magnetic-btn inline-flex items-center justify-center gap-2 bg-primary text-white shadow-lg shadow-primary/30",
-            "font-display font-semibold px-8 py-4 rounded-full",
-            "hover:bg-primary-dark transition-all duration-200 cursor-pointer",
-            className
-          )}
+          className={cn(btn.primary, className)}
         >
           {buttonText}
         </button>
@@ -260,7 +245,7 @@ export function QualificationIntake({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: DUR.fast, ease: EASE }}
           >
             {/* Backdrop */}
             <div
@@ -270,26 +255,26 @@ export function QualificationIntake({
 
             {/* Card */}
             <motion.div
-              className="glass-strong relative w-full max-w-2xl rounded-2xl overflow-hidden flex flex-col"
+              className="relative flex w-full max-w-2xl flex-col overflow-hidden rounded border border-divider bg-paper"
               initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.96, opacity: 0 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: DUR.base, ease: EASE }}
               style={{ maxHeight: "90vh" }}
             >
               {/* Progress bar */}
-              <div className="h-1 bg-surface-muted flex-shrink-0">
+              <div className="h-px flex-shrink-0 bg-divider">
                 <motion.div
-                  className="h-full bg-cta"
+                  className="-mb-px h-[2px] bg-ink"
                   animate={{ width: `${progress}%` }}
-                  transition={{ duration: 0.4, ease: "easeOut" }}
+                  transition={{ duration: DUR.base, ease: EASE }}
                 />
               </div>
 
               {/* Close */}
               <button
                 onClick={close}
-                className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-surface-hover transition-colors z-10"
+                className="absolute right-4 top-4 z-10 rounded p-2.5 text-text-muted transition-colors duration-200 hover:text-ink"
                 aria-label="Close"
               >
                 <X className="h-5 w-5 text-text-muted" />
@@ -310,10 +295,10 @@ export function QualificationIntake({
                       transition={transition}
                       className="px-8 pt-8 pb-4"
                     >
-                      <p className="text-xs font-display font-semibold text-text-dim uppercase tracking-widest mb-3">
+                      <p className="label label-sq mb-4 text-ink">
                         Question {step + 1} of {STEPS.length}
                       </p>
-                      <h2 className="font-display font-bold text-xl sm:text-2xl text-text mb-2 leading-snug">
+                      <h2 className="h5 mb-2 text-ink">
                         {currentStepDef.title}
                       </h2>
                       <p className="text-text-muted font-body text-sm mb-6">
@@ -329,10 +314,10 @@ export function QualificationIntake({
                                 key={opt}
                                 onClick={() => setAnswer(currentStepDef.key, opt)}
                                 className={cn(
-                                  "p-4 rounded-xl border-2 text-left font-body text-sm transition-all duration-150",
+                                  "rounded border p-4 text-left font-body text-sm transition-colors duration-200",
                                   selected
-                                    ? "border-text bg-text text-surface font-semibold"
-                                    : "border-surface-border bg-surface-alt text-text hover:border-primary/40 hover:bg-surface-muted"
+                                    ? "border-ink bg-ink text-paper"
+                                    : "border-divider bg-transparent text-ink hover:border-ink"
                                 )}
                               >
                                 {opt}
@@ -351,14 +336,14 @@ export function QualificationIntake({
                             }
                             placeholder={currentStepDef.placeholder}
                             rows={5}
-                            className="w-full border border-surface-border rounded-xl p-4 font-body text-sm text-text bg-surface-alt resize-none focus:outline-none focus:ring-2 focus:ring-text/20 placeholder:text-text-dim"
+                            className="w-full resize-none rounded border border-divider bg-transparent p-4 font-body text-sm text-ink transition-colors duration-200 placeholder:text-text-muted focus:border-ink focus:outline-none"
                           />
                           <p
                             className={cn(
                               "text-xs mt-1 transition-colors",
                               (answers[currentStepDef.key] ?? "").length >=
                                 currentStepDef.minLength
-                                ? "text-text-dim"
+                                ? "text-text-muted"
                                 : "text-muted"
                             )}
                           >
@@ -382,10 +367,10 @@ export function QualificationIntake({
                       transition={transition}
                       className="px-8 pt-8 pb-4"
                     >
-                      <p className="text-xs font-display font-semibold text-text-dim uppercase tracking-widest mb-3">
+                      <p className="label label-sq mb-4 text-ink">
                         Almost there
                       </p>
-                      <h2 className="font-display font-bold text-xl sm:text-2xl text-text mb-2">
+                      <h2 className="h5 mb-2 text-ink">
                         Where should we send your results?
                       </h2>
                       <p className="text-text-muted font-body text-sm mb-6">
@@ -427,7 +412,7 @@ export function QualificationIntake({
                           ] as const
                         ).map((field) => (
                           <div key={field.key}>
-                            <label className="block text-xs font-display font-semibold text-text-muted mb-1 uppercase tracking-wide">
+                            <label className="label mb-2 block text-text-muted">
                               {field.label}
                               {field.required && (
                                 <span className="text-text ml-0.5">*</span>
@@ -443,7 +428,7 @@ export function QualificationIntake({
                                 }))
                               }
                               placeholder={field.placeholder}
-                              className="w-full border border-surface-border rounded-xl px-4 py-3 font-body text-sm text-text bg-surface-alt focus:outline-none focus:ring-2 focus:ring-text/20 placeholder:text-text-dim"
+                              className="w-full rounded border border-divider bg-transparent px-4 py-3 font-body text-sm text-ink transition-colors duration-200 placeholder:text-text-muted focus:border-ink focus:outline-none"
                             />
                           </div>
                         ))}
@@ -467,12 +452,12 @@ export function QualificationIntake({
                       transition={transition}
                       className="px-8 py-16 flex flex-col items-center text-center"
                     >
-                      <div className={`w-16 h-16 rounded-full flex items-center justify-center mb-6 ${submittedTier === "qualified" ? "bg-green-600" : "bg-text"}`}>
-                        <Check className="h-8 w-8 text-surface" strokeWidth={2.5} />
+                      <div className={`mb-6 flex h-12 w-12 items-center justify-center rounded bg-ink`}>
+                        <Check className="h-5 w-5 text-paper" strokeWidth={2} />
                       </div>
                       {submittedTier === "qualified" ? (
                         <>
-                          <h2 className="font-display font-bold text-2xl text-text mb-3">
+                          <h2 className="h5 mb-3 text-ink">
                             You look like a great fit.
                           </h2>
                           <p className="font-body text-text-muted max-w-sm mb-8">
@@ -483,14 +468,14 @@ export function QualificationIntake({
                             href={BOOKING_URL}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex h-12 items-center justify-center rounded-full bg-cta px-7 font-display font-semibold text-cta-text hover:bg-primary-dark transition-colors mb-4"
+                            className="mb-4 inline-flex h-12 items-center justify-center rounded bg-ink px-7 label text-paper transition-colors duration-[400ms] hover:bg-primary-dark hover:text-white"
                           >
                             Book a call now
                           </a>
                         </>
                       ) : (
                         <>
-                          <h2 className="font-display font-bold text-2xl text-text mb-3">
+                          <h2 className="h5 mb-3 text-ink">
                             You&apos;re in the queue.
                           </h2>
                           <p className="font-body text-text-muted max-w-sm mb-8">
@@ -502,7 +487,7 @@ export function QualificationIntake({
                             href={BOOKING_URL}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-display font-semibold text-sm text-text underline underline-offset-4 mb-4"
+                            className="label mb-4 border-b border-ink pb-1 text-ink"
                           >
                             Prefer to talk now? Book a call
                           </a>
@@ -510,7 +495,7 @@ export function QualificationIntake({
                       )}
                       <button
                         onClick={close}
-                        className="font-display font-semibold text-sm text-text-muted hover:text-text transition-colors"
+                        className="label text-text-muted transition-colors duration-200 hover:text-ink"
                       >
                         Close
                       </button>
@@ -521,10 +506,10 @@ export function QualificationIntake({
 
               {/* Footer nav — hidden on success */}
               {step <= STEPS.length && (
-                <div className="px-8 py-5 flex items-center justify-between border-t border-surface-border flex-shrink-0">
+                <div className="flex flex-shrink-0 items-center justify-between border-t border-divider px-8 py-5">
                   <button
                     onClick={step === 0 ? close : back}
-                    className="flex items-center gap-1.5 text-sm font-body text-text-muted hover:text-text transition-colors"
+                    className="label flex items-center gap-1.5 text-text-muted transition-colors duration-200 hover:text-ink"
                   >
                     {step === 0 ? (
                       "Cancel"
@@ -541,7 +526,7 @@ export function QualificationIntake({
                       onClick={advance}
                       disabled={!canAdvance()}
                       size="sm"
-                      className="rounded-full px-6 h-10 font-display font-semibold bg-cta text-cta-text disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="label h-11 rounded bg-ink px-6 text-paper transition-colors duration-[400ms] hover:bg-primary-dark hover:text-white disabled:cursor-not-allowed disabled:bg-divider disabled:text-text-muted"
                     >
                       Continue
                       <ArrowRight className="ml-1.5 h-4 w-4" />
@@ -551,7 +536,7 @@ export function QualificationIntake({
                       onClick={handleSubmit}
                       disabled={!canAdvance() || submitting}
                       size="sm"
-                      className="rounded-full px-6 h-10 font-display font-semibold bg-cta text-cta-text disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="label h-11 rounded bg-ink px-6 text-paper transition-colors duration-[400ms] hover:bg-primary-dark hover:text-white disabled:cursor-not-allowed disabled:bg-divider disabled:text-text-muted"
                     >
                       {submitting ? "Submitting…" : "Submit"}
                     </Button>

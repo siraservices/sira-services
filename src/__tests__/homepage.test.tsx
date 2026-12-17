@@ -102,6 +102,11 @@ jest.mock("lucide-react", () => ({
   Brain: () => <span>Brain</span>,
   Cog: () => <span>Cog</span>,
   Globe: () => <span>Globe</span>,
+  ArrowDown: () => <span>ArrowDown</span>,
+  Building2: () => <span>Building2</span>,
+  ClipboardCheck: () => <span>ClipboardCheck</span>,
+  Filter: () => <span>Filter</span>,
+  PhoneForwarded: () => <span>PhoneForwarded</span>,
 }));
 
 // Mock convex/react for ConversionSection
@@ -129,31 +134,33 @@ describe("Homepage", () => {
 
   // HERO-02: page renders a paragraph with supporting subtext
   it("HERO-02: renders supporting subtext paragraph with key business/AI phrases", () => {
-    // HeroSection has a <p> positioning SIRA around production-grade ML/CV work
-    const subtext = screen.getByText(/real, messy data/i);
+    // HeroSection has a <p> positioning SIRA around getting AI into production
+    const subtext = screen.getByText(/gets it into production/i);
     expect(subtext).toBeInTheDocument();
   });
 
   // HERO-03: hero renders a "Check project fit" button that opens the intake modal,
-  // next to a primary "Book a free 30-min call" link that points at a real URL.
+  // next to a primary "Talk through a project" link that points at a real URL.
   it("HERO-03: renders the fit-check button and a working booking link in the hero", () => {
     const ctaButtons = screen.getAllByRole("button", { name: /check project fit/i });
     expect(ctaButtons.length).toBeGreaterThanOrEqual(1);
 
-    const heroBooking = screen.getByRole("link", { name: /book a free 30-min call/i });
+    const heroBooking = screen.getByRole("link", { name: /talk through a project/i });
     expect(heroBooking.getAttribute("href")).toMatch(/^https:\/\//);
   });
 
   // SRVC-01: the services grid renders every service line from lib/services.
   // Service titles also appear as <select> options in the ConversionSection
   // form, so scope to the card headings to avoid ambiguity.
-  it("SRVC-01: renders all 5 service card titles", () => {
+  it("SRVC-01: renders all 7 open offer card titles", () => {
     for (const title of [
-      "Machine Learning Development",
-      "Computer Vision Solutions",
+      "Custom Company Models",
       "AI Process Automation",
-      "AI Integration & Agent Orchestration",
-      "Websites & Maintenance",
+      "Managed Agent Fleet",
+      "Websites and Maintenance",
+      "AI Audit",
+      "Lead-Leak Teardown",
+      "Follow-up Department",
     ]) {
       expect(screen.getByRole("heading", { name: title })).toBeInTheDocument();
     }
@@ -163,7 +170,8 @@ describe("Homepage", () => {
   it("SRVC-02: service cards link to their detail pages", () => {
     const links = screen.getAllByRole("link").map((l) => l.getAttribute("href"));
     expect(links).toContain("/services/websites-and-maintenance");
-    expect(links).toContain("/services/computer-vision-solutions");
+    expect(links).toContain("/services/ai-audit");
+    expect(links).not.toContain("/services/computer-vision-solutions");
   });
 
   // PRUF-01: Jesse Batt testimonial
@@ -286,16 +294,16 @@ describe("ConversionSection", () => {
     expect(ctaLink!.getAttribute("href")).toMatch(/^https:\/\//);
   });
 
-  // BOOK-02: the booking card is the highlighted (primary-tinted) option and the
-  // form submit is a primary magnetic button.
+  // BOOK-02: the booking row is a real external link and the form submit uses
+  // the primary button style.
   it("BOOK-02: booking card is highlighted and the submit button is a primary CTA", () => {
     const allBookingLinks = screen.getAllByRole("link", { name: /book a free 30-minute call/i });
     const ctaLink = allBookingLinks.find(
-      (link) => link.getAttribute("target") === "_blank" && link.className.includes("border-primary"),
+      (link) => link.getAttribute("target") === "_blank" && link.className.includes("border-t"),
     );
     expect(ctaLink).toBeDefined();
 
     const submitButton = screen.getByRole("button", { name: /send message/i });
-    expect(submitButton.className).toContain("bg-primary");
+    expect(submitButton.className).toContain("bg-[color:var(--clr-header)]");
   });
 });

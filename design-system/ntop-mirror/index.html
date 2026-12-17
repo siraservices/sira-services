@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="terracotta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIRA design template (ntop-style system)</title>
+<meta name="claude:search" content="A design template for the SIRA website restyled after the layout system of ntop.com. It shows every reusable page block (hero, stats, three-up cards, numbered list, service rows, accordion, testimonial, article list, form, closing call to action, footer) plus a token reference for color, type and buttons. Warm off-white and near-black, large tight grotesk headings, uppercase mono labels, hairline and dashed dividers. Also called a style guide, pattern library or UI kit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* ============ 1. TOKENS ============ */
+@property --clr-bg{syntax:"<color>";inherits:true;initial-value:#f6f2ef}
+@property --clr-header{syntax:"<color>";inherits:true;initial-value:#0d0c0b}
+:root{
+  --clr-black:#0d0c0b; --clr-gray-dk:#323232; --clr-gray-md:#6d6c6a; --clr-gray:#9a9a9a;
+  --clr-gray-lt:#c8c4bf; --clr-off-white:#f6f2ef;
+  --clr-accent:#c15d3b;            /* SIRA terracotta in the slot ntop gives its blue */
+  --clr-bg:var(--clr-off-white); --clr-header:var(--clr-black); --clr-text:var(--clr-gray-md);
+  --clr-highlight:var(--clr-accent); --clr-border:var(--clr-gray-lt);
+  --ease:cubic-bezier(.15,1,.3,1); --t-fast:.2s; --t:.4s; --t-slow:.8s;
+  --radius:.25rem;
+  --gutter:clamp(1rem,.751vw + .824rem,1.5rem);
+  --margin:clamp(1.5rem,3.756vw + .62rem,4rem);
+  --section-y:clamp(3rem,4.507vw + 1.944rem,6rem);
+  --font-sans:"Geist",system-ui,sans-serif; --font-mono:"Geist Mono",ui-monospace,monospace;
+  transition:--clr-bg var(--t-slow) var(--ease),--clr-header var(--t-slow) var(--ease);
+}
+[data-accent=blue]{--clr-accent:#16489d}
+[data-theme=dark]{--clr-bg:#0d0c0b;--clr-header:#f6f2ef;--clr-text:#c8c4bf;--clr-border:#323232}
+[data-theme=dark][data-accent=blue],[data-accent=blue] [data-theme=dark]{--clr-highlight:#1d70ff}
+[data-theme=dark]{--clr-highlight:#e79776}
+
+/* ============ 2. BASE + TYPE ============ */
+*,::before,::after{box-sizing:border-box;margin:0;padding:0;border:0 solid}
+ul,ol{list-style:none} a{color:inherit;text-decoration:none} button{font:inherit;color:inherit;background:none;cursor:pointer}
+html{-webkit-text-size-adjust:100%}
+body,[data-theme]{background:var(--clr-bg);color:var(--clr-header)}
+body{font-family:var(--font-sans);font-weight:500;font-size:clamp(.875rem,.282vw + .809rem,1.0625rem);line-height:1.4;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--clr-black);color:var(--clr-off-white)}
+:focus-visible{outline:1px solid var(--clr-header);outline-offset:2px}
+.h0,.h1,.h2,.h3,.h4,.h5,.h6{font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.h0{font-size:clamp(2.613rem,7.967vw + .746rem,7.916rem);line-height:.92}
+.h1{font-size:clamp(2.488rem,3.874vw + 1.58rem,5.066rem);line-height:.97}
+.h2{font-size:clamp(2.074rem,2.973vw + 1.377rem,4.053rem);line-height:1}
+.h3{font-size:clamp(1.728rem,2.275vw + 1.195rem,3.243rem);line-height:1.1}
+.h4{font-size:clamp(1.44rem,1.734vw + 1.034rem,2.594rem);line-height:1.15}
+.h5{font-size:clamp(1.2rem,1.315vw + .892rem,2.075rem);line-height:1.2}
+.h6{font-size:clamp(1.2rem,.691vw + 1.038rem,1.66rem);line-height:1.3;letter-spacing:-.01em}
+.p-l{font-size:clamp(.875rem,.681vw + .715rem,1.328rem)}
+.p-s{font-size:.875rem}
+.muted{color:var(--clr-text)}
+.label{font-family:var(--font-mono);font-size:.75rem;line-height:1.2;letter-spacing:normal;text-transform:uppercase;font-weight:500}
+.label.sq{display:inline-flex;align-items:baseline;gap:.5rem}
+.label.sq::before{content:"";width:.5rem;height:.5rem;background:currentColor;flex:none}
+
+/* ============ 3. LAYOUT PRIMITIVES ============ */
+section,footer{padding:var(--section-y) var(--margin);position:relative}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gutter)}
+.rule{height:.75rem;position:relative;margin-bottom:clamp(1.5rem,1.5vw + 1.15rem,2.5rem)}
+.rule::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--clr-border)}
+.rule::after{content:"";position:absolute;inset:0;border-inline:1px solid var(--clr-border)}
+.media{border-radius:var(--radius);overflow:hidden;background:var(--clr-gray-dk);color:var(--clr-gray);display:grid;place-items:center;text-align:center;padding:1rem}
+.media .label{opacity:.8}
+.intro{grid-column:1/7;margin-bottom:1.5rem}
+.intro p{margin-top:1rem;color:var(--clr-text)}
+
+/* ============ 4. BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:clamp(1.5rem,1.5vw + 1.15rem,2.5rem);padding:1em;border-radius:var(--radius);border:1px solid var(--clr-header);white-space:nowrap;transition:background-color var(--t) var(--ease),border-color var(--t) var(--ease),color var(--t) var(--ease)}
+.btn .roll{display:block;overflow:clip;line-height:1em}
+.btn .roll>span{display:block;position:relative;transition:transform var(--t-slow) var(--ease)}
+.btn .roll>span::after{content:attr(data-text);position:absolute;top:100%;left:0}
+.btn svg{height:.6em;width:auto;transform:rotate(-45deg);transition:transform var(--t-slow) var(--ease)}
+.btn:hover .roll>span{transform:translateY(-100%)} .btn:hover svg{transform:rotate(0)}
+.btn.primary{background:var(--clr-header);color:var(--clr-bg)}
+.btn.primary:hover{background:var(--clr-highlight);border-color:var(--clr-highlight);color:var(--clr-off-white)}
+.btn.outline{background:var(--clr-bg);color:var(--clr-header)}
+.btn.outline:hover{background:var(--clr-header);color:var(--clr-bg)}
+.btn.small{padding:.75rem 1rem}
+.btn.text{border:0;border-radius:0;padding:.75rem 0;gap:.5rem;position:relative;flex-direction:row-reverse}
+.btn.text::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;transform-origin:0;transition:transform var(--t-slow) var(--ease)}
+.btn.text:hover::after{transform:scaleX(0);transform-origin:100%}
+
+/* ============ 5. HEADER ============ */
+header.site{position:sticky;top:0;z-index:50;background:var(--clr-bg);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--gutter);padding:1rem var(--margin)}
+.logo{font-weight:600;font-size:1.5rem;letter-spacing:-.04em}
+header.site nav ul{display:flex;justify-content:center;gap:clamp(1rem,.75vw + .82rem,1.5rem)}
+header.site nav a{transition:color var(--t-fast) var(--ease)} header.site nav a:hover{color:var(--clr-text)}
+.header-tools{display:flex;gap:.5rem;align-items:center}
+
+/* ============ 6. BLOCKS ============ */
+/* hero: full-height media, h0 bottom-left, lede + CTA bottom-right */
+.hero{min-height:calc(100svh - 4.5rem);display:flex;flex-direction:column;justify-content:flex-end;gap:2rem;padding-block:var(--section-y)}
+.hero .media{position:absolute;inset:0;border-radius:0;z-index:0;align-items:start;padding-top:20vh}
+.hero .row{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:var(--gutter)}
+.hero .aside{width:min(100%,24rem);flex:none} .hero .aside p{margin-bottom:1.5rem}
+/* logo strip */
+.logos{padding-block:2rem;display:flex;gap:3rem;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--clr-border)}
+.logos span{color:var(--clr-gray)}
+/* statement + small media */
+.statement .h3{grid-column:1/9} .statement .side{grid-column:10/13;align-self:end} .statement .side .media{aspect-ratio:4/3;margin-bottom:.75rem}
+.statement p.lede{grid-column:1/6;margin-top:1.5rem;color:var(--clr-text)}
+/* stats */
+.stats{padding-top:clamp(1.5rem,.75vw + 1.3rem,2rem)}
+.stats .items{display:flex}
+.stats .item{flex:1;padding:1rem var(--gutter) 1rem 0;border-right:1px dashed var(--clr-border);margin-right:var(--gutter)}
+.stats .item:last-child{border:0;margin:0} .stats .item .label{display:block;margin-top:1.5rem;color:var(--clr-text)}
+/* three-up */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);column-gap:3rem}
+.card{position:relative} .card .media{aspect-ratio:1.6}
+.card:not(:last-child)::after{content:"";position:absolute;top:0;bottom:0;right:-1.5rem;border-right:1px dashed var(--clr-border)}
+.card .headline{margin-top:clamp(1.5rem,.75vw + 1.3rem,2rem);font-weight:600} .card p+p{margin-top:.5rem;color:var(--clr-text)}
+/* numbered list */
+.steps li{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gutter);padding-block:clamp(1.5rem,1.5vw + 1.15rem,2.5rem);border-top:1px solid var(--clr-border)}
+.steps .n{grid-column:1/3;color:var(--clr-text)} .steps .t{grid-column:3/8} .steps .d{grid-column:8/13;color:var(--clr-text)}
+/* service rows */
+.rows a{display:flex;justify-content:space-between;align-items:center;gap:var(--gutter);padding-block:clamp(1rem,1.5vw + .65rem,2rem);border-bottom:1px solid var(--clr-border);transition:color var(--t) var(--ease),border-color var(--t) var(--ease),padding var(--t) var(--ease)}
+.rows a:hover{color:var(--clr-highlight);border-color:var(--clr-highlight);padding-left:1rem}
+.rows svg{height:.9rem;transform:rotate(-45deg);transition:transform var(--t-slow) var(--ease)} .rows a:hover svg{transform:rotate(0)}
+/* accordion */
+.faq details{border-top:1px solid var(--clr-border);padding-block:clamp(1.5rem,.75vw + 1.3rem,2rem)}
+.faq details:last-child{border-bottom:1px solid var(--clr-border)}
+.faq summary{display:flex;justify-content:space-between;gap:2rem;cursor:pointer;list-style:none} .faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--font-mono);font-size:1rem;font-weight:500;transition:transform var(--t) var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin-top:1rem;max-width:44rem;color:var(--clr-text)}
+/* testimonial (large) */
+.quote blockquote{grid-column:1/10} .quote .who{grid-column:1/7;margin-top:3rem;display:grid;gap:.35rem} .quote .who span+span{color:var(--clr-text)}
+/* article list cards */
+.list-card{display:flex;align-items:center;gap:var(--gutter);padding-block:clamp(1.5rem,.4vw + 1.4rem,1.75rem);border-bottom:1px solid var(--clr-border);transition:color var(--t) var(--ease),border-color var(--t) var(--ease)}
+.list-card .label{width:25%;flex:none} .list-card p{flex:1}
+.list-card:hover{color:var(--clr-highlight);border-color:var(--clr-highlight)}
+.feature-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:2rem}
+/* form */
+.form .copy{grid-column:1/6} .form form{grid-column:7/13;display:grid;grid-template-columns:1fr 1fr;gap:1.25rem var(--gutter)}
+.field{display:grid;gap:.5rem} .field.full{grid-column:1/-1} .field .label{color:var(--clr-text)}
+.field input,.field textarea{font:inherit;letter-spacing:inherit;color:var(--clr-header);background:transparent;border:1px solid var(--clr-border);border-radius:var(--radius);padding:clamp(.75rem,.4vw + .65rem,1rem);width:100%;transition:border-color var(--t) var(--ease)}
+.field textarea{min-height:8rem;resize:vertical} .field input:focus,.field textarea:focus{outline:0;border-color:var(--clr-header)}
+/* sock (closing CTA) */
+.sock{border-top:1px solid var(--clr-border);padding-top:clamp(6rem,9vw + 3.9rem,12rem);display:flex;align-items:flex-end;gap:var(--gutter)}
+.sock .left{flex:2} .sock .right{flex:1;border-left:1px dashed var(--clr-border);padding:clamp(1.5rem,3.8vw + .6rem,4rem) 0 0 2.25rem} .sock .right p{margin-bottom:1.5rem;color:var(--clr-text)}
+/* footer */
+footer{border-top:1px solid var(--clr-border);padding-bottom:2rem}
+footer .top{display:flex;gap:var(--gutter)} footer .brand{width:25%;flex:none} footer .cols{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem var(--gutter)}
+footer .cols .label{color:var(--clr-text);display:block;margin-bottom:.75rem} footer li{font-size:.875rem;line-height:1.9} footer a:hover{color:var(--clr-text)}
+footer .bottom{margin-top:4rem;display:flex;justify-content:space-between;color:var(--clr-text)}
+/* token reference */
+.ref{border-top:1px solid var(--clr-border)}
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--gutter);margin-bottom:3rem}
+.sw div{aspect-ratio:1.6;border-radius:var(--radius);border:1px solid var(--clr-border);margin-bottom:.5rem}
+.scale>*{padding-block:.75rem;border-bottom:1px dashed var(--clr-border);display:flex;align-items:baseline;gap:2rem} .scale .label{width:9rem;flex:none;color:var(--clr-text)}
+.btn-row{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-top:2rem}
+
+/* ============ 7. MOTION ============ */
+@media (prefers-reduced-motion:no-preference){
+  [data-reveal]{opacity:0;transform:translateY(1.5rem);transition:opacity var(--t-slow) var(--ease),transform var(--t-slow) var(--ease)}
+  [data-reveal].in{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ============ 8. BELOW 940px: 8-col grid collapses to stacks ============ */
+@media not (min-width:58.75rem){
+  header.site nav{display:none}
+  .hero .row,.sock,footer .top,.stats .items,.feature-head{flex-direction:column;align-items:stretch}
+  .intro,.statement .h3,.statement .side,.statement p.lede,.quote blockquote,.quote .who,.form .copy,.form form,.steps .n,.steps .t,.steps .d{grid-column:1/-1}
+  .statement .side{margin-top:2rem} .steps li{row-gap:.5rem}
+  .cards{grid-template-columns:1fr} .card{padding-block:1.5rem;border-bottom:1px dashed var(--clr-border)} .card::after{display:none}
+  .stats .item{border-right:0;border-bottom:1px dashed var(--clr-border);margin:0}
+  .sock .right{border-left:0;border-top:1px dashed var(--clr-border);padding-left:0}
+  .form form{grid-template-columns:1fr;margin-top:2rem} .list-card{flex-direction:column;align-items:flex-start;gap:.5rem} .list-card .label{width:auto}
+  footer .brand{width:auto;margin-bottom:2rem} footer .cols{grid-template-columns:repeat(2,1fr)} .swatches{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <a class="logo" href="#top">SIRA</a>
+  <nav><ul class="label">
+    <li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#process">Process</a></li><li><a href="#faq">FAQ</a></li><li><a href="#tokens">Tokens</a></li>
+  </ul></nav>
+  <div class="header-tools">
+    <button class="btn outline small label" id="theme"><span class="roll"><span data-text="Dark">Dark</span></span></button>
+    <button class="btn outline small label" id="accent"><span class="roll"><span data-text="Blue accent">Blue accent</span></span></button>
+    <a class="btn outline small label" href="#contact"><span class="roll"><span data-text="Book a call">Book a call</span></span>
+      <svg viewBox="0 0 10 9" fill="none"><path stroke="currentColor" d="M0 4.348h9m-3.887 4 3.887-4-3.887-4"/></svg></a>
+  </div>
+</header>
+
+<main id="top">
+<!-- BLOCK: page-header / media-top / full-screen -->
+<section class="hero" data-theme="dark">
+  <div class="media"><span class="label">Hero media: real project footage, full bleed</span></div>
+  <div class="row">
+    <h1 class="h0" data-reveal>AI that works<br>on real data</h1>
+    <div class="aside" data-reveal>
+      <p>Custom AI, computer vision and document processing systems, built with your team and handed over running.</p>
+      <a class="btn primary label" href="#contact"><span class="roll"><span data-text="Talk to an engineer">Talk to an engineer</span></span>
+        <svg viewBox="0 0 10 9" fill="none"><path stroke="currentColor" d="M0 4.348h9m-3.887 4 3.887-4-3.887-4"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK: logo-marquee -->
+<section class="logos"><span class="label">Client logo</span><span class="label">Client logo</span><span class="label">Client logo</span><span class="label">Client logo</span><span class="label">Client logo</span></section>
+
+<!-- BLOCK: text-and-small-media -->
+<section class="statement grid">
+  <h2 class="h3" data-reveal>Clear scope. Real systems. Built together.</h2>
+  <div class="side" data-reveal><div class="media"><span class="label">Case clip</span></div><p class="p-s muted">One-line caption that links to a case study</p></div>
+  <p class="lede p-l" data-reveal>A short supporting paragraph sits under the statement at five columns wide.</p>
+</section>
+
+<!-- BLOCK: stats -->
+<section class="stats">
+  <div class="rule"></div>
+  <div class="items">
+    <div class="item"><p class="h2">00%</p><span class="label">Replace with a measured client result</span></div>
+    <div class="item"><p class="h2">00×</p><span class="label">Replace with a measured client result</span></div>
+    <div class="item"><p class="h2">00 days</p><span class="label">Replace with a measured client result</span></div>
+  </div>
+</section>
+
+<!-- BLOCK: three-up -->
+<section>
+  <div class="rule"></div>
+  <div class="grid"><div class="intro"><h2 class="h4">How we work</h2><p>Section intro, six columns wide.</p></div></div>
+  <ul class="cards">
+    <li class="card" data-reveal><div class="media"><span class="label">16:10 media</span></div><p class="headline p-l">Clear scope</p><p>Two lines of supporting copy in muted gray.</p></li>
+    <li class="card" data-reveal><div class="media"><span class="label">16:10 media</span></div><p class="headline p-l">Real systems</p><p>Two lines of supporting copy in muted gray.</p></li>
+    <li class="card" data-reveal><div class="media"><span class="label">16:10 media</span></div><p class="headline p-l">Built together</p><p>Two lines of supporting copy in muted gray.</p></li>
+  </ul>
+</section>
+
+<!-- BLOCK: list / layout-num -->
+<section id="process">
+  <div class="grid"><div class="intro"><span class="label sq">The protocol</span><h2 class="h2" style="margin-top:1rem">Three steps. No surprises.</h2></div></div>
+  <ol class="steps">
+    <li data-reveal><span class="n label">01</span><h3 class="t h5">Step one title</h3><p class="d">What happens, who does it and what you get at the end of the step.</p></li>
+    <li data-reveal><span class="n label">02</span><h3 class="t h5">Step two title</h3><p class="d">What happens, who does it and what you get at the end of the step.</p></li>
+    <li data-reveal><span class="n label">03</span><h3 class="t h5">Step three title</h3><p class="d">What happens, who does it and what you get at the end of the step.</p></li>
+  </ol>
+</section>
+
+<!-- BLOCK: industry-list (service rows), dark band -->
+<section id="services" data-theme="dark">
+  <span class="label sq">What SIRA builds</span>
+  <div class="rows" style="margin-top:2rem">
+    <a class="h2" href="#"><span>Strategy</span><svg viewBox="0 0 10 9" fill="none"><path stroke="currentColor" d="M0 4.348h9m-3.887 4 3.887-4-3.887-4"/></svg></a>
+    <a class="h2" href="#"><span>Build</span><svg viewBox="0 0 10 9" fill="none"><path stroke="currentColor" d="M0 4.348h9m-3.887 4 3.887-4-3.887-4"/></svg></a>
+    <a class="h2" href="#"><span>Agents</span><svg viewBox="0 0 10 9" fill="none"><path stroke="currentColor" d="M0 4.348h9m-3.887 4 3.887-4-3.887-4"/></svg></a>
+    <a class="h2" href="#"><span>Knowledge</span><svg viewBox="0 0 10 9" fill="none"><path stroke="currentColor" d="M0 4.348h9m-3.887 4 3.887-4-3.887-4"/></svg></a>
+    <a class="h2" href="#"><span>Revenue</span><svg viewBox="0 0 10 9" fill="none"><path stroke="currentColor" d="M0 4.348h9m-3.887 4 3.887-4-3.887-4"/></svg></a>
+  </div>
+</section>
+
+<!-- BLOCK: testimonials / layout-l -->
+<section class="quote grid">
+  <blockquote class="h3" data-reveal>“Client quote goes here, set large, with no card, no avatar bubble and no stars.”</blockquote>
+  <div class="who label"><span>Client name</span><span>Title, company</span></div>
+</section>
+
+<!-- BLOCK: resource-feature -->
+<section id="work">
+  <div class="feature-head"><h2 class="h5" style="max-width:28rem">Real results, real clients.</h2>
+    <a class="btn outline label" href="#"><span class="roll"><span data-text="View all">View all</span></span><svg viewBox="0 0 10 9" fill="none"><path stroke="currentColor" d="M0 4.348h9m-3.887 4 3.887-4-3.887-4"/></svg></a></div>
+  <div style="border-top:1px solid var(--clr-border)">
+    <a class="list-card" href="#"><span class="label sq">Case study</span><p class="h6">Case study title goes here</p></a>
+    <a class="list-card" href="#"><span class="label sq">Case study</span><p class="h6">Case study title goes here</p></a>
+    <a class="list-card" href="#"><span class="label sq">Blog</span><p class="h6">Blog post title goes here</p></a>
+  </div>
+</section>
+
+<!-- BLOCK: accordion -->
+<section class="faq" id="faq">
+  <div class="grid"><div class="intro"><h2 class="h4">Questions</h2></div></div>
+  <details><summary class="h5">Question one goes here?</summary><p>Answer copy in muted gray, capped at a readable measure.</p></details>
+  <details><summary class="h5">Question two goes here?</summary><p>Answer copy in muted gray, capped at a readable measure.</p></details>
+  <details><summary class="h5">Question three goes here?</summary><p>Answer copy in muted gray, capped at a readable measure.</p></details>
+</section>
+
+<!-- BLOCK: form-block -->
+<section class="form grid" id="contact">
+  <div class="copy"><span class="label sq">Start here</span><h2 class="h2" style="margin-top:1rem">Talk to an engineer, not a sales team.</h2></div>
+  <form id="f">
+    <label class="field"><span class="label">Name</span><input id="name" placeholder="Jane Doe"></label>
+    <label class="field"><span class="label">Work email</span><input id="email" type="email" placeholder="jane@company.com"></label>
+    <label class="field full"><span class="label">What are you trying to build?</span><textarea id="msg"></textarea></label>
+    <div class="field full"><button class="btn primary label" style="width:100%"><span class="roll"><span data-text="Send (demo only)">Send (demo only)</span></span><svg viewBox="0 0 10 9" fill="none"><path stroke="currentColor" d="M0 4.348h9m-3.887 4 3.887-4-3.887-4"/></svg></button></div>
+  </form>
+</section>
+
+<!-- BLOCK: sock -->
+<section class="sock">
+  <div class="left"><h2 class="h1" data-reveal>Not sure your project is a fit? Get an honest read first.</h2></div>
+  <div class="right"><p class="label">Two minutes. No sales call.</p>
+    <a class="btn primary label" href="#contact"><span class="roll"><span data-text="Start the intake">Start the intake</span></span><svg viewBox="0 0 10 9" fill="none"><path stroke="currentColor" d="M0 4.348h9m-3.887 4 3.887-4-3.887-4"/></svg></a></div>
+</section>
+
+<!-- REFERENCE -->
+<section class="ref" id="tokens">
+  <span class="label sq">Token reference</span>
+  <h2 class="h4" style="margin:1rem 0 2rem">Color</h2>
+  <div class="swatches label">
+    <div class="sw"><div style="background:#f6f2ef"></div>bg #F6F2EF</div>
+    <div class="sw"><div style="background:#0d0c0b"></div>header #0D0C0B</div>
+    <div class="sw"><div style="background:#6d6c6a"></div>text #6D6C6A</div>
+    <div class="sw"><div style="background:#c8c4bf"></div>border #C8C4BF</div>
+    <div class="sw"><div style="background:#323232"></div>gray-dk #323232</div>
+    <div class="sw"><div style="background:var(--clr-accent)"></div>highlight (hover only)</div>
+  </div>
+  <h2 class="h4" style="margin-bottom:1rem">Type</h2>
+  <div class="scale">
+    <div><span class="label">h0 · 42→127px · 0.92</span><span class="h0">Design</span></div>
+    <div><span class="label">h1 · 40→81px · 0.97</span><span class="h1">Heading one</span></div>
+    <div><span class="label">h2 · 33→65px · 1.0</span><span class="h2">Heading two</span></div>
+    <div><span class="label">h3 · 28→52px · 1.1</span><span class="h3">Heading three</span></div>
+    <div><span class="label">h4 · 23→42px · 1.15</span><span class="h4">Heading four</span></div>
+    <div><span class="label">h5 · 19→33px · 1.2</span><span class="h5">Heading five</span></div>
+    <div><span class="label">h6 · 19→27px · 1.3</span><span class="h6">Heading six</span></div>
+    <div><span class="label">p-l · 14→21px · 1.4</span><span class="p-l">Large paragraph for ledes</span></div>
+    <div><span class="label">p · 14→17px · 1.4</span><span>Body paragraph, weight 500</span></div>
+    <div><span class="label">label · 12px mono</span><span class="label sq">Uppercase label</span></div>
+  </div>
+  <div class="btn-row">
+    <a class="btn primary label" href="#tokens"><span class="roll"><span data-text="Primary">Primary</span></span><svg viewBox="0 0 10 9" fill="none"><path stroke="currentColor" d="M0 4.348h9m-3.887 4 3.887-4-3.887-4"/></svg></a>
+    <a class="btn outline label" href="#tokens"><span class="roll"><span data-text="Outline">Outline</span></span><svg viewBox="0 0 10 9" fill="none"><path stroke="currentColor" d="M0 4.348h9m-3.887 4 3.887-4-3.887-4"/></svg></a>
+    <a class="btn text label" href="#tokens"><span>Text link</span><svg viewBox="0 0 10 9" fill="none"><path stroke="currentColor" d="M0 4.348h9m-3.887 4 3.887-4-3.887-4"/></svg></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="top">
+    <div class="brand"><span class="logo" style="font-size:3rem">SIRA</span></div>
+    <div class="cols">
+      <ul><li><span class="label">Services</span></li><li><a href="#">Strategy</a></li><li><a href="#">Build</a></li><li><a href="#">Agents</a></li></ul>
+      <ul><li><span class="label">Company</span></li><li><a href="#">Case studies</a></li><li><a href="#">Blog</a></li><li><a href="#">Contact</a></li></ul>
+      <ul><li><span class="label">Social</span></li><li><a href="#">LinkedIn</a></li><li><a href="#">Upwork</a></li></ul>
+      <ul><li><span class="label">Legal</span></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul>
+    </div>
+  </div>
+  <div class="bottom label"><span>© SIRA</span><span>Charlotte, NC</span></div>
+</footer>
+
+<script>
+const root=document.documentElement;
+const setLabel=(b,t)=>{const s=b.querySelector('.roll>span');s.textContent=t;s.dataset.text=t};
+document.getElementById('theme').onclick=e=>{const d=root.dataset.theme==='dark';root.dataset.theme=d?'light':'dark';setLabel(e.currentTarget,d?'Dark':'Light')};
+document.getElementById('accent').onclick=e=>{const b=root.dataset.accent==='blue';root.dataset.accent=b?'terracotta':'blue';setLabel(e.currentTarget,b?'Blue accent':'Terracotta')};
+document.getElementById('f').addEventListener('submit',e=>e.preventDefault());
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

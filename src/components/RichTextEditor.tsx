@@ -67,7 +67,7 @@ export default function RichTextEditor({ content, onChange }: RichTextEditorProp
   if (!editor) return null;
 
   const btnBase =
-    "p-1.5 rounded hover:bg-surface-hover transition-colors duration-150 text-text-muted hover:text-text cursor-pointer";
+    "p-1.5 rounded hover:bg-surface-hover transition-colors duration-200 text-text-muted hover:text-text cursor-pointer";
   const btnActive = "bg-surface-hover text-primary";
 
   return (

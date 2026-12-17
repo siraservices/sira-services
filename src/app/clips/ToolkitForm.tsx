@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { useMutation } from "convex/react";
-import { ArrowUpRight, Calendar, MailCheck } from "lucide-react";
 import { sendGAEvent } from "@next/third-parties/google";
 import { api } from "../../../convex/_generated/api";
 import { BOOKING_URL, CONTACT_EMAIL } from "@/lib/seo";
 import { Field, inputClass } from "@/components/ui/field";
 import { btn } from "@/components/ui/section-heading";
+import { Arrow } from "@/components/ui/cta-button";
 
 const ROLES = ["Owner / founder", "Marketing / social", "Video editor / producer", "Other"];
 const TEAM_SIZES = ["Just me", "2–10", "11–50", "51+"];
@@ -72,20 +72,17 @@ export function ToolkitForm() {
   if (sentTo) {
     const wantsHelp = form.wantsInstall !== "diy";
     return (
-      <div className="rounded-4xl border border-divider bg-surface p-8 text-center shadow-card sm:p-12">
-        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary-dark">
-          <MailCheck className="h-8 w-8" strokeWidth={2} />
-        </span>
-        <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-ink">Check your inbox.</h3>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
-          Your download link is on its way to <strong className="text-ink">{sentTo}</strong>. If you don&apos;t see it in a
+      <div className="border-t border-divider pt-8">
+        <h3 className="h4 text-ink">Check your inbox.</h3>
+        <p className="mt-4 max-w-md text-muted">
+          Your download link is on its way to <strong className="font-medium text-ink">{sentTo}</strong>. If you don&apos;t see it in a
           couple of minutes, check spam or promotions.
         </p>
-        <div className={`mx-auto mt-8 max-w-md rounded-3xl p-6 text-left ${wantsHelp ? "bg-deep text-white" : "bg-background"}`}>
-          <p className={`font-display text-base font-semibold ${wantsHelp ? "text-white" : "text-ink"}`}>
+        <div className="mt-8 max-w-md border-t border-dashed border-divider pt-6">
+          <p className="h6 text-ink">
             {wantsHelp ? "You asked us to help. Let's find a time." : "Want it running this week without the setup?"}
           </p>
-          <p className={`mt-1.5 text-sm ${wantsHelp ? "text-white/65" : "text-muted"}`}>
+          <p className="p-s mt-2 text-muted">
             30 minutes: we look at your videos and recommend the fastest path to clips.
           </p>
           <a
@@ -93,10 +90,10 @@ export function ToolkitForm() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => sendGAEvent("event", "book_call_click", { event_label: "clips_thankyou" })}
-            className={`${wantsHelp ? btn.primary : btn.secondary} mt-4`}
+            className={`cta ${wantsHelp ? btn.primary : btn.secondary} mt-5`}
           >
-            <Calendar className="h-4 w-4" strokeWidth={2.4} />
             Book a free call
+            <Arrow />
           </a>
         </div>
       </div>
@@ -104,9 +101,9 @@ export function ToolkitForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5 rounded-4xl border border-divider bg-surface p-6 shadow-card sm:p-10">
+    <form onSubmit={onSubmit} className="space-y-5 border-t border-divider pt-6">
       {invalidLink && (
-        <p role="status" className="rounded-2xl bg-accent/10 px-4 py-3 text-sm text-accent-dark">
+        <p role="status" className="p-s rounded border border-divider px-4 py-3 text-ink">
           That download link didn&apos;t work. Enter your email again and we&apos;ll send you a fresh one.
         </p>
       )}
@@ -145,37 +142,37 @@ export function ToolkitForm() {
       </div>
 
       <fieldset>
-        <legend className="mb-2 block font-display text-sm font-medium text-ink">What would help most?</legend>
+        <legend className="label mb-2 block text-text-muted">What would help most?</legend>
         <div className="grid gap-3 sm:grid-cols-3">
           {WANTS.map((w) => {
             const on = form.wantsInstall === w.value;
             return (
               <label
                 key={w.value}
-                className={`cursor-pointer rounded-2xl border p-4 transition-colors ${on ? "border-primary bg-primary/5 ring-2 ring-primary/20" : "border-divider hover:border-primary/40"}`}
+                className={`cursor-pointer rounded border p-4 transition-colors duration-[400ms] ease-site focus-within:outline focus-within:outline-1 focus-within:outline-offset-2 focus-within:outline-[color:var(--clr-header)] ${on ? "border-[color:var(--clr-header)] bg-[color:var(--clr-header)] text-[color:var(--clr-bg)]" : "border-divider text-ink hover:border-[color:var(--clr-header)]"}`}
               >
                 <input type="radio" name="wantsInstall" value={w.value} checked={on} onChange={set("wantsInstall")} className="sr-only" />
-                <span className="block font-display text-sm font-semibold text-ink">{w.label}</span>
-                <span className="mt-0.5 block text-xs text-muted">{w.sub}</span>
+                <span className="block">{w.label}</span>
+                <span className={`p-s mt-1 block ${on ? "opacity-70" : "text-muted"}`}>{w.sub}</span>
               </label>
             );
           })}
         </div>
       </fieldset>
 
-      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+      {error && <p role="alert" className="p-s text-red-600">{error}</p>}
 
       <button
         type="submit"
         disabled={loading}
-        className="magnetic-btn inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-display text-sm font-semibold text-white shadow-lg shadow-primary/30 hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
+        className={`cta ${btn.primary} w-full`}
       >
         {loading ? "Sending…" : "Email me the toolkit"}
-        <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} />
+        <Arrow />
       </button>
-      <p className="text-xs leading-relaxed text-text-dim">
+      <p className="p-s text-text-muted">
         We&apos;ll email your download link and may follow up once about setup. No newsletter, no sharing. See our{" "}
-        <a href="/privacy" className="underline hover:text-ink">privacy policy</a>.
+        <a href="/privacy" className="underline transition-colors duration-[400ms] ease-site hover:text-primary">privacy policy</a>.
       </p>
     </form>
   );

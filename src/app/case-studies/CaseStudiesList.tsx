@@ -4,8 +4,8 @@ import { useMemo, useState } from "react";
 import { useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import Link from "next/link";
-import { ArrowRight, Building2 } from "lucide-react";
 import type { Doc } from "../../../convex/_generated/dataModel";
+import { Arrow } from "@/components/ui/cta-button";
 
 /** Case studies tagged "website" are web build/maintenance work; the rest are AI/ML. */
 const WEBSITE_TAG = "website";
@@ -21,6 +21,22 @@ const FILTERS: { id: Filter; label: string }[] = [
 function isWebsite(cs: Doc<"caseStudies">) {
   return cs.tags.some((t) => t.toLowerCase() === WEBSITE_TAG);
 }
+
+/** The first two tags as mono labels; the first carries the square marker. */
+function Tags({ tags }: { tags: string[] }) {
+  if (tags.length === 0) return null;
+  return (
+    <p className="flex flex-wrap gap-x-4 gap-y-1">
+      {tags.slice(0, 2).map((tag, i) => (
+        <span key={tag} className={i === 0 ? "label label-sq" : "label text-text-muted"}>
+          {tag}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+const linkHover = "transition-colors duration-[400ms] ease-site hover:text-primary";
 
 export function CaseStudiesList({
   initialCaseStudies,
@@ -44,139 +60,148 @@ export function CaseStudiesList({
     caseStudies.some(isWebsite) &&
     caseStudies.some((cs) => !isWebsite(cs));
 
+  // The first study with a cover is featured; the rest with covers become
+  // cards, and studies without one become ruled rows.
+  const featured = visible?.find((cs) => cs.imageUrl);
+  const cards = visible?.filter((cs) => cs.imageUrl && cs !== featured) ?? [];
+  const rows = visible?.filter((cs) => !cs.imageUrl) ?? [];
+
   return (
-    <div className="pb-24 pt-36 sm:pt-40">
-      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
-        {/* Header */}
-        <div className="mb-12 max-w-3xl">
-          <p className="eyebrow mb-5 text-primary-dark">╱ Case studies</p>
-          <h1 className="font-display text-4xl font-bold leading-[0.98] tracking-tighter text-ink sm:text-6xl lg:text-7xl">
-            Real results,
-            <br />
-            <span className="font-serif font-medium italic tracking-normal text-primary-dark">real clients.</span>
-          </h1>
-          <p className="mt-6 text-lg leading-relaxed text-muted">
-            Computer vision, AI image detection, and LLM automation projects,
-            plus the websites we build and maintain for small businesses, with
-            the numbers from each build.
-          </p>
+    <div className="px-[var(--grid-margin)] pb-[var(--section-y)] pt-32 sm:pt-40">
+      {/* Header */}
+      <header className="max-w-4xl">
+        <p className="label label-sq text-ink">Case studies</p>
+        <h1 className="h1 mt-6 text-ink">Real results, real clients.</h1>
+        <p className="p-l mt-6 max-w-2xl text-muted">
+          Computer vision, AI image detection, and LLM automation projects,
+          plus the websites we build and maintain for small businesses, with
+          the numbers from each build.
+        </p>
+      </header>
+
+      {showFilter && (
+        <div
+          role="tablist"
+          aria-label="Filter case studies"
+          className="mt-14 flex flex-wrap gap-x-8 gap-y-2 border-b border-divider"
+        >
+          {FILTERS.map((f) => {
+            const active = filter === f.id;
+            return (
+              <button
+                key={f.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setFilter(f.id)}
+                className={`label -mb-px cursor-pointer border-b pb-3 transition-colors duration-[400ms] ease-site ${
+                  active
+                    ? "border-ink text-ink"
+                    : "border-transparent text-text-muted hover:text-ink"
+                }`}
+              >
+                {f.label}
+              </button>
+            );
+          })}
         </div>
+      )}
 
-        {showFilter && (
-          <div
-            role="tablist"
-            aria-label="Filter case studies"
-            className="flex flex-wrap gap-2 mb-10"
-          >
-            {FILTERS.map((f) => {
-              const active = filter === f.id;
-              return (
-                <button
-                  key={f.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setFilter(f.id)}
-                  className={`lift-on-hover h-9 rounded-full border px-4 font-display text-xs font-semibold tracking-wide transition-colors duration-200 cursor-pointer ${
-                    active
-                      ? "border-primary bg-primary text-white shadow-lg shadow-primary/30"
-                      : "border-divider bg-surface text-muted hover:border-primary/40 hover:text-ink"
-                  }`}
-                >
-                  {f.label}
-                </button>
-              );
-            })}
-          </div>
-        )}
-
-        {visible === undefined ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className="bg-surface-alt rounded-3xl border border-divider p-6 shadow-soft"
-              >
-                <div className="animate-pulse">
-                  <div className="h-40 bg-surface-hover rounded-lg mb-5" />
-                  <div className="flex gap-2 mb-3">
-                    <div className="h-5 w-16 bg-surface-hover rounded" />
-                    <div className="h-5 w-20 bg-surface-hover rounded" />
-                  </div>
-                  <div className="h-6 w-3/4 bg-surface-hover rounded mb-2" />
-                  <div className="h-4 w-1/2 bg-surface-hover rounded mb-3" />
-                  <div className="h-4 w-full bg-surface-hover rounded mb-2" />
-                  <div className="h-4 w-2/3 bg-surface-hover rounded" />
-                </div>
+      {visible === undefined ? (
+        <div className="mt-14 grid animate-pulse gap-x-[var(--grid-gutter)] gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {[1, 2, 3].map((i) => (
+            <div key={i}>
+              <div className="aspect-[4/3] rounded bg-divider/40" />
+              <div className="mt-4 h-3 w-24 rounded bg-divider/40" />
+              <div className="mt-3 h-5 w-3/4 rounded bg-divider/40" />
+              <div className="mt-2 h-4 w-1/2 rounded bg-divider/40" />
+            </div>
+          ))}
+        </div>
+      ) : visible.length === 0 ? (
+        <div className="mt-14 border-t border-divider py-20">
+          <p className="p-l text-text-muted">No case studies yet. Check back soon!</p>
+        </div>
+      ) : (
+        <>
+          {featured && (
+            <Link
+              href={`/case-studies/${featured.slug}`}
+              className={`cta group mt-14 grid gap-x-[var(--grid-gutter)] gap-y-8 lg:grid-cols-12 lg:items-end ${linkHover}`}
+            >
+              <div className="aspect-[16/10] overflow-hidden rounded bg-ink lg:col-span-7">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={featured.imageUrl}
+                  alt={featured.title}
+                  className="h-full w-full object-cover transition-transform duration-[800ms] ease-site group-hover:scale-[1.025]"
+                />
               </div>
-            ))}
-          </div>
-        ) : visible.length === 0 ? (
-          <div className="py-20 text-center">
-            <p className="text-text-muted font-body text-lg">
-              No case studies yet. Check back soon!
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {visible.map((cs) => (
-              <Link
-                key={cs._id}
-                href={`/case-studies/${cs.slug}`}
-                className="group flex flex-col overflow-hidden rounded-3xl border border-divider bg-surface shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-elevated cursor-pointer"
-              >
-                {/* Image or placeholder */}
-                <div className="flex aspect-[16/10] shrink-0 items-center justify-center overflow-hidden bg-gradient-to-br from-primary/10 to-primary/5">
-                  {cs.imageUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
+              <div className="lg:col-span-5 lg:pb-2">
+                <Tags tags={featured.tags} />
+                <h2 className="h3 mt-5">{featured.title}</h2>
+                <p className="p-s mt-3 text-text-muted">{featured.client}</p>
+                <p className="mt-5 max-w-md text-muted">{featured.description}</p>
+                <span className="label mt-8 inline-flex items-center gap-2 border-b border-current pb-1">
+                  Read the {featured.client} case study <Arrow />
+                </span>
+              </div>
+            </Link>
+          )}
+
+          {cards.length > 0 && (
+            <div className="mt-[var(--section-y)] grid gap-x-[var(--grid-gutter)] gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+              {cards.map((cs) => (
+                <Link
+                  key={cs._id}
+                  href={`/case-studies/${cs.slug}`}
+                  className={`group block ${linkHover}`}
+                >
+                  <div className="aspect-[4/3] overflow-hidden rounded bg-ink">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={cs.imageUrl}
                       alt={cs.title}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-[800ms] ease-site group-hover:scale-[1.025]"
                     />
-                  ) : (
-                    <div className="flex flex-col items-center gap-2 text-primary/40">
-                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                        <Building2 className="h-6 w-6 text-primary/60" />
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                <div className="p-6 flex flex-col flex-1">
-                  <div className="flex flex-wrap gap-1.5 mb-3">
-                    {cs.tags.slice(0, 2).map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-md bg-primary/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-primary-dark"
-                      >
-                        {tag}
-                      </span>
-                    ))}
                   </div>
+                  <div className="mt-4">
+                    <Tags tags={cs.tags} />
+                  </div>
+                  <h2 className="h6 mt-3">{cs.title}</h2>
+                  <p className="p-s mt-2 text-text-muted">{cs.client}</p>
+                  <p className="p-s mt-3 line-clamp-3 text-muted">{cs.description}</p>
+                </Link>
+              ))}
+            </div>
+          )}
 
-                  <h2 className="text-base font-display font-bold text-text group-hover:text-primary transition-colors duration-200 mb-1.5 leading-snug">
-                    {cs.title}
-                  </h2>
-
-                  <p className="text-xs font-display text-text-dim mb-3 flex items-center gap-1.5">
-                    <Building2 className="h-3.5 w-3.5 shrink-0" />
-                    {cs.client}
-                  </p>
-
-                  <p className="text-sm font-body text-text-muted line-clamp-3 leading-relaxed flex-1">
-                    {cs.description}
-                  </p>
-
-                  <span className="mt-4 text-primary text-xs font-display font-semibold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                    Read the {cs.client} case study <ArrowRight className="h-3 w-3" />
+          {rows.length > 0 && (
+            <div className="mt-[var(--section-y)] border-b border-divider">
+              {rows.map((cs) => (
+                <Link
+                  key={cs._id}
+                  href={`/case-studies/${cs.slug}`}
+                  className={`cta grid gap-x-[var(--grid-gutter)] gap-y-3 border-t border-divider py-6 lg:grid-cols-12 lg:items-baseline ${linkHover}`}
+                >
+                  <div className="lg:col-span-3">
+                    <Tags tags={cs.tags} />
+                  </div>
+                  <div className="lg:col-span-4">
+                    <h2 className="h6">{cs.title}</h2>
+                    <p className="p-s mt-2 text-text-muted">{cs.client}</p>
+                  </div>
+                  <p className="p-s line-clamp-3 text-muted lg:col-span-4">{cs.description}</p>
+                  <span className="hidden justify-self-end lg:col-span-1 lg:block">
+                    <Arrow />
                   </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        )}
-      </div>
+                </Link>
+              ))}
+            </div>
+          )}
+        </>
+      )}
     </div>
   );
 }

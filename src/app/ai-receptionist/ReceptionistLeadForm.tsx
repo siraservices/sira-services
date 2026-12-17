@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { useMutation } from "convex/react";
 import { api } from "../../../convex/_generated/api";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { BOOKING_URL } from "@/lib/seo";
 import { Field, inputClass } from "@/components/ui/field";
 import { btn } from "@/components/ui/section-heading";
+import { Arrow, CtaButton } from "@/components/ui/cta-button";
 import { BUSINESS_TYPES, INITIAL, buildMessage, track, validate, type Errors, type FormState } from "./form-logic";
 import { trackOpenAILead } from "@/lib/openai-pixel";
 
@@ -50,25 +50,21 @@ export function ReceptionistLeadForm() {
 
   if (submitted) {
     return (
-      <div className="rounded-4xl border border-divider bg-surface p-8 shadow-card">
-        <CheckCircle2 className="h-8 w-8 text-primary" strokeWidth={2.2} aria-hidden="true" />
-        <h3 className="mt-4 font-display text-xl font-semibold text-ink">Got it. We&apos;ll reach out to set it up.</h3>
-        <p className="mt-2 text-sm leading-relaxed text-muted">
+      <div className="border-t border-divider pt-8">
+        <h3 className="h4 text-ink">Got it. We&apos;ll reach out to set it up.</h3>
+        <p className="mt-4 max-w-sm text-muted">
           Want to skip the wait? Pick a time for your 30-minute setup call now.
         </p>
-        <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={`${btn.primary} mt-6`}>
-          Book the setup call
-          <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} />
-        </a>
+        <CtaButton href={BOOKING_URL} external label="Book the setup call" className="mt-6" />
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="rounded-4xl border border-divider bg-surface p-8 shadow-card">
-      <p className="font-display text-lg font-semibold text-ink">Start your free month</p>
-      <p className="mt-1 text-sm text-muted">Five fields. We call you to set it up.</p>
-      <div className="mt-6 grid gap-4">
+    <form onSubmit={onSubmit} noValidate className="border-t border-divider pt-6">
+      <p className="h5 text-ink">Start your free month</p>
+      <p className="p-s mt-2 text-muted">Five fields. We call you to set it up.</p>
+      <div className="mt-6 grid gap-5">
         <Field label="Your name" htmlFor="rl-name" required error={errors.name}>
           <input id="rl-name" autoComplete="name" value={f.name} onChange={set("name")} className={inputClass(!!errors.name)} />
         </Field>
@@ -91,12 +87,13 @@ export function ReceptionistLeadForm() {
         </Field>
       </div>
       {failed && (
-        <p className="mt-4 text-sm text-red-500">Something went wrong. Please try again, or book a call below.</p>
+        <p className="label mt-4 text-red-600">Something went wrong. Please try again, or book a call below.</p>
       )}
-      <button type="submit" disabled={sending} className={`${btn.primary} mt-6 w-full disabled:opacity-60`}>
+      <button type="submit" disabled={sending} className={`cta ${btn.primary} mt-6 w-full`}>
         {sending ? "Sending…" : "Start my free month"}
+        <Arrow />
       </button>
-      <p className="mt-3 text-center text-xs text-muted">No card needed. We only use this to call you about setup.</p>
+      <p className="p-s mt-3 text-text-muted">No card needed. We only use this to call you about setup.</p>
     </form>
   );
 }

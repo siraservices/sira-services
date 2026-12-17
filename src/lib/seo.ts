@@ -76,7 +76,7 @@ const ORG_ID = `${SITE_URL}/#organization`;
 
 /**
  * Service-area business: city/region only, no street address. Matches the
- * "Charlotte, NC" service area.
+ * "Charlotte, NC" location shown in the founder block on /services.
  */
 const ORG_ADDRESS = {
   "@type": "PostalAddress",
@@ -89,7 +89,8 @@ const AREA_SERVED = [
   { "@type": "City", name: "Charlotte", containedInPlace: { "@type": "State", name: "North Carolina" } },
   { "@type": "Country", name: "United States" },
 ];
-const FOUNDER_ID = `${SITE_URL}/#founder`;
+/** Anchor of <FounderBlock /> on /services (the old /about redirects there). */
+const FOUNDER_ID = `${SITE_URL}/services#founder`;
 
 export function organizationJsonLd() {
   return {
@@ -145,7 +146,7 @@ export function organizationJsonLd() {
         description:
           "Licensed Professional Engineer and AI engineer building machine learning, computer vision and automation systems.",
         worksFor: { "@id": ORG_ID },
-        url: SITE_URL,
+        url: `${SITE_URL}/services#founder`,
       },
       {
         "@type": "WebSite",
@@ -177,6 +178,21 @@ export function serviceJsonLd({
     serviceType: name,
     provider: { "@id": ORG_ID },
     areaServed: AREA_SERVED,
+  };
+}
+
+/** ItemList of pages, in the order they are shown. */
+export function itemListJsonLd(name: string, items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      url: `${SITE_URL}${item.path}`,
+    })),
   };
 }
 

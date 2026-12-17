@@ -1,20 +1,9 @@
 import type { Metadata } from "next";
-import {
-  ArrowUpRight,
-  CalendarCheck,
-  CheckCircle2,
-  Clock,
-  MessageSquareText,
-  Moon,
-  Phone,
-  PhoneForwarded,
-  Receipt,
-  Wrench,
-} from "lucide-react";
 import { BOOKING_URL, buildMetadata, faqJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/ui/motion";
 import { SectionHeading, btn } from "@/components/ui/section-heading";
+import { Arrow, CtaButton } from "@/components/ui/cta-button";
 
 export const metadata: Metadata = buildMetadata({
   title: "AI Phone Answering for Mobile Mechanics",
@@ -28,36 +17,30 @@ const DEMO_PHONE_TEL = "tel:+14722368130";
 
 const STEPS = [
   {
-    icon: PhoneForwarded,
     title: "Keep your number",
     desc: "Your phone rings first, like it does today. If you don't pick up, the call forwards to Sira.",
   },
   {
-    icon: Wrench,
     title: "Sira answers as your shop",
     desc: "It uses your shop name, services, prices and service area. We set all of that up with you on one call.",
   },
   {
-    icon: MessageSquareText,
     title: "You get the job by text",
     desc: "The booking goes on your calendar and a summary goes to your phone, with the caller's number so you can call back.",
   },
 ];
 
 const HANDLES = [
-  { icon: Receipt, title: "Quotes", desc: "Prices for your common jobs, read from the list you give us." },
+  { title: "Quotes", desc: "Prices for your common jobs, read from the list you give us." },
   {
-    icon: CalendarCheck,
     title: "Booking",
     desc: "Open times from your calendar, with the address and vehicle saved to the appointment.",
   },
   {
-    icon: Moon,
     title: "Nights and weekends",
     desc: "After-hours calls get answered, and you decide which ones are worth a text right away.",
   },
   {
-    icon: Phone,
     title: "Calls it shouldn't take",
     desc: "If a caller asks for you, or the job isn't on your list, it takes a message and texts you.",
   },
@@ -98,186 +81,178 @@ const CALL = [
 
 export default function MobileMechanicsPage() {
   return (
-    <div className="pb-24 pt-36 sm:pt-40">
+    <div>
       <JsonLd data={faqJsonLd(FAQ)} />
 
-      {/* Hero */}
-      <section className="mx-auto grid max-w-7xl items-center gap-14 px-6 sm:px-10 lg:grid-cols-12 lg:px-16">
-        <Reveal className="lg:col-span-7">
-          <SectionHeading
-            as="h1"
-            size="lg"
-            eyebrow="Phone answering for mobile mechanics"
-            title="Every call answered,"
-            flourish="even when you're under a car."
-            description="Sira picks up your shop's phone when you can't. It asks about the vehicle and the problem, gives a quote from your price list, and books the job on your calendar. You get a text with the details."
-          />
-          <div data-reveal className="mt-9 flex flex-wrap gap-3">
-            <a href={DEMO_PHONE_TEL} className={btn.primary}>
-              <Phone className="h-4 w-4" strokeWidth={2.4} />
-              Call the demo: {DEMO_PHONE_DISPLAY}
-            </a>
-            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={btn.secondary}>
-              Book a 30-minute setup call
-              <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} />
-            </a>
-          </div>
-          <p data-reveal className="mt-5 text-sm text-muted">
-            Call it the way a customer would and ask to book a job. It takes about a minute.
-          </p>
-        </Reveal>
-
-        <Reveal className="lg:col-span-5">
-          <div data-reveal className="rounded-4xl bg-deep p-6 shadow-card sm:p-7">
-            <p className="eyebrow text-white/70">╱ Example call, 7:42 pm</p>
-            <div className="mt-5 flex flex-col gap-3">
-              {CALL.map((m) => (
-                <p
-                  key={m.text}
-                  className={
-                    m.from === "caller"
-                      ? "max-w-[88%] self-start rounded-2xl bg-white/10 px-4 py-3 text-sm leading-relaxed text-white"
-                      : "max-w-[88%] self-end rounded-2xl bg-surface px-4 py-3 text-sm leading-relaxed text-ink"
-                  }
-                >
-                  <span className="sr-only">{m.from === "caller" ? "Caller: " : "Sira: "}</span>
-                  {m.text}
-                </p>
-              ))}
+      {/* Hero: headline and call action left, example call right */}
+      <section className="px-[var(--grid-margin)] pb-[var(--section-y)] pt-32 sm:pt-36">
+        <div className="grid items-end gap-x-[var(--grid-gutter)] gap-y-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-7">
+            <SectionHeading
+              as="h1"
+              size="lg"
+              eyebrow="Phone answering for mobile mechanics"
+              title="Every call answered,"
+              flourish="even when you're under a car."
+              description="Sira picks up your shop's phone when you can't. It asks about the vehicle and the problem, gives a quote from your price list, and books the job on your calendar. You get a text with the details."
+            />
+            <div data-reveal className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <a href={DEMO_PHONE_TEL} className={`cta ${btn.primary}`}>
+                Call the demo: {DEMO_PHONE_DISPLAY}
+                <Arrow />
+              </a>
+              <CtaButton href={BOOKING_URL} external variant="outline" label="Book a 30-minute setup call" />
             </div>
-            <p className="mt-5 border-t border-white/10 pt-4 text-sm leading-relaxed text-white/75">
-              <span className="font-semibold text-white">Text to you:</span> New job booked. 2015 Accord, no-start,
-              Concord, tonight 8:30. Caller&apos;s number attached.
+            <p data-reveal className="p-s mt-5 max-w-xl text-text-muted">
+              Call it the way a customer would and ask to book a job. It takes about a minute.
             </p>
-          </div>
-        </Reveal>
+          </Reveal>
+
+          <Reveal className="lg:col-span-4 lg:col-start-9">
+            <div data-reveal className="rounded bg-deep p-6 text-white sm:p-7">
+              <p className="label label-sq text-white/70">Example call, 7:42 pm</p>
+              <div className="mt-5 flex flex-col gap-3">
+                {CALL.map((m) => (
+                  <p
+                    key={m.text}
+                    className={
+                      m.from === "caller"
+                        ? "p-s max-w-[88%] self-start rounded bg-white/10 px-4 py-3 text-white"
+                        : "p-s max-w-[88%] self-end rounded bg-surface px-4 py-3 text-ink"
+                    }
+                  >
+                    <span className="sr-only">{m.from === "caller" ? "Caller: " : "Sira: "}</span>
+                    {m.text}
+                  </p>
+                ))}
+              </div>
+              <p className="p-s mt-5 border-t border-[color:var(--clr-border)] pt-4 text-white/75">
+                <span className="text-white">Text to you:</span> New job booked. 2015 Accord, no-start, Concord,
+                tonight 8:30. Caller&apos;s number attached.
+              </p>
+            </div>
+          </Reveal>
+        </div>
       </section>
 
-      {/* How it works */}
-      <section className="mx-auto mt-28 max-w-7xl px-6 sm:mt-36 sm:px-10 lg:px-16">
+      {/* How it works: numbered rows */}
+      <section className="section-pad border-t border-divider">
         <Reveal>
           <SectionHeading eyebrow="How it works" title="Set up once." flourish="Answered every time." />
         </Reveal>
-        <Reveal className="mt-12 grid gap-4 md:grid-cols-3" stagger={0.08}>
+        <Reveal className="mt-12 border-b border-divider" stagger={0.08}>
           {STEPS.map((s, i) => (
-            <div key={s.title} data-reveal className="rounded-4xl border border-divider bg-surface p-6 shadow-card">
-              <div className="flex items-center justify-between">
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary-dark">
-                  <s.icon className="h-5 w-5" strokeWidth={2.2} aria-hidden="true" />
-                </span>
-                <span className="font-mono text-xs text-muted" aria-hidden="true">0{i + 1}</span>
-              </div>
-              <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-ink">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{s.desc}</p>
+            <div
+              key={s.title}
+              data-reveal
+              className="grid gap-x-[var(--grid-gutter)] gap-y-2 border-t border-divider py-6 lg:grid-cols-12"
+            >
+              <p className="label text-text-muted lg:col-span-2" aria-hidden="true">
+                0{i + 1}
+              </p>
+              <h3 className="h5 text-ink lg:col-span-4">{s.title}</h3>
+              <p className="max-w-xl text-muted lg:col-span-5 lg:col-start-8">{s.desc}</p>
             </div>
           ))}
         </Reveal>
       </section>
 
       {/* What it handles */}
-      <section className="mt-28 bg-deep py-24 sm:mt-36">
-        <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
-          <Reveal>
+      <section className="section-pad bg-deep text-white">
+        <Reveal>
+          <SectionHeading
+            tone="dark"
+            eyebrow="What it handles"
+            title="Missed calls go to the next mechanic."
+            flourish="Sira keeps them on the line."
+          />
+        </Reveal>
+        <Reveal className="mt-12 grid gap-x-[var(--grid-gutter)] sm:grid-cols-2 lg:grid-cols-4" stagger={0.06}>
+          {HANDLES.map((f) => (
+            <div key={f.title} data-reveal className="border-t border-[color:var(--clr-border)] py-6">
+              <h3 className="h6 text-white">{f.title}</h3>
+              <p className="mt-3 max-w-sm text-white/65">{f.desc}</p>
+            </div>
+          ))}
+        </Reveal>
+      </section>
+
+      {/* Pricing */}
+      <section id="pricing" className="section-pad scroll-mt-28">
+        <div className="grid items-start gap-x-[var(--grid-gutter)] gap-y-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
             <SectionHeading
-              tone="dark"
-              eyebrow="What it handles"
-              title="Missed calls go to the next mechanic."
-              flourish="Sira keeps them on the line."
+              eyebrow="Pricing"
+              title="Try it free"
+              flourish="for a month."
+              description="We set it up for you and you run it on real calls for 30 days. If it doesn't book jobs, cancel and you owe nothing."
             />
           </Reveal>
-          <Reveal className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" stagger={0.06}>
-            {HANDLES.map((f) => (
-              <div key={f.title} data-reveal className="glass-dark rounded-4xl border border-white/10 p-6">
-                <f.icon className="h-5 w-5 text-primary-light" strokeWidth={2.2} aria-hidden="true" />
-                <h3 className="mt-4 font-display text-base font-semibold text-white">{f.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/65">{f.desc}</p>
-              </div>
+          <Reveal className="lg:col-span-6 lg:col-start-7">
+            <div data-reveal className="border-t border-divider pt-6">
+              <p className="label text-text-muted">Sira phone answering</p>
+              <p className="h1 mt-4 text-ink">
+                $197<span className="p-l ml-2 text-muted">a month</span>
+              </p>
+              <ul className="mt-8 border-b border-divider">
+                {INCLUDED.map((x) => (
+                  <li key={x} className="border-t border-divider py-3 text-ink">
+                    {x}
+                  </li>
+                ))}
+              </ul>
+              <CtaButton
+                href={BOOKING_URL}
+                external
+                label="Book a 30-minute setup call"
+                className="mt-8 w-full"
+              />
+              <p className="label mt-4 text-text-muted">Live within 48 hours of the call</p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="section-pad border-t border-divider">
+        <div className="grid gap-x-[var(--grid-gutter)] gap-y-10 lg:grid-cols-12">
+          <Reveal className="lg:col-span-4">
+            <SectionHeading eyebrow="FAQ" title="Questions shop owners" flourish="ask us." />
+          </Reveal>
+          <Reveal className="border-b border-divider lg:col-span-7 lg:col-start-6" stagger={0.05}>
+            {FAQ.map((f) => (
+              <details key={f.q} data-reveal className="group border-t border-divider py-5">
+                <summary className="h6 flex cursor-pointer list-none items-center justify-between gap-4 text-ink transition-colors duration-[400ms] ease-site hover:text-primary">
+                  {f.q}
+                  <span
+                    className="transition-transform duration-[400ms] ease-site group-open:rotate-45"
+                    aria-hidden="true"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 max-w-2xl text-muted">{f.a}</p>
+              </details>
             ))}
           </Reveal>
         </div>
       </section>
 
-      {/* Pricing */}
-      <section
-        id="pricing"
-        className="mx-auto mt-28 grid max-w-7xl scroll-mt-28 items-center gap-12 px-6 sm:mt-36 sm:px-10 lg:grid-cols-12 lg:px-16"
-      >
-        <Reveal className="lg:col-span-6">
-          <SectionHeading
-            eyebrow="Pricing"
-            title="Try it free"
-            flourish="for a month."
-            description="We set it up for you and you run it on real calls for 30 days. If it doesn't book jobs, cancel and you owe nothing."
-          />
-        </Reveal>
-        <Reveal className="lg:col-span-6">
-          <div data-reveal className="rounded-4xl border border-divider bg-surface p-8 shadow-card">
-            <p className="font-display text-sm font-semibold text-muted">Sira phone answering</p>
-            <p className="mt-2 font-display text-5xl font-bold tracking-tighter text-ink">
-              $197<span className="ml-1 text-lg font-semibold tracking-normal text-muted">a month</span>
-            </p>
-            <ul className="mt-6 space-y-2.5">
-              {INCLUDED.map((x) => (
-                <li key={x} className="flex items-start gap-2.5 text-sm text-ink">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" strokeWidth={2.4} aria-hidden="true" />
-                  {x}
-                </li>
-              ))}
-            </ul>
-            <a
-              href={BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${btn.primary} mt-8 w-full`}
-            >
-              Book a 30-minute setup call
-              <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} />
-            </a>
-            <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-muted">
-              <Clock className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
-              Live within 48 hours of the call
-            </p>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* FAQ */}
-      <section className="mx-auto mt-28 max-w-3xl px-6 sm:mt-36 sm:px-10">
-        <Reveal>
-          <SectionHeading eyebrow="FAQ" title="Questions shop owners" flourish="ask us." />
-        </Reveal>
-        <Reveal className="mt-10 divide-y divide-divider border-y border-divider" stagger={0.05}>
-          {FAQ.map((f) => (
-            <details key={f.q} data-reveal className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-semibold text-ink">
-                {f.q}
-                <span className="text-primary-dark transition-transform group-open:rotate-45" aria-hidden="true">
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{f.a}</p>
-            </details>
-          ))}
-        </Reveal>
-      </section>
-
       {/* Closing CTA */}
-      <section className="mx-auto mt-28 max-w-7xl px-6 sm:mt-36 sm:px-10 lg:px-16">
-        <Reveal>
+      <section className="border-t border-divider px-[var(--grid-margin)] pb-[var(--section-y)] pt-[clamp(6rem,9vw+3.9rem,12rem)]">
+        <Reveal className="flex flex-col gap-y-10 lg:flex-row lg:items-end lg:gap-x-[var(--grid-gutter)]">
+          <div className="lg:w-2/3">
+            <h2 data-reveal className="h1 text-ink">
+              Hear it answer a call before you decide.
+            </h2>
+          </div>
           <div
             data-reveal
-            className="flex flex-col items-start justify-between gap-6 rounded-4xl bg-deep p-8 sm:p-12 lg:flex-row lg:items-center"
+            className="flex flex-col items-start gap-3 border-t border-dashed border-divider pt-8 lg:w-1/3 lg:border-l lg:border-t-0 lg:pl-9 lg:pt-16"
           >
-            <h2 className="font-display text-3xl font-bold tracking-tighter text-white sm:text-4xl">
-              Hear it answer a call
-              <br />
-              <span className="font-serif font-medium italic tracking-normal text-primary-light">
-                before you decide.
-              </span>
-            </h2>
-            <a href={DEMO_PHONE_TEL} className={btn.primary}>
-              <Phone className="h-4 w-4" strokeWidth={2.4} />
+            <a href={DEMO_PHONE_TEL} className={`cta ${btn.primary}`}>
               Call {DEMO_PHONE_DISPLAY}
+              <Arrow />
             </a>
           </div>
         </Reveal>

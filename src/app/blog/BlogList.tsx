@@ -4,101 +4,111 @@ import { useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import Link from "next/link";
 import { format } from "date-fns";
-import { ArrowRight } from "lucide-react";
 import type { Doc } from "../../../convex/_generated/dataModel";
+import { Arrow } from "@/components/ui/cta-button";
+
+const linkHover = "transition-colors duration-[400ms] ease-site hover:text-primary";
+
+function postDate(post: Doc<"posts">, pattern: string) {
+  return post.publishedAt ? format(new Date(post.publishedAt), pattern) : "Draft";
+}
+
+function Tags({ tags }: { tags: string[] }) {
+  if (tags.length === 0) return null;
+  return (
+    <p className="flex flex-wrap gap-x-4 gap-y-1">
+      {tags.map((tag, i) => (
+        <span key={tag} className={i === 0 ? "label label-sq" : "label text-text-muted"}>
+          {tag}
+        </span>
+      ))}
+    </p>
+  );
+}
 
 export function BlogList({ initialPosts }: { initialPosts?: Doc<"posts">[] }) {
   const live = useQuery(api.posts.listPublished);
   const posts = live === undefined ? initialPosts : live;
+  const [featured, ...rest] = posts ?? [];
 
   return (
-    <div className="pb-24 pt-36 sm:pt-40">
-      <div className="mx-auto max-w-4xl px-6 sm:px-10">
-        {/* Header */}
-        <div className="mb-14 max-w-2xl">
-          <p className="eyebrow mb-5 text-primary-dark">╱ Blog</p>
-          <h1 className="font-display text-4xl font-bold leading-[0.98] tracking-tighter text-ink sm:text-6xl">
-            Insights
-            <br />
-            <span className="font-serif font-medium italic tracking-normal text-primary-dark">&amp; ideas.</span>
-          </h1>
-          <p className="mt-6 text-lg leading-relaxed text-muted">
-            Thoughts on machine learning, AI implementation, and building
-            intelligent systems.
-          </p>
-        </div>
+    <div className="px-[var(--grid-margin)] pb-[var(--section-y)] pt-32 sm:pt-40">
+      {/* Header */}
+      <header className="max-w-4xl">
+        <p className="label label-sq text-ink">Blog</p>
+        <h1 className="h1 mt-6 text-ink">Insights &amp; ideas.</h1>
+        <p className="p-l mt-6 max-w-2xl text-muted">
+          Thoughts on machine learning, AI implementation, and building
+          intelligent systems.
+        </p>
+      </header>
 
-        {posts === undefined ? (
-          <div className="space-y-6">
-            {[1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className="bg-surface-alt rounded-3xl border border-divider p-6 shadow-soft"
-              >
-                <div className="animate-pulse">
-                  <div className="flex gap-2 mb-3">
-                    <div className="h-5 w-16 bg-surface-hover rounded" />
-                    <div className="h-5 w-20 bg-surface-hover rounded" />
-                  </div>
-                  <div className="h-6 w-3/4 bg-surface-hover rounded mb-3" />
-                  <div className="h-4 w-full bg-surface-hover rounded mb-2" />
-                  <div className="h-4 w-2/3 bg-surface-hover rounded mb-4" />
-                  <div className="h-3 w-24 bg-surface-hover rounded" />
+      {posts === undefined ? (
+        <div className="mt-14 animate-pulse border-b border-divider">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="border-t border-divider py-8">
+              <div className="h-3 w-24 rounded bg-divider/40" />
+              <div className="mt-4 h-6 w-2/3 rounded bg-divider/40" />
+              <div className="mt-3 h-4 w-1/2 rounded bg-divider/40" />
+            </div>
+          ))}
+        </div>
+      ) : posts.length === 0 ? (
+        <div className="mt-14 border-t border-divider py-20">
+          <p className="p-l text-text-muted">No posts yet. Check back soon!</p>
+        </div>
+      ) : (
+        <>
+          {/* Featured: the newest post */}
+          <article className="mt-14 border-t border-divider">
+            <Link
+              href={`/blog/${featured.slug}`}
+              className={`cta grid gap-x-[var(--grid-gutter)] gap-y-6 py-10 lg:grid-cols-12 ${linkHover}`}
+            >
+              <div className="lg:col-span-3">
+                <time className="label text-text-muted">{postDate(featured, "MMM d, yyyy")}</time>
+                <div className="mt-3">
+                  <Tags tags={featured.tags} />
                 </div>
               </div>
-            ))}
-          </div>
-        ) : posts.length === 0 ? (
-          <div className="py-20 text-center">
-            <p className="text-text-muted font-body text-lg">
-              No posts yet. Check back soon!
-            </p>
-          </div>
-        ) : (
-          <div className="space-y-6">
-            {posts.map((post) => (
+              <div className="lg:col-span-8 lg:col-start-5">
+                <h2 className="h3">{featured.title}</h2>
+                <p className="p-l mt-5 max-w-[46rem] text-muted">{featured.excerpt}</p>
+                <span className="label mt-8 inline-flex items-center gap-2 border-b border-current pb-1">
+                  Read <Arrow />
+                </span>
+              </div>
+            </Link>
+          </article>
+
+          {/* The rest as ruled rows */}
+          <div className="border-b border-divider">
+            {rest.map((post) => (
               <article key={post._id}>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="group block bg-surface-alt rounded-3xl border border-divider p-6 shadow-soft hover:shadow-card transition-all duration-200 cursor-pointer"
+                  className={`cta grid gap-x-[var(--grid-gutter)] gap-y-3 border-t border-divider py-6 lg:grid-cols-12 lg:items-baseline ${linkHover}`}
                 >
-                  <div className="flex flex-col md:flex-row md:items-center gap-4">
-                    <div className="flex-1">
-                      <div className="flex flex-wrap gap-2 mb-3">
-                        {post.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="text-[11px] font-display font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-primary-50 text-primary"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                      <h2 className="text-lg font-display font-bold text-text group-hover:text-primary transition-colors duration-200 mb-2">
-                        {post.title}
-                      </h2>
-                      <p className="text-sm font-body text-text-muted line-clamp-2 leading-relaxed">
-                        {post.excerpt}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center gap-4 md:flex-col md:items-end md:gap-3 shrink-0">
-                      <time className="text-xs text-text-dim font-display">
-                        {post.publishedAt
-                          ? format(new Date(post.publishedAt), "MMM d, yyyy")
-                          : "Draft"}
-                      </time>
-                      <span className="text-primary text-xs font-display font-semibold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                        Read <ArrowRight className="h-3 w-3" />
-                      </span>
+                  <div className="lg:col-span-3">
+                    <time className="label text-text-muted">{postDate(post, "MMM d, yyyy")}</time>
+                    <div className="mt-3">
+                      <Tags tags={post.tags} />
                     </div>
                   </div>
+                  <div className="lg:col-span-7 lg:col-start-5">
+                    <h2 className="h6">{post.title}</h2>
+                    <p className="p-s mt-2 line-clamp-2 max-w-[46rem] text-muted">{post.excerpt}</p>
+                  </div>
+                  <span className="hidden justify-self-end lg:col-span-1 lg:block">
+                    <span className="sr-only">Read</span>
+                    <Arrow />
+                  </span>
                 </Link>
               </article>
             ))}
           </div>
-        )}
-      </div>
+        </>
+      )}
     </div>
   );
 }

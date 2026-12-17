@@ -37,6 +37,13 @@ jest.mock("lucide-react", () => ({
   LogOut: () => <span data-testid="logout-icon">LogOut</span>,
   User: () => <span data-testid="user-icon">User</span>,
   ArrowUpRight: () => <span data-testid="arrow-icon">ArrowUpRight</span>,
+  Brain: () => null,
+  ClipboardCheck: () => null,
+  Cog: () => null,
+  Filter: () => null,
+  Globe: () => null,
+  Network: () => null,
+  PhoneForwarded: () => null,
 }));
 
 // Mock useAuth from WorkOS
@@ -145,11 +152,10 @@ describe("Navigation - Auth States", () => {
     render(<Navigation />);
 
     expect(screen.getByText("Services")).toBeInTheDocument();
+    // /about was folded into the founder block on /services.
     expect(screen.queryByText("About")).not.toBeInTheDocument();
     expect(screen.getByText("Blog")).toBeInTheDocument();
     expect(screen.getByText("Contact")).toBeInTheDocument();
-    // The Services page carries the core SEO content, so it belongs in the
-    // primary nav. The About page was removed (Dec 2026).
     expect(screen.getByText("Case studies")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Book a call/ })).toHaveAttribute(
       "href",

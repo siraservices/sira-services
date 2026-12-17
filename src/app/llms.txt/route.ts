@@ -1,5 +1,10 @@
 import { CONTACT_EMAIL, BOOKING_URL, SITE_URL } from "@/lib/seo";
-import { services } from "@/lib/services";
+import {
+  families,
+  getPlannedByFamily,
+  getServicesByFamily,
+  services,
+} from "@/lib/services";
 import { getSiteSections } from "@/lib/site-urls";
 
 // Same cadence as sitemap.xml so new posts and case studies show up here too.
@@ -17,15 +22,24 @@ export async function GET() {
   const lines: string[] = [
     "# SIRA",
     "",
-    "> SIRA (Aira Development LLC) is an engineer-led AI automation agency based in Charlotte, NC, serving clients across the US. It builds custom AI and machine learning models, computer vision systems, AI document processing and business process automation, AI agents, and small business websites with ongoing maintenance.",
+    "> SIRA (Aira Development LLC) is an engineer-led AI automation agency based in Charlotte, NC, serving clients across the US. It offers AI audits, managed AI agents, custom machine learning and computer vision models, lead follow-up automation, AI document processing and business process automation, and small business websites with ongoing maintenance.",
     "",
     `Founder: Julio Aira, licensed Professional Engineer and AI engineer. Contact: ${CONTACT_EMAIL}. Book a free 30-minute call: ${BOOKING_URL}. Languages: English and Spanish.`,
     "",
     "## Services",
     "",
-    ...services.map(
-      (s) => `- [${s.seoTitle}](${SITE_URL}/services/${s.slug}): ${s.metaDescription}`,
-    ),
+    `Overview of every offer: ${SITE_URL}/services`,
+    ...families.flatMap((family) => [
+      "",
+      `### ${family.title}`,
+      "",
+      ...getServicesByFamily(family.slug).map(
+        (s) => `- [${s.title}: ${s.seoTitle}](${SITE_URL}/services/${s.slug}): ${s.answer}`,
+      ),
+      ...getPlannedByFamily(family.slug).map(
+        (o) => `- ${o.title} (planned for 2027, not yet open): ${o.description}`,
+      ),
+    ]),
   ];
 
   for (const section of sections) {

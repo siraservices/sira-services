@@ -4,10 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import { useMutation } from "convex/react";
 import { api } from "../../../convex/_generated/api";
-import { ArrowUpRight, CheckCircle2, Lock, MessageSquareText, PhoneForwarded, ShieldCheck } from "lucide-react";
 import { CONTACT_EMAIL } from "@/lib/seo";
 import { Reveal } from "@/components/ui/motion";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { SectionHeading, btn } from "@/components/ui/section-heading";
+import { Arrow } from "@/components/ui/cta-button";
 import { Field, inputClass } from "@/components/ui/field";
 
 export const CARRIERS = [
@@ -195,15 +195,15 @@ export function OnboardingForm() {
   };
 
   const sectionTitle = (step: string, title: string) => (
-    <div className="border-t border-divider pt-6 first:border-t-0 first:pt-0">
-      <p className="eyebrow text-primary-dark">╱ {step}</p>
-      <h2 className="mt-2 font-display text-lg font-bold tracking-tight text-ink sm:text-xl">{title}</h2>
+    <div className="border-t border-divider pt-8 first:border-t-0 first:pt-0">
+      <p className="label label-sq text-ink">{step}</p>
+      <h2 className="h5 mt-3 text-ink">{title}</h2>
     </div>
   );
 
   return (
-    <div className="pb-24 pt-36 sm:pt-40">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:px-16">
+    <div className="px-[var(--grid-margin)] pb-[var(--section-y)] pt-32 sm:pt-40">
+      <div className="grid gap-x-[var(--grid-gutter)] gap-y-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-4">
           <SectionHeading
             as="h1"
@@ -214,54 +214,41 @@ export function OnboardingForm() {
             description="Fill this out once. Phone companies need exact business details before your line can send texts, so please match what's on your business records."
           />
 
-          <div data-reveal className="mt-10 space-y-3">
+          <div data-reveal className="mt-10 border-b border-divider">
             {[
               {
-                icon: ShieldCheck,
                 title: "1. We register your line",
                 desc: "We file your texting registration with the carriers. Approval usually takes 1 to 2 weeks.",
               },
               {
-                icon: PhoneForwarded,
                 title: "2. You turn on call forwarding",
                 desc: "Calls you don't answer forward to your Sira number. We'll send the exact steps for your carrier.",
               },
               {
-                icon: MessageSquareText,
                 title: "3. We test it together",
                 desc: "One test missed call, and your free month starts the day it goes live.",
               },
-            ].map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="flex items-start gap-4 rounded-3xl border border-divider bg-surface p-5">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary-dark">
-                  <Icon className="h-5 w-5" strokeWidth={2.2} />
-                </span>
-                <span>
-                  <span className="block font-display text-sm font-semibold text-ink">{title}</span>
-                  <span className="mt-1 block text-xs leading-relaxed text-muted">{desc}</span>
-                </span>
+            ].map(({ title, desc }) => (
+              <div key={title} className="border-t border-divider py-5">
+                <p className="h6 text-ink">{title}</p>
+                <p className="p-s mt-2 text-muted">{desc}</p>
               </div>
             ))}
           </div>
-          <p data-reveal className="mt-6 flex items-start gap-2 text-xs leading-relaxed text-text-dim">
-            <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-            <span>
-              What you send here goes only to SIRA and is used to set up your service and register
-              your line with the phone carriers. See our{" "}
-              <Link href="/privacy" className="underline hover:text-ink">Privacy Policy</Link>.
-            </span>
+          <p data-reveal className="p-s mt-6 text-text-muted">
+            What you send here goes only to SIRA and is used to set up your service and register
+            your line with the phone carriers. See our{" "}
+            <Link href="/privacy" className="underline underline-offset-4 hover:text-ink">Privacy Policy</Link>.
           </p>
         </Reveal>
 
-        <Reveal className="lg:col-span-8">
-          <div data-reveal className="rounded-4xl border border-divider bg-surface p-6 shadow-card sm:p-10">
+        <Reveal className="lg:col-span-7 lg:col-start-6">
+          <div data-reveal>
             {submitted ? (
-              <div className="flex flex-col items-center justify-center gap-4 py-10 text-center">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-accent/15 text-accent-dark">
-                  <CheckCircle2 className="h-8 w-8" strokeWidth={2.2} />
-                </span>
-                <h2 className="font-display text-2xl font-bold tracking-tight text-ink">Got it, thank you.</h2>
-                <p className="max-w-md text-sm leading-relaxed text-muted">
+              <div className="border-t border-divider pt-8">
+                <p className="label label-sq text-ink">Sent</p>
+                <h2 className="h4 mt-4 text-ink">Got it, thank you.</h2>
+                <p className="mt-4 max-w-md text-muted">
                   Julio will review your details and reach out to start your registration and
                   forwarding setup. If anything changes, just reply to the confirmation email.
                 </p>
@@ -279,7 +266,7 @@ export function OnboardingForm() {
                 </div>
 
                 <fieldset>
-                  <legend className="mb-1.5 block font-display text-sm font-medium text-ink">
+                  <legend className="label mb-2 block text-text-muted">
                     Tax ID<span className="text-primary"> *</span>
                   </legend>
                   <div className="grid gap-3 sm:grid-cols-2">
@@ -289,8 +276,8 @@ export function OnboardingForm() {
                     ].map((o) => (
                       <label
                         key={o.value}
-                        className={`flex cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 text-sm transition-colors ${
-                          form.einStatus === o.value ? "border-primary bg-primary/5 text-ink" : "border-divider text-muted"
+                        className={`flex cursor-pointer items-center gap-3 rounded border px-4 py-3 transition-colors duration-[400ms] ease-site ${
+                          form.einStatus === o.value ? "border-ink text-ink" : "border-divider text-muted"
                         }`}
                       >
                         <input
@@ -299,7 +286,7 @@ export function OnboardingForm() {
                           value={o.value}
                           checked={form.einStatus === o.value}
                           onChange={() => set("einStatus", o.value as FormState["einStatus"])}
-                          className="accent-[#0B4A2F]"
+                          className="accent-ink"
                         />
                         {o.label}
                       </label>
@@ -312,7 +299,7 @@ export function OnboardingForm() {
                       </Field>
                     </div>
                   ) : (
-                    <p className="mt-2 text-xs leading-relaxed text-muted">
+                    <p className="p-s mt-3 text-muted">
                       That&apos;s fine. Sole proprietors register with the owner&apos;s details instead, and the
                       carrier may text a one-time code to your cell to confirm.
                     </p>
@@ -388,7 +375,7 @@ export function OnboardingForm() {
                     }}
                     className={`${inputClass(Boolean(errors.autoText))} resize-none`}
                   />
-                  <p className="mt-1 text-xs text-text-dim">
+                  <p className="label mt-2 text-text-muted">
                     We suggested a message. Change it however you like. {form.autoText.length} characters.
                   </p>
                 </Field>
@@ -404,8 +391,8 @@ export function OnboardingForm() {
                 <div>
                   <label
                     htmlFor="smsConsent"
-                    className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 text-xs leading-relaxed text-muted ${
-                      errors.smsConsent ? "border-red-400" : "border-divider"
+                    className={`p-s flex cursor-pointer items-start gap-3 rounded border p-4 text-muted ${
+                      errors.smsConsent ? "border-red-500" : "border-divider"
                     }`}
                   >
                     <input
@@ -413,27 +400,27 @@ export function OnboardingForm() {
                       type="checkbox"
                       checked={form.smsConsent}
                       onChange={(e) => set("smsConsent", e.target.checked)}
-                      className="mt-0.5 h-4 w-4 shrink-0 accent-[#0B4A2F]"
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
                     />
                     <span>
                       I agree to receive text messages from SIRA (Aira Development LLC) at the cell
                       number above, with alerts about missed calls to my business and service
                       updates. Message frequency varies. Message and data rates may apply. Reply
                       HELP for help or STOP to opt out at any time. See our{" "}
-                      <Link href="/terms" className="underline hover:text-ink">Terms</Link> and{" "}
-                      <Link href="/privacy" className="underline hover:text-ink">Privacy Policy</Link>.
+                      <Link href="/terms" className="underline underline-offset-4 hover:text-ink">Terms</Link> and{" "}
+                      <Link href="/privacy" className="underline underline-offset-4 hover:text-ink">Privacy Policy</Link>.
                     </span>
                   </label>
-                  {errors.smsConsent && <p className="mt-1 text-sm text-red-500">{errors.smsConsent}</p>}
+                  {errors.smsConsent && <p className="label mt-1.5 text-right text-red-600">{errors.smsConsent}</p>}
                 </div>
 
                 {Object.keys(errors).some((k) => errors[k as keyof FormState]) && (
-                  <p role="alert" className="text-sm text-red-600">
+                  <p role="alert" className="label text-red-600">
                     A few answers need a fix. They&apos;re marked in red above.
                   </p>
                 )}
                 {sendError && (
-                  <p role="alert" className="text-sm text-red-600">
+                  <p role="alert" className="label text-red-600">
                     {sendError}
                   </p>
                 )}
@@ -441,10 +428,10 @@ export function OnboardingForm() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="magnetic-btn inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-display text-sm font-semibold text-white shadow-lg shadow-primary/30 hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                  className={`cta ${btn.primary} w-full`}
                 >
                   {loading ? "Sending…" : "Send my details"}
-                  <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} />
+                  <Arrow />
                 </button>
               </form>
             )}

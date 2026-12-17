@@ -22,7 +22,7 @@ export interface SiteSection {
 
 const companyUrls: SiteUrl[] = [
   { path: "/", label: "Home", changeFrequency: "monthly", priority: 1.0 },
-  { path: "/services", label: "Services", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/services", label: "Services", changeFrequency: "monthly", priority: 0.9 },
   { path: "/contact", label: "Contact", changeFrequency: "monthly", priority: 0.8 },
   { path: "/clips", label: "Free Sira Clips toolkit", changeFrequency: "monthly", priority: 0.8 },
   { path: "/mobile-mechanics", label: "Phone answering for mobile mechanics", changeFrequency: "monthly", priority: 0.7 },

@@ -1,10 +1,18 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // The geist font package ships untranspiled next/font calls.
+  transpilePackages: ["geist"],
   async redirects() {
-    // Old case-study slugs (still linked from cached pages) -> live slugs.
     return [
-      // About page removed Dec 2026; send old links to the home page.
-      { source: "/about", destination: "/", permanent: false },
+      // /about was folded into the founder block on /services.
+      { source: "/about", destination: "/services#founder", permanent: true },
+      // Computer vision is now part of Custom Company Models.
+      {
+        source: "/services/computer-vision-solutions",
+        destination: "/services/machine-learning-development",
+        permanent: true,
+      },
+      // Old case-study slugs (still linked from cached pages) -> live slugs.
       {
         source: "/case-studies/rowhome-magazine",
         destination: "/case-studies/rowhome-magazine-website-rebuild",

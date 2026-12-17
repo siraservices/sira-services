@@ -3,11 +3,11 @@
 import { useState } from "react";
 import { useMutation } from "convex/react";
 import { api } from "../../../convex/_generated/api";
-import { ArrowUpRight, Calendar, CheckCircle2, Clock, Mail, MapPin } from "lucide-react";
 import { sendGAEvent } from "@next/third-parties/google";
 import { BOOKING_URL, CONTACT_EMAIL } from "@/lib/seo";
 import { Reveal } from "@/components/ui/motion";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { SectionHeading, btn } from "@/components/ui/section-heading";
+import { Arrow } from "@/components/ui/cta-button";
 import { Field, inputClass } from "@/components/ui/field";
 import { SERVICE_OPTIONS, BUDGET_OPTIONS } from "@/components/home/ConversionSection";
 import { trackOpenAILead } from "@/lib/openai-pixel";
@@ -25,8 +25,22 @@ export function ContactForm() {
     message: "",
   });
 
+  const [fieldErrors, setFieldErrors] = useState<{ name?: string; email?: string; message?: string }>({});
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const next: typeof fieldErrors = {};
+    if (!formData.name.trim()) next.name = "Enter your name.";
+    if (!formData.email.trim()) next.email = "Enter your email.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim()))
+      next.email = "Enter a valid email address.";
+    if (!formData.message.trim()) next.message = "Tell me a little about the project.";
+    setFieldErrors(next);
+    const first = (["name", "email", "message"] as const).find((k) => next[k]);
+    if (first) {
+      document.getElementById(first)?.focus();
+      return;
+    }
     setLoading(true);
     setError(null);
     try {
@@ -54,9 +68,11 @@ export function ContactForm() {
     }
   };
 
+  const metaRow = "flex items-baseline justify-between gap-6 border-t border-divider py-4";
+
   return (
-    <div className="pb-24 pt-36 sm:pt-40">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:px-16">
+    <div className="px-[var(--grid-margin)] pb-[var(--section-y)] pt-32 sm:pt-40">
+      <div className="grid gap-x-[var(--grid-gutter)] gap-y-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
           <SectionHeading
             as="h1"
@@ -67,90 +83,87 @@ export function ContactForm() {
             description="Have a project in mind? Book a free 30-minute call, or fill out the form and get a reply within 24–48 hours."
           />
 
-          <div data-reveal className="mt-10 space-y-3">
+          <div data-reveal className="mt-10 border-b border-divider">
             <a
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-4 rounded-3xl border border-primary/30 bg-primary/5 p-5 transition-colors hover:border-primary/60 hover:bg-primary/10"
+              className={`cta ${metaRow} transition-colors duration-[400ms] ease-site hover:text-primary`}
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary text-white shadow-lg shadow-primary/30">
-                <Calendar className="h-5 w-5" strokeWidth={2.2} />
-              </span>
-              <span className="flex-1">
-                <span className="block font-display text-sm font-semibold text-ink">Book a free 30-minute call</span>
-                <span className="block text-xs text-muted">Google Meet · leave with a clear next step</span>
-              </span>
-              <ArrowUpRight className="h-4 w-4 text-primary-dark transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="flex items-center gap-4 rounded-3xl border border-divider bg-surface p-5 transition-colors hover:border-primary/40">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary-dark">
-                <Mail className="h-5 w-5" strokeWidth={2.2} />
-              </span>
               <span>
-                <span className="block font-display text-sm font-semibold text-ink">{CONTACT_EMAIL}</span>
-                <span className="block text-xs text-muted">Reply within 24–48 hours</span>
+                <span className="h6 block">Book a free 30-minute call</span>
+                <span className="p-s mt-1 block text-muted">Google Meet · leave with a clear next step</span>
               </span>
+              <Arrow />
             </a>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="flex items-center gap-3 rounded-3xl border border-divider bg-surface p-5">
-                <MapPin className="h-5 w-5 shrink-0 text-primary-dark" strokeWidth={2.2} />
-                <span className="text-xs leading-snug text-muted">Charlotte, NC · remote worldwide</span>
-              </div>
-              <div className="flex items-center gap-3 rounded-3xl border border-divider bg-surface p-5">
-                <Clock className="h-5 w-5 shrink-0 text-primary-dark" strokeWidth={2.2} />
-                <span className="text-xs leading-snug text-muted">Eastern time · English / Español</span>
-              </div>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className={`${metaRow} transition-colors duration-[400ms] ease-site hover:text-primary`}
+            >
+              <span className="label text-text-muted">Email</span>
+              <span className="text-right">{CONTACT_EMAIL}</span>
+            </a>
+            <div className={metaRow}>
+              <span className="label text-text-muted">Reply time</span>
+              <span className="text-right">Reply within 24–48 hours</span>
+            </div>
+            <div className={metaRow}>
+              <span className="label text-text-muted">Location</span>
+              <span className="text-right">Charlotte, NC · remote worldwide</span>
+            </div>
+            <div className={metaRow}>
+              <span className="label text-text-muted">Hours</span>
+              <span className="text-right">Eastern time · English / Español</span>
             </div>
           </div>
-          <p data-reveal className="mt-6 text-xs leading-relaxed text-text-dim">
+          <p data-reveal className="p-s mt-6 text-text-muted">
             What you send here goes only to SIRA and is used to reply to you. No
             newsletters, no sharing.
           </p>
         </Reveal>
 
-        <Reveal className="lg:col-span-7">
-          <div data-reveal className="rounded-4xl border border-divider bg-surface p-6 shadow-card sm:p-10">
+        <Reveal className="lg:col-span-6 lg:col-start-7">
+          <div data-reveal>
             {submitted ? (
-              <div className="flex flex-col items-center justify-center gap-4 py-10 text-center">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-accent/15 text-accent-dark">
-                  <CheckCircle2 className="h-8 w-8" strokeWidth={2.2} />
-                </span>
-                <h2 className="font-display text-2xl font-bold tracking-tight text-ink">Thank you.</h2>
-                <p className="max-w-sm text-sm leading-relaxed text-muted">
+              <div className="border-t border-divider pt-8">
+                <p className="label label-sq text-ink">Sent</p>
+                <h2 className="h4 mt-4 text-ink">Thank you.</h2>
+                <p className="mt-4 max-w-sm text-muted">
                   Your message has been received. I&apos;ll get back to you within
                   24–48 hours to discuss how we can work together.
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} noValidate className="space-y-5">
                 <div>
-                  <p className="eyebrow text-primary-dark">╱ Send a message</p>
-                  <h2 className="mt-2 font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
+                  <p className="label label-sq text-ink">Send a message</p>
+                  <h2 className="h5 mt-3 text-ink">
                     Tell me about the project.
                   </h2>
                 </div>
 
                 <div className="grid gap-5 sm:grid-cols-2">
-                  <Field label="Name" htmlFor="name" required>
+                  <Field label="Name" htmlFor="name" required error={fieldErrors.name}>
                     <input
                       type="text"
                       id="name"
                       required
                       value={formData.name}
+                      aria-invalid={!!fieldErrors.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className={inputClass(false)}
+                      className={inputClass(!!fieldErrors.name)}
                       placeholder="Your full name"
                     />
                   </Field>
-                  <Field label="Email" htmlFor="email" required>
+                  <Field label="Email" htmlFor="email" required error={fieldErrors.email}>
                     <input
                       type="email"
                       id="email"
                       required
                       value={formData.email}
+                      aria-invalid={!!fieldErrors.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className={inputClass(false)}
+                      className={inputClass(!!fieldErrors.email)}
                       placeholder="you@example.com"
                     />
                   </Field>
@@ -185,20 +198,21 @@ export function ContactForm() {
                   </Field>
                 </div>
 
-                <Field label="Tell me about your project" htmlFor="message" required>
+                <Field label="Tell me about your project" htmlFor="message" required error={fieldErrors.message}>
                   <textarea
                     id="message"
                     required
                     rows={5}
+                    aria-invalid={!!fieldErrors.message}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="What problem are you trying to solve? What does success look like?"
-                    className={`${inputClass(false)} resize-none`}
+                    className={`${inputClass(!!fieldErrors.message)} resize-none`}
                   />
                 </Field>
 
                 {error && (
-                  <p role="alert" className="text-sm text-red-600">
+                  <p role="alert" className="label text-red-600">
                     {error}
                   </p>
                 )}
@@ -206,10 +220,10 @@ export function ContactForm() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="magnetic-btn inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-display text-sm font-semibold text-white shadow-lg shadow-primary/30 hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                  className={`cta ${btn.primary} w-full`}
                 >
                   {loading ? "Sending…" : "Send message"}
-                  <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} />
+                  <Arrow />
                 </button>
               </form>
             )}

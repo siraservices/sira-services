@@ -1,4 +1,3 @@
-import { Quote } from "lucide-react";
 import { Reveal } from "@/components/ui/motion";
 import { SectionHeading } from "@/components/ui/section-heading";
 
@@ -44,74 +43,53 @@ const testimonials: Testimonial[] = [
   },
 ];
 
-function Attribution({ t, dark = false }: { t: Testimonial; dark?: boolean }) {
+function Attribution({ t }: { t: Testimonial }) {
   return (
-    <figcaption className="mt-5">
-      <span>
-        <span className={`block font-display text-sm font-semibold ${dark ? "text-white" : "text-ink"}`}>{t.name}</span>
-        {t.role !== null && <span className={`block text-xs ${dark ? "text-white/60" : "text-muted"}`}>{t.role}</span>}
-      </span>
+    <figcaption className="label mt-6 space-y-1">
+      <span className="block text-ink">{t.name}</span>
+      {t.role !== null && <span className="block text-text-muted">{t.role}</span>}
     </figcaption>
   );
 }
 
+/** One large quote, then the shorter ones in a row split by dashed dividers. */
 export function TestimonialsSection() {
   return (
-    <section className="px-6 py-24 sm:px-10 sm:py-32 lg:px-16 lg:py-40">
-      <div className="mx-auto max-w-7xl">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Client feedback"
-            title="What clients say"
-            flourish="after the project ships."
-          />
-        </Reveal>
+    <section className="section-pad">
+      <Reveal>
+        <SectionHeading
+          eyebrow="Client feedback"
+          title="What clients say"
+          flourish="after the project ships."
+        />
+      </Reveal>
 
-        <Reveal className="mt-14 grid gap-6 lg:grid-cols-5" stagger={0.1}>
-          {/* Featured quote */}
+      <Reveal className="mt-14 border-t border-divider pt-10">
+        <figure data-reveal className="max-w-6xl">
+          <blockquote className="h5 text-ink">&ldquo;{featured.quote}&rdquo;</blockquote>
+          <Attribution t={featured} />
+        </figure>
+      </Reveal>
+
+      <Reveal
+        className="mt-14 grid border-t border-divider sm:grid-cols-2 lg:grid-cols-4"
+        stagger={0.08}
+      >
+        {testimonials.map((t, i) => (
           <figure
+            key={t.name}
             data-reveal
-            className="relative border-l-2 border-primary bg-deep p-8 text-white sm:p-10 lg:col-span-3"
+            className={`flex flex-col justify-between border-dashed border-divider py-8 lg:pr-[var(--grid-gutter)] ${
+              i > 0 ? "border-t sm:border-t-0 lg:border-l lg:pl-[var(--grid-gutter)]" : ""
+            } ${i % 2 === 1 ? "sm:border-l sm:pl-[var(--grid-gutter)]" : "sm:pr-[var(--grid-gutter)]"} ${
+              i > 1 ? "sm:max-lg:border-t" : ""
+            }`}
           >
-            <Quote className="h-8 w-8 text-white/40" strokeWidth={1.8} />
-            <blockquote className="mt-5 font-display text-lg font-semibold leading-snug tracking-tight sm:text-xl lg:text-2xl">
-              &ldquo;{featured.quote}&rdquo;
-            </blockquote>
-            <Attribution t={featured} dark />
+            <blockquote className="text-ink">&ldquo;{t.quote}&rdquo;</blockquote>
+            <Attribution t={t} />
           </figure>
-
-          {/* Smaller cards */}
-          <div className="grid gap-6 sm:grid-cols-2 lg:col-span-2 lg:grid-cols-1">
-            {testimonials.slice(0, 2).map((t) => (
-              <figure
-                key={t.name}
-                data-reveal
-                className="border-t border-divider py-6 sm:py-7"
-              >
-                <blockquote className="text-sm leading-relaxed text-text-body sm:text-[15px]">
-                  &ldquo;{t.quote}&rdquo;
-                </blockquote>
-                <Attribution t={t} />
-              </figure>
-            ))}
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:col-span-5">
-            {testimonials.slice(2).map((t) => (
-              <figure
-                key={t.name}
-                data-reveal
-                className="border-t border-divider py-6 sm:py-7"
-              >
-                <blockquote className="text-sm leading-relaxed text-text-body sm:text-[15px]">
-                  &ldquo;{t.quote}&rdquo;
-                </blockquote>
-                <Attribution t={t} />
-              </figure>
-            ))}
-          </div>
-        </Reveal>
-      </div>
+        ))}
+      </Reveal>
     </section>
   );
 }
