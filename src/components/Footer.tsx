@@ -130,8 +130,8 @@ export function Footer() {
         <div className="mt-16 border-t border-white/10 pt-8 text-sm text-white/70">
           <p className="font-display font-semibold text-white">
             Call SIRA:{" "}
-            <a href="tel:+19804148105" className="underline-offset-4 transition-colors hover:underline">
-              (980) 414-8105
+            <a href="tel:+14722368130" className="underline-offset-4 transition-colors hover:underline">
+              (472) 236-8130
             </a>
           </p>
           <p className="mt-2 max-w-3xl text-xs leading-relaxed text-white/60">

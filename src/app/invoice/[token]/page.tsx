@@ -28,7 +28,7 @@ function PublicInvoice() {
     return (
       <div className="pt-32 pb-20 px-6 text-center">
         <p className="text-text">This invoice link isn&apos;t valid anymore.</p>
-        <p className="text-sm text-text-muted mt-2">Please contact aira4development@gmail.com for a new one.</p>
+        <p className="text-sm text-text-muted mt-2">Please contact julio@sira.services for a new one.</p>
       </div>
     );
   }
@@ -122,7 +122,7 @@ function PublicInvoice() {
           {error && <p className="text-sm text-accent">{error}</p>}
         </div>
         {!inv.payOnline && inv.balance > 0 && (
-          <p className="text-sm text-text-muted">Questions about this invoice? Email aira4development@gmail.com.</p>
+          <p className="text-sm text-text-muted">Questions about this invoice? Email julio@sira.services.</p>
         )}
       </div>
     </div>
