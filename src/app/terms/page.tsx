@@ -39,7 +39,7 @@ export default function TermsPage() {
       <section>
         <h2>SMS Terms</h2>
         <p>
-          SIRA (Aira Development LLC) sends a text reply when you call (980) 414-8105 and we
+          SIRA (Aira Development LLC) sends a text reply when you call (472) 236-8130 and we
           can&apos;t answer. Message frequency varies with your conversation. Message and data
           rates may apply. Reply HELP for help or STOP to opt out at any time. Carriers are not
           liable for delayed or undelivered messages. See our Privacy Policy for how we handle
