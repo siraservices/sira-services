@@ -84,13 +84,16 @@
   .p-l { font-size: clamp(.875rem, .681vw + .715rem, 1.328rem); line-height: 1.4; }
   .p-s { font-size: .875rem; line-height: 1.4; }
 
-  /* Mono uppercase label: nav, buttons, eyebrows, captions, form labels. */
+  /* Mono label: nav, buttons, form labels and meta, in sentence case. */
   .label, .eyebrow {
     font-family: var(--font-geist-mono), ui-monospace, monospace;
     font-size: .75rem;
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: normal;
+  }
+  /* Readouts only: eyebrows and figure captions are set in capitals. */
+  .label-sq, .label-caps, .eyebrow, figcaption.label {
     text-transform: uppercase;
   }
   /* Eyebrow marker: 8px solid square before the label. */

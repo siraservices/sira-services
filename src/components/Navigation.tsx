@@ -131,7 +131,7 @@ export function Navigation({ authEnabled = true }: { authEnabled?: boolean }) {
         }`}
       >
         <nav className="px-[var(--grid-margin)]">
-          <div className="grid h-[70px] grid-cols-[auto_1fr_auto] items-center gap-[var(--grid-gutter)]">
+          <div className="grid h-[72px] grid-cols-[auto_1fr_auto] items-center gap-[var(--grid-gutter)]">
             <Link href="/" className="flex cursor-pointer items-center gap-2.5">
               <span className="flex h-8 w-8 items-center justify-center rounded bg-ink">
                 <Image
@@ -139,7 +139,7 @@ export function Navigation({ authEnabled = true }: { authEnabled?: boolean }) {
                   alt="SIRA mark"
                   width={20}
                   height={20}
-                  className="h-[18px] w-[18px]"
+                  className="h-5 w-5"
                 />
               </span>
               <span className="font-display text-2xl font-semibold tracking-[-0.04em] text-ink">

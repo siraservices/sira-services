@@ -216,7 +216,7 @@ export default function ServiceDetailPage({
         </dl>
 
         {/* Who it is for */}
-        <Block label="Who it is for" title="This fits if one of these sounds familiar.">
+        <Block label="Who it is for" title="This fits if one of these sounds familiar">
           <ul className="border-b border-divider">
             {service.audience.map((line, i) => (
               <li key={line} className="flex gap-6 border-t border-divider py-5">
@@ -358,7 +358,7 @@ export default function ServiceDetailPage({
                 href={`/services/${r.slug}`}
                 className="cta group grid items-baseline gap-x-[var(--grid-gutter)] gap-y-2 border-b border-divider py-6 text-ink transition-colors duration-[400ms] ease-site hover:text-primary lg:grid-cols-12 lg:py-8"
               >
-                <span className="label text-text-muted lg:col-span-2">{r.eyebrow}</span>
+                <span className="label label-caps text-text-muted lg:col-span-2">{r.eyebrow}</span>
                 <h3 className="h4 lg:col-span-5">{r.title}</h3>
                 <p className="p-s text-muted lg:col-span-4">{r.shortDescription}</p>
                 <span className="hidden justify-self-end text-base lg:col-span-1 lg:block">

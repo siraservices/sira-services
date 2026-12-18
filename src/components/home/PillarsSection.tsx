@@ -46,7 +46,7 @@ export function PillarsSection() {
             <p className="h1 text-ink">
               <CountUp end={p.value} suffix={p.suffix} prefix={p.prefix} />
             </p>
-            <p className="label mt-6 text-ink">{p.eyebrow}</p>
+            <p className="label label-caps mt-6 text-ink">{p.eyebrow}</p>
             <p className="p-s mt-3 max-w-sm text-muted">{p.text}</p>
             <p className="label mt-4 text-text-dim">{p.source}</p>
           </div>

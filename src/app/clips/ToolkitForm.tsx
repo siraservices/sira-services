@@ -73,7 +73,7 @@ export function ToolkitForm() {
     const wantsHelp = form.wantsInstall !== "diy";
     return (
       <div className="border-t border-divider pt-8">
-        <h3 className="h4 text-ink">Check your inbox.</h3>
+        <h3 className="h4 text-ink">Check your inbox</h3>
         <p className="mt-4 max-w-md text-muted">
           Your download link is on its way to <strong className="font-medium text-ink">{sentTo}</strong>. If you don&apos;t see it in a
           couple of minutes, check spam or promotions.

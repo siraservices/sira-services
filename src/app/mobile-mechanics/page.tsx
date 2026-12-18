@@ -93,7 +93,7 @@ export default function MobileMechanicsPage() {
               size="lg"
               eyebrow="Phone answering for mobile mechanics"
               title="Every call answered,"
-              flourish="even when you're under a car."
+              flourish="even when you're under a car"
               description="Sira picks up your shop's phone when you can't. It asks about the vehicle and the problem, gives a quote from your price list, and books the job on your calendar. You get a text with the details."
             />
             <div data-reveal className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -138,7 +138,7 @@ export default function MobileMechanicsPage() {
       {/* How it works: numbered rows */}
       <section className="section-pad border-t border-divider">
         <Reveal>
-          <SectionHeading eyebrow="How it works" title="Set up once." flourish="Answered every time." />
+          <SectionHeading eyebrow="How it works" title="Set up once." flourish="Answered every time" />
         </Reveal>
         <Reveal className="mt-12 border-b border-divider" stagger={0.08}>
           {STEPS.map((s, i) => (
@@ -164,7 +164,7 @@ export default function MobileMechanicsPage() {
             tone="dark"
             eyebrow="What it handles"
             title="Missed calls go to the next mechanic."
-            flourish="Sira keeps them on the line."
+            flourish="Sira keeps them on the line"
           />
         </Reveal>
         <Reveal className="mt-12 grid gap-x-[var(--grid-gutter)] sm:grid-cols-2 lg:grid-cols-4" stagger={0.06}>
@@ -184,7 +184,7 @@ export default function MobileMechanicsPage() {
             <SectionHeading
               eyebrow="Pricing"
               title="Try it free"
-              flourish="for a month."
+              flourish="for a month"
               description="We set it up for you and you run it on real calls for 30 days. If it doesn't book jobs, cancel and you owe nothing."
             />
           </Reveal>
@@ -217,7 +217,7 @@ export default function MobileMechanicsPage() {
       <section className="section-pad border-t border-divider">
         <div className="grid gap-x-[var(--grid-gutter)] gap-y-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
-            <SectionHeading eyebrow="FAQ" title="Questions shop owners" flourish="ask us." />
+            <SectionHeading eyebrow="FAQ" title="Questions shop owners" flourish="ask us" />
           </Reveal>
           <Reveal className="border-b border-divider lg:col-span-7 lg:col-start-6" stagger={0.05}>
             {FAQ.map((f) => (
@@ -243,7 +243,7 @@ export default function MobileMechanicsPage() {
         <Reveal className="flex flex-col gap-y-10 lg:flex-row lg:items-end lg:gap-x-[var(--grid-gutter)]">
           <div className="lg:w-2/3">
             <h2 data-reveal className="h1 text-ink">
-              Hear it answer a call before you decide.
+              Hear it answer a call before you decide
             </h2>
           </div>
           <div

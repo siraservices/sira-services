@@ -5,7 +5,7 @@ const STEPS = [
   {
     n: "01",
     eyebrow: "Discovery",
-    title: "A 30-minute call and a written read on fit.",
+    title: "A 30-minute call and a written read on fit",
     body: "You bring the problem and whatever data exists. We ask the awkward questions early: what the output has to look like, who uses it, and what 'good enough' means. You leave with a next step, even if that step is 'don't build this'.",
     points: ["Free, no obligation", "Honest go / no-go", "Scope and price for a first milestone"],
     image: "/images/case-studies/ai-generated-image-detection-insurance-claims.jpg",
@@ -14,7 +14,7 @@ const STEPS = [
   {
     n: "02",
     eyebrow: "Build",
-    title: "A first milestone on your real data, in weeks.",
+    title: "A first milestone on your real data, in weeks",
     body: "A prototype on your footage, one automated workflow, or a site you can click through. Progress lands in your inbox weekly with the numbers, not just screenshots.",
     points: ["Weekly written updates", "Evaluation on held-out data", "You keep the code and the repo"],
     image: "/images/case-studies/real-time-poker-computer-vision.jpg",
@@ -23,7 +23,7 @@ const STEPS = [
   {
     n: "03",
     eyebrow: "Deploy",
-    title: "Shipped, monitored, and handed over.",
+    title: "Shipped, monitored, and handed over",
     body: "Deployed as a service your team can run: Docker, cloud, monitoring, a runbook, and a session to walk through it. For websites, this is where the monthly care plan starts.",
     points: ["Runbook and handover docs", "Monitoring and alerts", "Optional care plan after launch"],
     image: "/images/case-studies/ai-email-classification-industrial-manufacturer.jpg",
@@ -39,7 +39,7 @@ export function ProtocolSection() {
         <SectionHeading
           eyebrow="The protocol"
           title="Three steps."
-          flourish="No surprises."
+          flourish="No surprises"
           description="The same path whether the project is a vision model, an inbox automation, or a Shopify store."
         />
       </Reveal>

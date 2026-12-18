@@ -14,7 +14,7 @@ export function ServicesSection() {
           tone="dark"
           eyebrow="What SIRA builds"
           title="From a first prototype"
-          flourish="to a system your team runs."
+          flourish="to a system your team runs"
           description={`${services.length} offers open now, one engineer-led team. Pick the one that matches the problem, or book a call and we'll tell you which fits.`}
         />
         <div data-reveal className="shrink-0">
@@ -30,7 +30,7 @@ export function ServicesSection() {
             href={`/services/${slug}`}
             className="cta group grid items-baseline gap-x-[var(--grid-gutter)] gap-y-2 border-b border-[color:var(--clr-border)] py-6 transition-colors duration-[400ms] ease-site hover:border-[color:var(--clr-highlight)] hover:text-[color:var(--clr-highlight)] lg:grid-cols-12 lg:py-8"
           >
-            <span className="label text-white/50 lg:col-span-2">{eyebrow}</span>
+            <span className="label label-caps text-white/50 lg:col-span-2">{eyebrow}</span>
             <h3 className="h4 lg:col-span-5">{title}</h3>
             <p className="p-s text-white/60 lg:col-span-4">{shortDescription}</p>
             <span className="hidden justify-self-end text-base lg:col-span-1 lg:block">

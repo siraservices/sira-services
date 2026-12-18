@@ -31,14 +31,14 @@ export const metadata: Metadata = {
     url: "/",
     title: "SIRA | AI & ML Engineering",
     description:
-      "Custom machine learning, AI, and computer vision solutions for businesses.",
+      "SIRA builds practical AI, computer vision, automation and websites for small businesses, and gets them into production.",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "SIRA | AI & ML Engineering",
     description:
-      "Custom machine learning, AI, and computer vision solutions for businesses.",
+      "SIRA builds practical AI, computer vision, automation and websites for small businesses, and gets them into production.",
     images: [DEFAULT_OG_IMAGE.url],
   },
 };

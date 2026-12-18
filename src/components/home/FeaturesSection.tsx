@@ -5,19 +5,19 @@ const FEATURES = [
   {
     number: "01",
     eyebrow: "Scope",
-    title: "Start with one useful piece.",
+    title: "Start with one useful piece",
     body: "A focused prototype, one automated workflow, or a website with a clear job to do. The first milestone is small enough to evaluate on its own.",
   },
   {
     number: "02",
     eyebrow: "Delivery",
-    title: "Build for the real environment.",
+    title: "Build for the real environment",
     body: "We work with your data, systems, and constraints, then deliver something your team can run, understand, and maintain.",
   },
   {
     number: "03",
     eyebrow: "Working together",
-    title: "Work directly with the engineer.",
+    title: "Work directly with the engineer",
     body: "The person you meet is the person who builds. You get clear trade-offs, written next steps, and a candid answer when something is not a fit.",
   },
 ];
@@ -31,7 +31,7 @@ export function FeaturesSection() {
         <SectionHeading
           eyebrow="How we work"
           title="Clear scope. Real systems."
-          flourish="Built together."
+          flourish="Built together"
         />
       </Reveal>
 
@@ -46,7 +46,7 @@ export function FeaturesSection() {
                 : ""
             }`}
           >
-            <p className="label text-text-muted">
+            <p className="label label-caps text-text-muted">
               {number} / {eyebrow}
             </p>
             <h3 className="h5 mt-6 max-w-sm text-ink">{title}</h3>

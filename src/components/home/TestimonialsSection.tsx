@@ -60,7 +60,7 @@ export function TestimonialsSection() {
         <SectionHeading
           eyebrow="Client feedback"
           title="What clients say"
-          flourish="after the project ships."
+          flourish="after the project ships"
         />
       </Reveal>
 

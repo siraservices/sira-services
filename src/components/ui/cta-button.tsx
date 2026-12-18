@@ -36,7 +36,7 @@ export function Arrow({ className = "cta-arrow" }: { className?: string }) {
 }
 
 /**
- * The site's call-to-action button: mono uppercase label that rolls up on
+ * The site's call-to-action button: mono label that rolls up on
  * hover and an arrow that turns from 45 degrees to level. Renders a Next
  * `Link`, an external `<a>` or a `<button>` depending on the props.
  */

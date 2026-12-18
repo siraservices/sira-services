@@ -22,7 +22,7 @@ export function FounderBlock({ id = "founder" }: { id?: string }) {
         <div className="lg:col-span-7">
           <p data-reveal className="label label-sq text-ink">Who you work with</p>
           <h2 data-reveal className="h2 mt-5 text-ink">
-            {FOUNDER_NAME}, the engineer behind SIRA.
+            {FOUNDER_NAME}, the engineer behind SIRA
           </h2>
           <p data-reveal className="p-l mt-6 max-w-2xl text-muted">
             A mechanical engineer turned AI practitioner, with a background in healthcare HVAC

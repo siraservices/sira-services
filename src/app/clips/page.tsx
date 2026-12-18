@@ -74,11 +74,11 @@ function PhoneMock({
     >
       <div className="absolute inset-x-0 top-[40%] mx-auto h-16 w-16 rounded-full bg-[#8a6a52] sm:h-20 sm:w-20" />
       <div className="absolute inset-x-0 top-[58%] mx-auto h-40 w-[80%] rounded-t-full bg-[#323232]" />
-      <span className="absolute right-2.5 top-3 rounded bg-white/90 px-1.5 py-0.5 font-mono text-[8px] tracking-wide text-ink">
+      <span className="absolute right-2.5 top-3 rounded bg-white/90 px-1.5 py-0.5 font-mono text-[11px] text-ink">
         LOGO
       </span>
       <div className="absolute inset-x-3 top-9 text-center">
-        <span className="inline bg-black px-1.5 py-0.5 text-[10px] leading-relaxed text-white [box-decoration-break:clone] sm:text-[11px]">
+        <span className="inline bg-black px-1.5 py-0.5 text-[11px] leading-relaxed text-white [box-decoration-break:clone]">
           {hook}
         </span>
       </div>
@@ -123,7 +123,7 @@ export default function ClipsPage() {
               size="lg"
               eyebrow="Free toolkit · Windows"
               title="One long video. A week of clips."
-              flourish="Edited by Claude, on your PC."
+              flourish="Edited by Claude, on your PC"
               description="Sira Clips turns your podcast, interview or webinar into vertical, captioned, on-brand shorts. Tell it what you want in plain English. It finds the moments, cuts them, adds captions and your branding, and checks every clip before you post."
             />
             <div data-reveal className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -152,7 +152,7 @@ export default function ClipsPage() {
       {/* How it works: numbered rows */}
       <section className="section-pad border-t border-divider">
         <Reveal>
-          <SectionHeading eyebrow="How it works" title="You describe it." flourish="Claude edits it." />
+          <SectionHeading eyebrow="How it works" title="You describe it." flourish="Claude edits it" />
         </Reveal>
         <Reveal className="mt-12 border-b border-divider" stagger={0.08}>
           {STEPS.map((s, i) => (
@@ -176,7 +176,7 @@ export default function ClipsPage() {
             tone="dark"
             eyebrow="What's inside"
             title="The editing pipeline,"
-            flourish="minus the editor's hours."
+            flourish="minus the editor's hours"
           />
         </Reveal>
         <Reveal className="mt-12 grid gap-x-[var(--grid-gutter)] sm:grid-cols-2 lg:grid-cols-3" stagger={0.06}>
@@ -196,7 +196,7 @@ export default function ClipsPage() {
             <SectionHeading
               eyebrow="Get the toolkit"
               title="Free download,"
-              flourish="sent to your inbox."
+              flourish="sent to your inbox"
               description="Full toolkit and setup guide: the pipeline scripts, a one-click installer, brand templates and the Claude workflow."
             />
             <div data-reveal className="mt-10 border-t border-divider pt-6">
@@ -227,7 +227,7 @@ export default function ClipsPage() {
           <SectionHeading
             eyebrow="Rather not DIY?"
             title="We'll set it up,"
-            flourish="or run it for you."
+            flourish="or run it for you"
             description="Sira is an AI automation studio run by a licensed engineer. Choose how much of the work you want off your plate."
           />
         </Reveal>
@@ -276,7 +276,7 @@ export default function ClipsPage() {
       <section className="section-pad border-t border-divider">
         <div className="grid gap-x-[var(--grid-gutter)] gap-y-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
-            <SectionHeading eyebrow="FAQ" title="Questions," flourish="answered." />
+            <SectionHeading eyebrow="FAQ" title="Questions," flourish="answered" />
           </Reveal>
           <Reveal className="border-b border-divider lg:col-span-7 lg:col-start-6" stagger={0.05}>
             {FAQ.map((f) => (
