@@ -36,7 +36,7 @@ export function BlogList({ initialPosts }: { initialPosts?: Doc<"posts">[] }) {
       {/* Header */}
       <header className="max-w-4xl">
         <p className="label label-sq text-ink">Blog</p>
-        <h1 className="h1 mt-6 text-ink">Insights &amp; ideas.</h1>
+        <h1 className="h1 mt-6 text-ink">Notes from building AI systems</h1>
         <p className="p-l mt-6 max-w-2xl text-muted">
           Thoughts on machine learning, AI implementation, and building
           intelligent systems.
@@ -55,7 +55,7 @@ export function BlogList({ initialPosts }: { initialPosts?: Doc<"posts">[] }) {
         </div>
       ) : posts.length === 0 ? (
         <div className="mt-14 border-t border-divider py-20">
-          <p className="p-l text-text-muted">No posts yet. Check back soon!</p>
+          <p className="p-l text-text-muted">No posts yet</p>
         </div>
       ) : (
         <>

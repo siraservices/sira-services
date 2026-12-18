@@ -54,7 +54,7 @@ export function SocialLeadForm() {
   if (submitted) {
     return (
       <div className="border-t border-divider pt-8">
-        <h3 className="h4 text-ink">Got it. We&apos;ll send your account plan.</h3>
+        <h3 className="h4 text-ink">Got it. We&apos;ll send your account plan</h3>
         <p className="mt-4 max-w-sm text-muted">
           Want to talk it through now? Pick a time for a 30-minute planning call.
         </p>

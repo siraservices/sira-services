@@ -61,7 +61,7 @@ export default function SignInPage() {
 
         <div className="my-8 flex items-center gap-4">
           <span className="h-px flex-1 bg-divider" />
-          <span className="label text-text-muted">OR</span>
+          <span className="label text-text-muted">or</span>
           <span className="h-px flex-1 bg-divider" />
         </div>
 

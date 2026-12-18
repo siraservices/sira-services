@@ -94,7 +94,7 @@ export default function AiReceptionistPage() {
               size="lg"
               eyebrow="AI receptionist for small businesses"
               title="Every call answered,"
-              flourish="even when you're on a job."
+              flourish="even when you're on a job"
               description="Sira picks up the calls you miss, books the appointment on your calendar and texts you the details. We set it up for you in 48 hours. First month free."
             />
             <div data-reveal className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -139,7 +139,7 @@ export default function AiReceptionistPage() {
       {/* How it works: numbered rows */}
       <section className="section-pad border-t border-divider">
         <Reveal>
-          <SectionHeading eyebrow="How it works" title="Set up once." flourish="Answered every time." />
+          <SectionHeading eyebrow="How it works" title="Set up once." flourish="Answered every time" />
         </Reveal>
         <Reveal className="mt-12 border-b border-divider" stagger={0.08}>
           {STEPS.map((s, i) => (
@@ -165,7 +165,7 @@ export default function AiReceptionistPage() {
             tone="dark"
             eyebrow="What it handles"
             title="Missed calls go to your competitor."
-            flourish="Sira keeps them on the line."
+            flourish="Sira keeps them on the line"
           />
         </Reveal>
         <Reveal className="mt-12 grid gap-x-[var(--grid-gutter)] sm:grid-cols-2 lg:grid-cols-4" stagger={0.06}>
@@ -185,7 +185,7 @@ export default function AiReceptionistPage() {
             <SectionHeading
               eyebrow="Pricing"
               title="Try it free"
-              flourish="for a month."
+              flourish="for a month"
               description="We set it up and you run it on real calls for 30 days. If it doesn't book you work, cancel and you owe nothing."
             />
             <div data-reveal className="mt-10 border-t border-divider pt-6">
@@ -222,7 +222,7 @@ export default function AiReceptionistPage() {
       <section className="section-pad border-t border-divider">
         <div className="grid gap-x-[var(--grid-gutter)] gap-y-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
-            <SectionHeading eyebrow="FAQ" title="Questions owners" flourish="ask us." />
+            <SectionHeading eyebrow="FAQ" title="Questions owners" flourish="ask us" />
           </Reveal>
           <Reveal className="border-b border-divider lg:col-span-7 lg:col-start-6" stagger={0.05}>
             {FAQ.map((f) => (
@@ -248,7 +248,7 @@ export default function AiReceptionistPage() {
         <Reveal className="flex flex-col gap-y-10 lg:flex-row lg:items-end lg:gap-x-[var(--grid-gutter)]">
           <div className="lg:w-2/3">
             <h2 data-reveal className="h1 text-ink">
-              Hear it answer a call before you decide.
+              Hear it answer a call before you decide
             </h2>
           </div>
           <div

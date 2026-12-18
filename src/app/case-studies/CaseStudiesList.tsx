@@ -71,7 +71,7 @@ export function CaseStudiesList({
       {/* Header */}
       <header className="max-w-4xl">
         <p className="label label-sq text-ink">Case studies</p>
-        <h1 className="h1 mt-6 text-ink">Real results, real clients.</h1>
+        <h1 className="h1 mt-6 text-ink">Work that shipped, with its numbers</h1>
         <p className="p-l mt-6 max-w-2xl text-muted">
           Computer vision, AI image detection, and LLM automation projects,
           plus the websites we build and maintain for small businesses, with
@@ -120,7 +120,7 @@ export function CaseStudiesList({
         </div>
       ) : visible.length === 0 ? (
         <div className="mt-14 border-t border-divider py-20">
-          <p className="p-l text-text-muted">No case studies yet. Check back soon!</p>
+          <p className="p-l text-text-muted">No case studies yet</p>
         </div>
       ) : (
         <>
@@ -134,7 +134,7 @@ export function CaseStudiesList({
                 <img
                   src={featured.imageUrl}
                   alt={featured.title}
-                  className="h-full w-full object-cover transition-transform duration-[800ms] ease-site group-hover:scale-[1.025]"
+                  className="h-full w-full object-cover transition-opacity duration-[400ms] ease-site group-hover:opacity-90"
                 />
               </div>
               <div className="lg:col-span-5 lg:pb-2">
@@ -163,7 +163,7 @@ export function CaseStudiesList({
                       src={cs.imageUrl}
                       alt={cs.title}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-[800ms] ease-site group-hover:scale-[1.025]"
+                      className="h-full w-full object-cover transition-opacity duration-[400ms] ease-site group-hover:opacity-90"
                     />
                   </div>
                   <div className="mt-4">

@@ -25,9 +25,9 @@ export async function WorkSection() {
       <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <SectionHeading
           eyebrow="Selected work"
-          title="Real results,"
-          flourish="real clients."
-          description="Computer vision, AI image detection, LLM automation, and the websites we build and maintain, with the numbers from each build."
+          title="Work that shipped,"
+          flourish="with the numbers from each build"
+          description="Computer vision, AI image detection, LLM automation, and the websites we build and maintain."
         />
         <div data-reveal className="shrink-0">
           <CtaButton href="/case-studies" label="All case studies" variant="outline" />
@@ -51,7 +51,7 @@ export async function WorkSection() {
                 src={cs.imageUrl}
                 alt={cs.title}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-[800ms] ease-site group-hover:scale-[1.025]"
+                className="h-full w-full object-cover transition-opacity duration-[400ms] ease-site group-hover:opacity-90"
               />
             </div>
             {cs.tags[0] && <p className="label label-sq mt-4">{cs.tags[0]}</p>}

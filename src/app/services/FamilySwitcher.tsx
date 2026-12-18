@@ -62,7 +62,7 @@ export function FamilySwitcher({ tabs, summary }: { tabs: FamilyTab[]; summary: 
     <nav
       aria-label="Offer families"
       className={`sticky z-40 border-y border-divider bg-paper transition-[top] duration-[400ms] ease-site ${
-        headerHidden ? "top-0" : "top-[70px]"
+        headerHidden ? "top-0" : "top-[72px]"
       }`}
     >
       <div className="flex items-center gap-[var(--grid-gutter)] px-[var(--grid-margin)]">

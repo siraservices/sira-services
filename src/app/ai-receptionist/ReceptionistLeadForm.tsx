@@ -51,7 +51,7 @@ export function ReceptionistLeadForm() {
   if (submitted) {
     return (
       <div className="border-t border-divider pt-8">
-        <h3 className="h4 text-ink">Got it. We&apos;ll reach out to set it up.</h3>
+        <h3 className="h4 text-ink">Got it. We&apos;ll reach out to set it up</h3>
         <p className="mt-4 max-w-sm text-muted">
           Want to skip the wait? Pick a time for your 30-minute setup call now.
         </p>

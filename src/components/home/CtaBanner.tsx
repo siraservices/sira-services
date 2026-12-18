@@ -9,7 +9,7 @@ export function CtaBanner() {
         <div className="lg:w-2/3">
           <p data-reveal className="label label-sq text-ink">Two minutes</p>
           <h2 data-reveal className="h1 mt-6 text-ink">
-            Not sure your project is a fit? Get an honest read first.
+            Not sure your project is a fit? Get an honest read first
           </h2>
         </div>
         <div

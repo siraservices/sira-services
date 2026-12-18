@@ -17,7 +17,7 @@ const STEPS = [
   {
     key: "serviceInterest",
     title: "What type of problem are you solving?",
-    subtitle: "Choose the area that best matches your project.",
+    subtitle: "Choose the area that best matches your project",
     type: "tiles" as const,
     options: [
       "AI Integration",
@@ -30,8 +30,8 @@ const STEPS = [
   },
   {
     key: "projectMaturity",
-    title: "Where are you in your project journey?",
-    subtitle: "Be honest — it helps us calibrate the right engagement.",
+    title: "How far along is the project?",
+    subtitle: "An honest answer helps us size the work",
     type: "tiles" as const,
     options: [
       "Just an idea",
@@ -44,7 +44,7 @@ const STEPS = [
   {
     key: "budget",
     title: "What's your approximate budget?",
-    subtitle: "Rough ranges are fine — no commitment required.",
+    subtitle: "A rough range is fine, nothing is committed",
     type: "tiles" as const,
     options: [
       "$0 – $5k",
@@ -57,7 +57,7 @@ const STEPS = [
   {
     key: "timeline",
     title: "When do you want to start?",
-    subtitle: "Timeline shapes how we staff and sequence the work.",
+    subtitle: "Timeline shapes how we staff and sequence the work",
     type: "tiles" as const,
     options: [
       "ASAP",
@@ -69,7 +69,7 @@ const STEPS = [
   },
   {
     key: "successCriteria",
-    title: "Define success in measurable terms.",
+    title: "Define success in measurable terms",
     subtitle:
       "What does 'done' look like? Be specific: metrics, outcomes, thresholds.",
     type: "textarea" as const,
@@ -80,7 +80,7 @@ const STEPS = [
   {
     key: "biggestRisk",
     title: "What's your biggest risk or unknown?",
-    subtitle: "What keeps you up at night about this project?",
+    subtitle: "The part you are least sure will work",
     type: "textarea" as const,
     placeholder:
       "e.g. We don't have labeled training data, our team has no ML experience, we tried this before and it failed...",
@@ -458,7 +458,7 @@ export function QualificationIntake({
                       {submittedTier === "qualified" ? (
                         <>
                           <h2 className="h5 mb-3 text-ink">
-                            You look like a great fit.
+                            You look like a great fit
                           </h2>
                           <p className="font-body text-text-muted max-w-sm mb-8">
                             Your answers are in. Pick a time for a free 30-minute
@@ -476,10 +476,10 @@ export function QualificationIntake({
                       ) : (
                         <>
                           <h2 className="h5 mb-3 text-ink">
-                            You&apos;re in the queue.
+                            You&apos;re in the queue
                           </h2>
                           <p className="font-body text-text-muted max-w-sm mb-8">
-                            We&apos;ll review your answers and send a tailored
+                            We&apos;ll review your answers and send a
                             discovery questionnaire within 2–3 business days to
                             help scope the right engagement.
                           </p>

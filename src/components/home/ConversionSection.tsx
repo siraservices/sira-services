@@ -90,7 +90,7 @@ export function ConversionSection() {
           <SectionHeading
             eyebrow="Start here"
             title="Talk to an engineer,"
-            flourish="not a sales team."
+            flourish="not a sales team"
             description="Book a free 30-minute call, or send a note and get a reply within 24–48 hours."
           />
 
@@ -140,7 +140,7 @@ export function ConversionSection() {
             {submitted ? (
               <div className="border-t border-divider pt-8">
                 <p className="label label-sq text-ink">Sent</p>
-                <h3 className="h4 mt-4 text-ink">Message received.</h3>
+                <h3 className="h4 mt-4 text-ink">Message received</h3>
                 <p className="mt-4 max-w-sm text-muted">
                   Thanks. You&apos;ll hear back within 24–48 hours. If it&apos;s urgent, book a
                   call and we&apos;ll talk sooner.
@@ -150,7 +150,7 @@ export function ConversionSection() {
               <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
                 <div>
                   <p className="label label-sq text-ink">Send a message</p>
-                  <h3 className="h5 mt-3 text-ink">Tell us about the project.</h3>
+                  <h3 className="h5 mt-3 text-ink">Tell us about the project</h3>
                 </div>
 
                 <div className="grid gap-5 sm:grid-cols-2">

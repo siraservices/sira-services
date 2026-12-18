@@ -100,7 +100,7 @@ export default function MultiAccountSocialPage() {
               size="lg"
               eyebrow="Multi-account social media management"
               title="One brand. Many accounts."
-              flourish="All real, all yours."
+              flourish="All real, all yours"
               description="Sira sets up and runs a social account for each of your locations, product lines or audiences, and posts every day from your own content. $250 per account, per platform, per month."
             />
             <div data-reveal className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -140,7 +140,7 @@ export default function MultiAccountSocialPage() {
       {/* How it works: numbered rows */}
       <section id="how-it-works" className="section-pad scroll-mt-28 border-t border-divider">
         <Reveal>
-          <SectionHeading eyebrow="How it works" title="You make the business." flourish="We run the accounts." />
+          <SectionHeading eyebrow="How it works" title="You make the business." flourish="We run the accounts" />
         </Reveal>
         <Reveal className="mt-12 border-b border-divider" stagger={0.08}>
           {STEPS.map((s, i) => (
@@ -166,7 +166,7 @@ export default function MultiAccountSocialPage() {
             tone="dark"
             eyebrow="Included in every account"
             title="Posting more is the easy part."
-            flourish="Running the accounts is the work."
+            flourish="Running the accounts is the work"
           />
         </Reveal>
         <Reveal className="mt-12 grid gap-x-[var(--grid-gutter)] sm:grid-cols-2 lg:grid-cols-3" stagger={0.06}>
@@ -207,7 +207,7 @@ export default function MultiAccountSocialPage() {
             <SectionHeading
               eyebrow="Pricing"
               title="Priced per account,"
-              flourish="per platform."
+              flourish="per platform"
               description="$250 a month for each account on each platform. $200 each from 20. Plans start at 4. No setup fee, no contract."
             />
             <div data-reveal className="mt-10 border-b border-divider">
@@ -245,7 +245,7 @@ export default function MultiAccountSocialPage() {
             <SectionHeading
               eyebrow="Get started"
               title="Get a free"
-              flourish="account plan."
+              flourish="account plan"
               description="Tell us about your brand. We'll send which accounts we'd run, on which platforms, and the monthly price."
             />
             <div data-reveal className="mt-8">
@@ -264,7 +264,7 @@ export default function MultiAccountSocialPage() {
       <section className="section-pad border-t border-divider">
         <div className="grid gap-x-[var(--grid-gutter)] gap-y-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
-            <SectionHeading eyebrow="FAQ" title="Questions brands" flourish="ask us." />
+            <SectionHeading eyebrow="FAQ" title="Questions brands" flourish="ask us" />
           </Reveal>
           <Reveal className="border-b border-divider lg:col-span-7 lg:col-start-6" stagger={0.05}>
             {FAQ.map((f) => (
@@ -290,7 +290,7 @@ export default function MultiAccountSocialPage() {
         <Reveal className="flex flex-col gap-y-10 lg:flex-row lg:items-end lg:gap-x-[var(--grid-gutter)]">
           <div className="lg:w-2/3">
             <h2 data-reveal className="h1 text-ink">
-              More accounts, more reach. None of it fake.
+              More accounts, more reach. None of it fake
             </h2>
           </div>
           <div

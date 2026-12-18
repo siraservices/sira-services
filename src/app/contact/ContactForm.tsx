@@ -78,8 +78,8 @@ export function ContactForm() {
             as="h1"
             size="lg"
             eyebrow="Contact"
-            title="Let's work"
-            flourish="together."
+            title="Start a project"
+            flourish="with the engineer who builds it"
             description="Have a project in mind? Book a free 30-minute call, or fill out the form and get a reply within 24–48 hours."
           />
 
@@ -127,7 +127,7 @@ export function ContactForm() {
             {submitted ? (
               <div className="border-t border-divider pt-8">
                 <p className="label label-sq text-ink">Sent</p>
-                <h2 className="h4 mt-4 text-ink">Thank you.</h2>
+                <h2 className="h4 mt-4 text-ink">Thank you</h2>
                 <p className="mt-4 max-w-sm text-muted">
                   Your message has been received. I&apos;ll get back to you within
                   24–48 hours to discuss how we can work together.
@@ -138,7 +138,7 @@ export function ContactForm() {
                 <div>
                   <p className="label label-sq text-ink">Send a message</p>
                   <h2 className="h5 mt-3 text-ink">
-                    Tell me about the project.
+                    Tell me about the project
                   </h2>
                 </div>
 

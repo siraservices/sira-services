@@ -209,8 +209,8 @@ export function OnboardingForm() {
             as="h1"
             size="lg"
             eyebrow="Client setup"
-            title="Let's set up your"
-            flourish="text-back line."
+            title="Set up your"
+            flourish="text-back line"
             description="Fill this out once. Phone companies need exact business details before your line can send texts, so please match what's on your business records."
           />
 
@@ -247,7 +247,7 @@ export function OnboardingForm() {
             {submitted ? (
               <div className="border-t border-divider pt-8">
                 <p className="label label-sq text-ink">Sent</p>
-                <h2 className="h4 mt-4 text-ink">Got it, thank you.</h2>
+                <h2 className="h4 mt-4 text-ink">Got it, thank you</h2>
                 <p className="mt-4 max-w-md text-muted">
                   Julio will review your details and reach out to start your registration and
                   forwarding setup. If anything changes, just reply to the confirmation email.

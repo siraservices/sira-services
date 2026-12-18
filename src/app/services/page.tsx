@@ -55,7 +55,7 @@ export default function ServicesPage() {
             size="lg"
             eyebrow="Services"
             title="Every way SIRA puts AI"
-            flourish="to work in your business."
+            flourish="to work in your business"
             description={`Engineer-led offers in five families. ${services.length} are open now. The other ${plannedOffers.length} open through 2027 as each one is scoped.`}
           />
           <div data-reveal className="shrink-0">
@@ -137,7 +137,7 @@ export default function ServicesPage() {
           <SectionHeading
             eyebrow="How it runs"
             title="Four steps."
-            flourish="Same for every project."
+            flourish="Same for every project"
           />
           <div className="rule mt-14" aria-hidden="true" />
           <ol className="grid sm:grid-cols-2 lg:grid-cols-4">
@@ -173,7 +173,7 @@ export default function ServicesPage() {
         <Reveal className="flex flex-col gap-y-10 lg:flex-row lg:items-end lg:gap-x-[var(--grid-gutter)]">
           <div className="lg:w-2/3">
             <h2 data-reveal className="h1">
-              Not sure which one fits? Start with a call.
+              Not sure which one fits? Start with a call
             </h2>
           </div>
           <div
