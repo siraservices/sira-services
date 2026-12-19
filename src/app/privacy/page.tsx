@@ -24,9 +24,18 @@ export default function PrivacyPage() {
         <h2>How we use it</h2>
         <p>
           To reply to you, to scope and deliver work you ask for, and to keep a record of the
-          conversation. We do not sell your information, add you to a newsletter, or share it
-          with anyone outside SIRA except the services that run this site (hosting, form
-          storage, scheduling, and email).
+          conversation. We do not sell your information, add you to a newsletter without your
+          sign-up, or share it with anyone outside SIRA except the services that run this site
+          (hosting, form storage, scheduling, and email).
+        </p>
+      </section>
+      <section>
+        <h2>Newsletter</h2>
+        <p>
+          If you sign up for The Sira Signal, our weekly newsletter, we keep your email address
+          and first name in our customer system (GoHighLevel) and use them only to send the
+          newsletter. Every issue has an unsubscribe link, and you can also ask us to remove you
+          at any time.
         </p>
       </section>
       <section>

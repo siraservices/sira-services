@@ -4,12 +4,13 @@ import { useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import Link from "next/link";
 import { format } from "date-fns";
-import type { Doc } from "../../../convex/_generated/dataModel";
 import { Arrow } from "@/components/ui/cta-button";
+import { NewsletterSignup } from "@/components/NewsletterSignup";
+import { mergeBlogPosts, type BlogPost } from "@/lib/newsletterPosts";
 
 const linkHover = "transition-colors duration-[400ms] ease-site hover:text-primary";
 
-function postDate(post: Doc<"posts">, pattern: string) {
+function postDate(post: BlogPost, pattern: string) {
   return post.publishedAt ? format(new Date(post.publishedAt), pattern) : "Draft";
 }
 
@@ -26,9 +27,16 @@ function Tags({ tags }: { tags: string[] }) {
   );
 }
 
-export function BlogList({ initialPosts }: { initialPosts?: Doc<"posts">[] }) {
+export function BlogList({
+  initialPosts,
+  newsletterPosts = [],
+}: {
+  initialPosts?: BlogPost[];
+  /** Published newsletter issues from src/content/newsletter, merged in by date. */
+  newsletterPosts?: BlogPost[];
+}) {
   const live = useQuery(api.posts.listPublished);
-  const posts = live === undefined ? initialPosts : live;
+  const posts = mergeBlogPosts(live === undefined ? initialPosts : live, newsletterPosts);
   const [featured, ...rest] = posts ?? [];
 
   return (
@@ -109,6 +117,8 @@ export function BlogList({ initialPosts }: { initialPosts?: Doc<"posts">[] }) {
           </div>
         </>
       )}
+
+      <NewsletterSignup className="mt-[clamp(4rem,6vw+2rem,8rem)]" />
     </div>
   );
 }

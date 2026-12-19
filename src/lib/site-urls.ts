@@ -2,6 +2,11 @@ import type { MetadataRoute } from "next";
 import { api } from "../../convex/_generated/api";
 import { convexServer } from "@/lib/convexServer";
 import { services } from "@/lib/services";
+import {
+  getPublishedNewsletterPosts,
+  mergeBlogPosts,
+  type BlogPost,
+} from "@/lib/newsletterPosts";
 
 type ChangeFrequency = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
 
@@ -45,7 +50,7 @@ const serviceUrls: SiteUrl[] = services.map((service) => ({
  * unreachable the section falls back to its static landing page only.
  */
 export async function getSiteSections(): Promise<SiteSection[]> {
-  let blogPostUrls: SiteUrl[] = [];
+  let convexPosts: BlogPost[] | undefined;
   let caseStudyUrls: SiteUrl[] = [];
 
   try {
@@ -53,14 +58,7 @@ export async function getSiteSections(): Promise<SiteSection[]> {
       convexServer.query(api.posts.listPublished),
       convexServer.query(api.caseStudies.listPublished),
     ]);
-
-    blogPostUrls = posts.map((post) => ({
-      path: `/blog/${post.slug}`,
-      label: post.title,
-      changeFrequency: "yearly",
-      priority: 0.6,
-      lastModified: new Date(post.updatedAt ?? post.publishedAt ?? post.createdAt),
-    }));
+    convexPosts = posts;
 
     caseStudyUrls = caseStudies.map((cs) => ({
       path: `/case-studies/${cs.slug}`,
@@ -72,6 +70,17 @@ export async function getSiteSections(): Promise<SiteSection[]> {
   } catch {
     // Convex unreachable at build time — fall back to static landing pages only.
   }
+
+  // Newsletter issues live in the repo, so they are listed even when Convex is down.
+  const blogPostUrls: SiteUrl[] = (
+    mergeBlogPosts(convexPosts ?? [], getPublishedNewsletterPosts()) ?? []
+  ).map((post) => ({
+    path: `/blog/${post.slug}`,
+    label: post.title,
+    changeFrequency: "yearly",
+    priority: 0.6,
+    lastModified: new Date(post.updatedAt ?? post.publishedAt ?? post.createdAt),
+  }));
 
   return [
     { title: "Company", urls: companyUrls },
