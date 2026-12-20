@@ -3,6 +3,7 @@ import { api } from "../../../convex/_generated/api";
 import { convexServer } from "@/lib/convexServer";
 import { BlogList } from "./BlogList";
 import { buildMetadata } from "@/lib/seo";
+import { getPublishedNewsletterPosts } from "@/lib/newsletterPosts";
 
 export const dynamic = "force-dynamic";
 
@@ -19,5 +20,7 @@ export default async function BlogPage() {
     .query(api.posts.listPublished)
     .catch(() => undefined);
 
-  return <BlogList initialPosts={initialPosts} />;
+  return (
+    <BlogList initialPosts={initialPosts} newsletterPosts={getPublishedNewsletterPosts()} />
+  );
 }

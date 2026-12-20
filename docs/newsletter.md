@@ -1,0 +1,63 @@
+# The Sira Signal: weekly newsletter and blog
+
+Each week's issue is published twice:
+
+1. **On the blog** at `https://www.sira.services/blog/<slug>`, from an entry in
+   `src/content/newsletter/posts.json`.
+2. **By email** through GoHighLevel, to contacts tagged `newsletter`. The email
+   links to the blog post.
+
+## Publishing a blog post
+
+Add one object to the array in `src/content/newsletter/posts.json` in a pull
+request. When the PR is merged, Vercel deploys the site and the post goes live
+at its `publishedAt` time. A post merged Monday with a Tuesday 8:00 AM ET
+`publishedAt` appears Tuesday at 8:00 AM, with no further step.
+
+```json
+{
+  "title": "AI This Week: Free AI Agents That Click for You",
+  "slug": "ai-this-week-free-ai-agents-dec-2026",
+  "excerpt": "One or two sentences, under 160 characters, used on the blog list and in search results.",
+  "tags": ["ai-news", "ai-agents", "small-business", "the-sira-signal"],
+  "publishedAt": "2026-12-22T08:00:00-05:00",
+  "content": "<p>…</p><h2>…</h2>…"
+}
+```
+
+Rules (checked by `src/__tests__/newsletter-posts.test.ts`):
+
+- `slug`: lowercase words joined by hyphens, unique.
+- `publishedAt`: ISO 8601 with a time zone offset (`-05:00` in winter, `-04:00` in summer for ET).
+- `content`: HTML using only `p`, `h2`, `h3`, `ul`, `ol`, `li`, `a`, `strong`,
+  `em`, `blockquote` and `hr`. No scripts, styles, iframes or inline event
+  handlers. The blog renders it with the site's `.prose` styles (Geist type,
+  ink on paper, underlined links with the terracotta hover), so it matches the
+  rest of the site without any per-post styling.
+- Every claim links to the page it came from; end with a "Sources" list.
+
+A Convex post with the same slug (made in `/admin/posts`) overrides the file,
+so a post can be corrected from the admin page in an emergency.
+
+## Signup form
+
+`NewsletterSignup` sits at the bottom of the blog list and above the call to
+action on every post. It posts to `/api/newsletter/subscribe`, which upserts
+the contact in GoHighLevel and adds the `newsletter` tag. Only people who
+submit the form (or who agreed some other way) belong on the list.
+
+Vercel environment variables (Production):
+
+| Name | Value |
+| --- | --- |
+| `GHL_API_TOKEN` | GoHighLevel Private Integration token with the `contacts.write` scope |
+| `GHL_LOCATION_ID` | The Sira sub-account (location) id |
+
+Without them the form shows an error and nothing is stored.
+
+## Sending the email
+
+The email is a GoHighLevel email campaign to the `newsletter` tag, sent from
+the dedicated sending domain `mail.sira.services`. Its footer carries the
+mailing address and an unsubscribe link, and its main link points to the blog
+post with `?utm_source=newsletter&utm_medium=email&utm_campaign=issue-<n>`.

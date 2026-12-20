@@ -4,7 +4,8 @@ import { useQuery } from "convex/react";
 import { api } from "../../../../convex/_generated/api";
 import Link from "next/link";
 import { format } from "date-fns";
-import type { Doc } from "../../../../convex/_generated/dataModel";
+import type { BlogPost } from "@/lib/newsletterPosts";
+import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { BOOKING_URL } from "@/lib/seo";
 import { Arrow, CtaButton } from "@/components/ui/cta-button";
 
@@ -16,13 +17,16 @@ const metaRow = "flex items-baseline justify-between gap-6 border-t border-divid
 export function BlogPostContent({
   slug,
   initialPost,
+  isStatic = false,
 }: {
   slug: string;
   /** Server-fetched post so the article is in the initial HTML for crawlers. */
-  initialPost?: Doc<"posts"> | null;
+  initialPost?: BlogPost | null;
+  /** A newsletter issue from src/content/newsletter: no live Convex query. */
+  isStatic?: boolean;
 }) {
-  const live = useQuery(api.posts.getBySlug, { slug });
-  const post = live === undefined ? initialPost : live;
+  const live = useQuery(api.posts.getBySlug, isStatic ? "skip" : { slug });
+  const post = isStatic || live === undefined ? initialPost : live;
 
   if (post === undefined) {
     return (
@@ -108,6 +112,10 @@ export function BlogPostContent({
             />
           </div>
         </div>
+      </div>
+
+      <div className="px-[var(--grid-margin)] pb-[clamp(4rem,6vw+2rem,8rem)]">
+        <NewsletterSignup />
       </div>
 
       <aside className="border-t border-divider px-[var(--grid-margin)] pb-[var(--section-y)] pt-[clamp(6rem,9vw+3.9rem,12rem)]">

@@ -12,11 +12,16 @@ import {
 import { JsonLd } from "@/components/JsonLd";
 import { seoDescription, seoTitle } from "@/lib/seoText";
 import { BlogPostContent } from "./BlogPostContent";
+import { getNewsletterPost } from "@/lib/newsletterPosts";
 
 // One Convex round-trip per request, shared by generateMetadata and the page.
-const getPost = cache((slug: string) =>
-  convexServer.query(api.posts.getBySlug, { slug }),
-);
+// Newsletter issues (src/content/newsletter) are checked first and need no
+// round-trip.
+const getPost = cache(async (slug: string) => {
+  const newsletterPost = getNewsletterPost(slug);
+  if (newsletterPost) return newsletterPost;
+  return convexServer.query(api.posts.getBySlug, { slug });
+});
 
 // Content is CMS-backed in Convex; render fresh so metadata reflects the
 // current published state instead of a stale Next.js Data Cache entry.
@@ -114,7 +119,11 @@ export default async function BlogPostPage({
           />
         </>
       )}
-      <BlogPostContent slug={params.slug} initialPost={post} />
+      <BlogPostContent
+        slug={params.slug}
+        initialPost={post}
+        isStatic={post?._id.startsWith("newsletter:") ?? false}
+      />
     </>
   );
 }
