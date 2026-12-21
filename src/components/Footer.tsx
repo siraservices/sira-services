@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BOOKING_URL, CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/seo";
 import { services } from "@/lib/services";
 import { CtaButton } from "@/components/ui/cta-button";
+import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 
 const companyLinks = [
   { href: "/case-studies", label: "Case studies" },
@@ -132,6 +133,7 @@ export function Footer() {
           <Link href="/terms" className="-my-3 py-3 transition-colors hover:text-ink">
             Terms
           </Link>
+          <CookieSettingsButton className="-my-3 py-3 transition-colors hover:text-ink" />
         </div>
       </div>
     </footer>

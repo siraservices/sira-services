@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { buildMetadata } from "@/lib/seo";
+import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 
 export const metadata: Metadata = buildMetadata({
   title: "Privacy Policy",
@@ -10,14 +11,45 @@ export const metadata: Metadata = buildMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage eyebrow="Legal" title="Privacy" flourish="Policy" updated="November 13, 2026">
+    <LegalPage eyebrow="Legal" title="Privacy" flourish="Policy" updated="December 20, 2026">
       <section>
         <h2>What we collect</h2>
         <p>
           When you book a call, send a message, or answer the project-fit questions on this
           site, we receive what you type: your name, email address, and the details of your
-          project. The site also uses Google Analytics to understand which pages are visited;
-          that data is aggregated and does not identify you to us.
+          project. If you accept analytics cookies, the site also uses Google Analytics to
+          understand which pages are visited; that data is aggregated and does not identify you
+          to us.
+        </p>
+      </section>
+      <section id="cookies" className="scroll-mt-28">
+        <h2>Cookies</h2>
+        <p>
+          Two things on this site are optional. Both stay switched off until you accept them in
+          the cookie banner:
+        </p>
+        <ul className="mt-3 list-disc space-y-2 pl-5">
+          <li>
+            <strong>Google Analytics</strong> sets cookies whose names start with{" "}
+            <code>_ga</code> so we can see which pages are visited.
+          </li>
+          <li>
+            <strong>The ChatGPT Ads pixel</strong>, from OpenAI, sets the cookies{" "}
+            <code>__oppref</code>, <code>__oppcref</code> and <code>__obref</code> so we can tell
+            when one of our ads led to an enquiry.
+          </li>
+        </ul>
+        <p>
+          If you reject them or ignore the banner, neither one loads. We keep your choice for six
+          months and then ask again. You can change it at any time with{" "}
+          <CookieSettingsButton className="font-semibold text-primary-dark underline underline-offset-2" />
+          , here or in the footer of any page. Turning one off also deletes its cookies. If your
+          browser sends a Global Privacy Control signal, we treat that as a rejection.
+        </p>
+        <p>
+          A few things are stored without asking because a feature depends on them: a sign-in
+          cookie if you log in, a record of your cookie choice, and an ID kept by the chat
+          assistant (run by Instantly) so that your conversation carries on from page to page.
         </p>
       </section>
       <section>
