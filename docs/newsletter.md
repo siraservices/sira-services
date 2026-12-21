@@ -63,3 +63,25 @@ tag, sent from an authenticated sira.services domain. Its footer carries the
 mailing address and Mailchimp's unsubscribe link, and its main link points to
 the blog post with
 `?utm_source=newsletter&utm_medium=email&utm_campaign=issue-<n>`.
+
+## Weekly GitHub tools section
+
+Every issue, email and blog post, ends with "Free tools to add to your
+Claude": 3 to 5 open-source GitHub repos a local business owner can add to
+Claude quickly. Each week's research step:
+
+1. Search GitHub for Claude skills and MCP servers that were active in the
+   last 30 days, sorted by stars, including weekly trending lists.
+2. Keep only repos that have an open-source license (MIT, Apache 2.0, BSD and
+   the like), are maintained, and install in Claude without code: a skill file
+   uploaded under Customize > Skills, or a hosted server added as a custom
+   connector. Official repos from the business tool's own company come first.
+3. Read each repo's README to confirm what it does and how it installs. Never
+   recommend a `curl | bash` installer or anything that asks for passwords.
+4. Prefer tools that fit local businesses: marketing, reviews and local SEO,
+   payments and point of sale, bookings, email and calendar, bookkeeping.
+5. For each pick, write one or two plain sentences: what it does for the
+   business, how to install it, and its license and star count as of that week.
+   Don't repeat a pick from the last four issues unless it shipped something new.
+6. End the section with the caution line about installing only from the
+   official repo and checking what access a tool asks for.
