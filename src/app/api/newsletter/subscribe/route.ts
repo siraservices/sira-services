@@ -1,16 +1,16 @@
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-// Newsletter opt-in. Adds (or updates) the person as a GoHighLevel contact and
-// tags them "newsletter", which is the list The Sira Signal is sent to.
+// Newsletter opt-in. Adds the person to the Mailchimp audience (or updates
+// them if they are already there) and tags them "newsletter", which is the
+// segment The Sira Signal is sent to.
 //
-// Env (Vercel): GHL_API_TOKEN = a GoHighLevel Private Integration token with
-// contacts.write scope; GHL_LOCATION_ID = the Sira sub-account id.
+// Env (Vercel): MAILCHIMP_API_KEY = a Mailchimp API key (it ends in the data
+// center, e.g. "-us21"); MAILCHIMP_AUDIENCE_ID = the audience (list) id.
 
 export const runtime = "nodejs";
 
-const GHL_BASE = "https://services.leadconnectorhq.com";
-const GHL_VERSION = "2021-07-28";
 const NEWSLETTER_TAG = "newsletter";
 
 const schema = z.object({
@@ -19,15 +19,6 @@ const schema = z.object({
   // Honeypot: bots fill every field; people never see this one.
   company: z.string().optional().default(""),
 });
-
-function ghlHeaders(token: string) {
-  return {
-    Authorization: `Bearer ${token}`,
-    Version: GHL_VERSION,
-    "Content-Type": "application/json",
-    Accept: "application/json",
-  };
-}
 
 export async function POST(req: Request) {
   let body: unknown;
@@ -46,35 +37,39 @@ export async function POST(req: Request) {
   // Quietly accept bot submissions without storing them.
   if (company) return NextResponse.json({ ok: true });
 
-  const token = process.env.GHL_API_TOKEN;
-  const locationId = process.env.GHL_LOCATION_ID;
-  if (!token || !locationId) {
-    console.error("newsletter subscribe: GHL_API_TOKEN or GHL_LOCATION_ID is not set");
+  const apiKey = process.env.MAILCHIMP_API_KEY;
+  const audienceId = process.env.MAILCHIMP_AUDIENCE_ID;
+  const dataCenter = apiKey?.split("-").pop();
+  if (!apiKey || !audienceId || !dataCenter || dataCenter === apiKey) {
+    console.error("newsletter subscribe: MAILCHIMP_API_KEY or MAILCHIMP_AUDIENCE_ID is not set");
     return NextResponse.json({ error: "not_configured" }, { status: 503 });
   }
 
+  const memberUrl = `https://${dataCenter}.api.mailchimp.com/3.0/lists/${audienceId}/members/${createHash("md5").update(email).digest("hex")}`;
+  const headers = {
+    Authorization: `Basic ${Buffer.from(`sira:${apiKey}`).toString("base64")}`,
+    "Content-Type": "application/json",
+  };
+
   try {
-    // Upsert without tags so an existing contact keeps its current tags...
-    const upsert = await fetch(`${GHL_BASE}/contacts/upsert`, {
-      method: "POST",
-      headers: ghlHeaders(token),
+    // Add or update the member. status_if_new only applies to new members, so
+    // someone who unsubscribed earlier is never re-subscribed without consent.
+    const upsert = await fetch(memberUrl, {
+      method: "PUT",
+      headers,
       body: JSON.stringify({
-        locationId,
-        email,
-        ...(firstName ? { firstName } : {}),
-        source: "sira.services newsletter signup",
+        email_address: email,
+        status_if_new: "subscribed",
+        ...(firstName ? { merge_fields: { FNAME: firstName } } : {}),
       }),
     });
-    if (!upsert.ok) throw new Error(`upsert ${upsert.status}`);
-    const data = (await upsert.json()) as { contact?: { id?: string } };
-    const contactId = data.contact?.id;
-    if (!contactId) throw new Error("upsert returned no contact id");
+    if (!upsert.ok) throw new Error(`member upsert ${upsert.status}`);
 
-    // ...then add the newsletter tag on top of them.
-    const tag = await fetch(`${GHL_BASE}/contacts/${contactId}/tags`, {
+    // Tag them so the newsletter can target signups from this form.
+    const tag = await fetch(`${memberUrl}/tags`, {
       method: "POST",
-      headers: ghlHeaders(token),
-      body: JSON.stringify({ tags: [NEWSLETTER_TAG] }),
+      headers,
+      body: JSON.stringify({ tags: [{ name: NEWSLETTER_TAG, status: "active" }] }),
     });
     if (!tag.ok) throw new Error(`tag ${tag.status}`);
 

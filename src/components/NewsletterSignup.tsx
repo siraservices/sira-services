@@ -9,8 +9,8 @@ import { inputClass } from "@/components/ui/field";
 
 /**
  * Opt-in signup for The Sira Signal, the weekly newsletter. Posts to
- * /api/newsletter/subscribe, which adds the person to GoHighLevel with the
- * "newsletter" tag. Nobody is subscribed without submitting this form.
+ * /api/newsletter/subscribe, which adds the person to the Mailchimp audience
+ * with the "newsletter" tag. Nobody is subscribed without submitting this form.
  */
 export function NewsletterSignup({ className = "" }: { className?: string }) {
   const [email, setEmail] = useState("");

@@ -33,7 +33,7 @@ export default function PrivacyPage() {
         <h2>Newsletter</h2>
         <p>
           If you sign up for The Sira Signal, our weekly newsletter, we keep your email address
-          and first name in our customer system (GoHighLevel) and use them only to send the
+          and first name in our email service (Mailchimp) and use them only to send the
           newsletter. Every issue has an unsubscribe link, and you can also ask us to remove you
           at any time.
         </p>
