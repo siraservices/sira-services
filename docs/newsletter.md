@@ -4,7 +4,7 @@ Each week's issue is published twice:
 
 1. **On the blog** at `https://www.sira.services/blog/<slug>`, from an entry in
    `src/content/newsletter/posts.json`.
-2. **By email** through GoHighLevel, to contacts tagged `newsletter`. The email
+2. **By email** through Mailchimp, to audience members tagged `newsletter`. The email
    links to the blog post.
 
 ## Publishing a blog post
@@ -43,21 +43,23 @@ so a post can be corrected from the admin page in an emergency.
 
 `NewsletterSignup` sits at the bottom of the blog list and above the call to
 action on every post. It posts to `/api/newsletter/subscribe`, which upserts
-the contact in GoHighLevel and adds the `newsletter` tag. Only people who
+the member in the Mailchimp audience and adds the `newsletter` tag. Someone
+who unsubscribed earlier stays unsubscribed. Only people who
 submit the form (or who agreed some other way) belong on the list.
 
 Vercel environment variables (Production):
 
 | Name | Value |
 | --- | --- |
-| `GHL_API_TOKEN` | GoHighLevel Private Integration token with the `contacts.write` scope |
-| `GHL_LOCATION_ID` | The Sira sub-account (location) id |
+| `MAILCHIMP_API_KEY` | A Mailchimp API key (Profile > Extras > API keys); it ends in the data center, such as `-us21` |
+| `MAILCHIMP_AUDIENCE_ID` | The audience id (Audience > Settings > Audience name and defaults) |
 
 Without them the form shows an error and nothing is stored.
 
 ## Sending the email
 
-The email is a GoHighLevel email campaign to the `newsletter` tag, sent from
-the dedicated sending domain `mail.sira.services`. Its footer carries the
-mailing address and an unsubscribe link, and its main link points to the blog
-post with `?utm_source=newsletter&utm_medium=email&utm_campaign=issue-<n>`.
+The email is a Mailchimp regular campaign to the audience's `newsletter`
+tag, sent from an authenticated sira.services domain. Its footer carries the
+mailing address and Mailchimp's unsubscribe link, and its main link points to
+the blog post with
+`?utm_source=newsletter&utm_medium=email&utm_campaign=issue-<n>`.

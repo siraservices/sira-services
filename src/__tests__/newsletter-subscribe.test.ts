@@ -17,8 +17,8 @@ describe("POST /api/newsletter/subscribe", () => {
   beforeEach(() => {
     fetchMock.mockReset();
     global.fetch = fetchMock as unknown as typeof fetch;
-    process.env.GHL_API_TOKEN = "test-token";
-    process.env.GHL_LOCATION_ID = "loc123";
+    process.env.MAILCHIMP_API_KEY = "abc123-us21";
+    process.env.MAILCHIMP_AUDIENCE_ID = "list123";
     jest.spyOn(console, "error").mockImplementation(() => {});
   });
 
@@ -26,7 +26,7 @@ describe("POST /api/newsletter/subscribe", () => {
     global.fetch = realFetch;
   });
 
-  it("rejects a bad email without calling GoHighLevel", async () => {
+  it("rejects a bad email without calling Mailchimp", async () => {
     const res = await POST(req({ email: "nope" }));
     expect(res.status).toBe(400);
     expect(fetchMock).not.toHaveBeenCalled();
@@ -38,34 +38,42 @@ describe("POST /api/newsletter/subscribe", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("upserts the contact, then adds the newsletter tag", async () => {
+  it("adds the member, then tags them newsletter", async () => {
     fetchMock
-      .mockResolvedValueOnce(new Response(JSON.stringify({ contact: { id: "c1" } }), { status: 200 }))
-      .mockResolvedValueOnce(new Response("{}", { status: 201 }));
+      .mockResolvedValueOnce(new Response("{}", { status: 200 }))
+      .mockResolvedValueOnce(new Response(null, { status: 204 }));
 
     const res = await POST(req({ email: " Alex@Example.com ", firstName: "Alex" }));
     expect(res.status).toBe(200);
 
+    // Mailchimp addresses a member by the md5 of their lowercased email.
+    const memberUrl =
+      "https://us21.api.mailchimp.com/3.0/lists/list123/members/fa028cdc19589078e49959d1f9b9b7b6";
     const [upsertUrl, upsertInit] = fetchMock.mock.calls[0];
-    expect(upsertUrl).toBe("https://services.leadconnectorhq.com/contacts/upsert");
-    const upsertBody = JSON.parse(upsertInit.body);
-    expect(upsertBody).toMatchObject({ locationId: "loc123", email: "alex@example.com", firstName: "Alex" });
-    expect(upsertBody.tags).toBeUndefined();
-    expect(upsertInit.headers.Authorization).toBe("Bearer test-token");
+    expect(upsertUrl).toBe(memberUrl);
+    expect(upsertInit.method).toBe("PUT");
+    expect(JSON.parse(upsertInit.body)).toEqual({
+      email_address: "alex@example.com",
+      status_if_new: "subscribed",
+      merge_fields: { FNAME: "Alex" },
+    });
+    expect(upsertInit.headers.Authorization).toBe(
+      `Basic ${Buffer.from("sira:abc123-us21").toString("base64")}`,
+    );
 
     const [tagUrl, tagInit] = fetchMock.mock.calls[1];
-    expect(tagUrl).toBe("https://services.leadconnectorhq.com/contacts/c1/tags");
-    expect(JSON.parse(tagInit.body)).toEqual({ tags: ["newsletter"] });
+    expect(tagUrl).toBe(`${memberUrl}/tags`);
+    expect(JSON.parse(tagInit.body)).toEqual({ tags: [{ name: "newsletter", status: "active" }] });
   });
 
-  it("reports a GoHighLevel failure", async () => {
+  it("reports a Mailchimp failure", async () => {
     fetchMock.mockResolvedValueOnce(new Response("{}", { status: 500 }));
     const res = await POST(req({ email: "a@b.com" }));
     expect(res.status).toBe(502);
   });
 
   it("says so when the site is not configured", async () => {
-    delete process.env.GHL_API_TOKEN;
+    delete process.env.MAILCHIMP_API_KEY;
     const res = await POST(req({ email: "a@b.com" }));
     expect(res.status).toBe(503);
   });
