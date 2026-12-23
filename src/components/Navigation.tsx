@@ -137,9 +137,9 @@ export function Navigation({ authEnabled = true }: { authEnabled?: boolean }) {
                 <Image
                   src="/sira-mark-white.svg"
                   alt="SIRA mark"
-                  width={20}
-                  height={20}
-                  className="h-5 w-5"
+                  width={24}
+                  height={24}
+                  className="h-6 w-6 -translate-y-px"
                 />
               </span>
               <span className="font-display text-2xl font-semibold tracking-[-0.04em] text-ink">

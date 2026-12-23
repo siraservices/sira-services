@@ -166,14 +166,14 @@ export const sendToolkitEmails = internalAction({
     const wantsHelp = args.wantsInstall === "install" || args.wantsInstall === "done-for-you";
 
     const btnStyle =
-      "display:inline-block;padding:14px 26px;border-radius:999px;background:#0B4A2F;color:#ffffff;font-weight:600;text-decoration:none;font-family:Arial,sans-serif;";
+      "display:inline-block;padding:14px 26px;border-radius:4px;background:#0D0C0B;color:#ffffff;font-weight:600;text-decoration:none;font-family:Arial,sans-serif;";
     const helpBlock = wantsHelp
-      ? `<div style="margin:28px 0;padding:20px;border-radius:16px;background:#F3F1EA;">
+      ? `<div style="margin:28px 0;padding:20px;border-radius:4px;background:#F6F2EF;">
            <p style="margin:0 0 8px;font-weight:600;">You said you'd like us to ${args.wantsInstall === "install" ? "install it for your team" : "make the clips for you"}.</p>
            <p style="margin:0 0 14px;">Grab a 30-minute call and we'll scope it around your videos and brand.</p>
-           <a href="${bookingUrl}" style="${btnStyle}background:#C2410C;">Book your call</a>
+           <a href="${bookingUrl}" style="${btnStyle}">Book your call</a>
          </div>`
-      : `<p style="margin:24px 0 0;">Rather not set it up yourself? We install it, build your brand kit and train your team, or we make the clips for you every month. <a href="${bookingUrl}" style="color:#0B4A2F;font-weight:600;">Book a 30-minute call</a>.</p>`;
+      : `<p style="margin:24px 0 0;">Rather not set it up yourself? We install it, build your brand kit and train your team, or we make the clips for you every month. <a href="${bookingUrl}" style="color:#0D0C0B;text-decoration:underline;font-weight:600;">Book a 30-minute call</a>.</p>`;
 
     try {
       await resend.emails.send({
@@ -182,7 +182,7 @@ export const sendToolkitEmails = internalAction({
         replyTo: process.env.ADMIN_EMAIL || undefined,
         subject: "Your Sira Clips toolkit (download inside)",
         html: `
-<div style="max-width:560px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#0F1419;line-height:1.6;font-size:15px;">
+<div style="max-width:560px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#0D0C0B;line-height:1.6;font-size:15px;">
   <p>Hi ${firstName},</p>
   <p>Here's your copy of <strong>Sira Clips</strong>, the Windows toolkit that turns one long video into vertical, captioned, on-brand short clips with Claude.</p>
   <p style="margin:28px 0;"><a href="${downloadUrl}" style="${btnStyle}">Download the toolkit (.zip)</a></p>
@@ -192,10 +192,10 @@ export const sendToolkitEmails = internalAction({
     <li>Drop a long video into the <code>inbox</code> folder.</li>
     <li>Open Claude Code in that folder and ask for what you want: <em>"Make 5 clips about pricing, 30–45 seconds."</em></li>
   </ol>
-  <p style="margin:0;color:#4B5563;font-size:13px;">You'll need a Windows 10/11 PC (NVIDIA GPU recommended) and a paid Claude plan. Full instructions are in README.md inside the zip.</p>
+  <p style="margin:0;color:#6D6C6A;font-size:13px;">You'll need a Windows 10/11 PC (NVIDIA GPU recommended) and a paid Claude plan. Full instructions are in README.md inside the zip.</p>
   ${helpBlock}
   <p style="margin-top:28px;">If you get stuck, just reply to this email.</p>
-  <p>Julio Aira<br/>Sira · <a href="${siteUrl}" style="color:#0B4A2F;">sira.services</a></p>
+  <p>Julio Aira<br/>Sira · <a href="${siteUrl}" style="color:#0D0C0B;text-decoration:underline;">sira.services</a></p>
 </div>`,
       });
     } catch (err) {
