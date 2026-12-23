@@ -23,7 +23,8 @@ export const metadata: Metadata = {
   description:
     "AI automation agency building custom AI, computer vision and document processing systems, plus small business websites.",
   alternates: { canonical: "/" },
-  icons: { icon: "/favicon.svg" },
+  // Bump ?v= when the icon changes: browsers cache favicons by URL.
+  icons: { icon: "/favicon.svg?v=2" },
   openGraph: {
     siteName: "SIRA",
     type: "website",

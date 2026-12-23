@@ -26,14 +26,14 @@ async function deliver(ctx: ActionCtx, loaded: Loaded, to: string, message?: str
   const balance = inv.total - inv.amountPaid;
   const greeting = contact?.name ? `Hi ${esc(contact.name.split(" ")[0])},` : "Hi,";
   const note = message?.trim() ? `<p>${esc(message.trim()).replace(/\n/g, "<br>")}</p>` : "";
-  const html = `<div style="font-family:Inter,Arial,sans-serif;color:#0F1419;max-width:560px">
+  const html = `<div style="font-family:Inter,Arial,sans-serif;color:#0D0C0B;max-width:560px">
       <p>${greeting}</p>
       ${note}
       <p>Here is invoice <b>#${esc(inv.number)}</b> from Aira Development LLC for <b>${formatCents(balance)}</b>, due ${esc(inv.dueDate)}.</p>
-      <p><a href="${link}" style="display:inline-block;background:#0B4A2F;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none">View${
+      <p><a href="${link}" style="display:inline-block;background:#0D0C0B;color:#fff;padding:12px 20px;border-radius:4px;text-decoration:none">View${
         process.env.STRIPE_SECRET_KEY ? " and pay" : ""
       } invoice</a></p>
-      <p style="color:#555;font-size:13px">Or open this link: ${link}</p>
+      <p style="color:#6D6C6A;font-size:13px">Or open this link: ${link}</p>
       <p>Thank you,<br>Julio Aira<br>SIRA · sira.services</p>
     </div>`;
   const resend = new Resend(process.env.RESEND_API_KEY);
