@@ -191,7 +191,7 @@ function classifier() {
   const cats = [["Quote request", 94], ["Order status", 91], ["Return / RMA", 88], ["Delivery inquiry", 90], ["Technical support", 86],
     ["Invoice / billing", 92], ["Product info", 83], ["Warranty claim", 87], ["Distributor", 80], ["Other", 71]];
   const catHtml = cats.map(([n, c]) => `<div class="cat"><span>${n}</span><div class="conf"><i style="width:${c}%"></i></div><b>${c}%</b></div>`).join("");
-  const mails = [["Re: quote for 3/4&quot; tube expanders", "sales@…"], ["Order #48213 shipping?", "ops@…"], ["Need RMA for damaged rolls", "maint@…"], ["Torque spec for model 2410", "eng@…"]];
+  const mails = [["Re: quote for replacement parts", "sales@…"], ["Order #48213 shipping?", "ops@…"], ["Need RMA for damaged parts", "maint@…"], ["Torque spec for model 2410", "eng@…"]];
   const mailHtml = mails.map(([s, f]) => `<div class="mail"><div class="from">${f}</div><div class="subj">${s}</div><div class="line"></div><div class="line short"></div></div>`).join("");
   return frame(`
 <style>
