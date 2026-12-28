@@ -10,7 +10,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function TermsPage() {
   return (
-    <LegalPage eyebrow="Legal" title="Terms of" flourish="Service" updated="November 13, 2026">
+    <LegalPage eyebrow="Legal" title="Terms of" flourish="Service" updated="December 23, 2026">
       <section>
         <h2>Who we are</h2>
         <p>
@@ -36,14 +36,17 @@ export default function TermsPage() {
           terms in our portfolio.
         </p>
       </section>
-      <section>
+      <section id="sms" className="scroll-mt-28">
         <h2>SMS Terms</h2>
         <p>
           SIRA (Aira Development LLC) sends a text reply when you call (472) 236-8130 and we
-          can&apos;t answer. Message frequency varies with your conversation. Message and data
-          rates may apply. Reply HELP for help or STOP to opt out at any time. Carriers are not
-          liable for delayed or undelivered messages. See our Privacy Policy for how we handle
-          your information.
+          can&apos;t answer. We also text you if you sign up on our{" "}
+          <a href="/text">text sign-up page</a> or ask us to: replies to your questions and
+          updates on your work and, only if you agree to promotional texts, occasional offers.
+          Agreeing to texts is not a condition of any purchase. Message frequency varies with
+          your conversation. Message and data rates may apply. Reply HELP for help or STOP to opt
+          out at any time. Carriers are not liable for delayed or undelivered messages. See our
+          Privacy Policy for how we handle your information.
         </p>
       </section>
       <section>

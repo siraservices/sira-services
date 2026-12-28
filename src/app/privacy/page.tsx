@@ -11,7 +11,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage eyebrow="Legal" title="Privacy" flourish="Policy" updated="December 20, 2026">
+    <LegalPage eyebrow="Legal" title="Privacy" flourish="Policy" updated="December 23, 2026">
       <section>
         <h2>What we collect</h2>
         <p>
@@ -78,13 +78,16 @@ export default function PrivacyPage() {
           own privacy policy.
         </p>
       </section>
-      <section>
+      <section id="sms" className="scroll-mt-28">
         <h2>SMS and text messaging</h2>
         <p>
-          When you call SIRA and we miss your call, we may send you one text reply. We use your
-          phone number and the messages you send only to respond to you. We do not sell or share
-          your SMS opt-in data or personal information with third parties for marketing purposes.
-          Reply STOP at any time to opt out, or HELP for help.
+          When you call SIRA and we miss your call, we may send you one text reply. If you sign
+          up on our <a href="/text">text sign-up page</a>, we keep the name, mobile number and
+          message you enter, and which texts you agreed to, in HighLevel, the service we text
+          from. We use your phone number and the messages you send only to respond to you and to
+          send the kinds of texts you agreed to. We do not sell or share your SMS opt-in data or
+          personal information with third parties for marketing purposes. Reply STOP
+          at any time to opt out, or HELP for help.
         </p>
       </section>
       <section>
