@@ -124,7 +124,7 @@ export default function TextSignUpPage() {
         async
         src="https://widgets.leadconnectorhq.com/loader.js"
         data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
-        data-widget-id="6b2c0fefcb915928fd7c6bc4"
+        data-widget-id="6b329e64455e0a90c9f456eb"
       />
     </div>
   );
