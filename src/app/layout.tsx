@@ -8,6 +8,7 @@ import { Footer } from "@/components/Footer";
 import { AuthKitProvider } from "@workos-inc/authkit-nextjs/components";
 import { SITE_URL, DEFAULT_OG_IMAGE, organizationJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
+import { SiteChat } from "@/components/SiteChat";
 import { ConsentScripts } from "@/components/consent/ConsentScripts";
 import { CookieBanner } from "@/components/consent/CookieBanner";
 import { AUTH_ENABLED } from "@/lib/auth-config";
@@ -72,7 +73,7 @@ export default function RootLayout({
         {/* Google Analytics and the ChatGPT Ads pixel load only after the visitor accepts them. */}
         <ConsentScripts gaId={gaMeasurementId} />
         <CookieBanner />
-        <script async src="https://webchat.instantly.ai/widget/loader.js" data-widget-id="wc_7hj3Ygwo4QNnrs4Mib79ws"></script>
+        <SiteChat />
       </body>
     </html>
   );
