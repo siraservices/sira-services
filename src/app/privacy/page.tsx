@@ -11,7 +11,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage eyebrow="Legal" title="Privacy" flourish="Policy" updated="December 23, 2026">
+    <LegalPage eyebrow="Legal" title="Privacy" flourish="Policy" updated="December 28, 2026">
       <section>
         <h2>What we collect</h2>
         <p>
