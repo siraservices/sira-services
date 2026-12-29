@@ -2,6 +2,16 @@
 const nextConfig = {
   // The geist font package ships untranspiled next/font calls.
   transpilePackages: ["geist"],
+  // Support and privacy pages for Sira's mobile apps. They are plain HTML in
+  // public/apps, made by tools/site.mjs in the expo-portfolio-apps repository.
+  async rewrites() {
+    return [
+      {
+        source: "/apps/:app(second-look|day-seven|aisle-be-there|data-plate|stand-here)",
+        destination: "/apps/:app/index.html",
+      },
+    ];
+  },
   async redirects() {
     return [
       // /about was folded into the founder block on /services.
