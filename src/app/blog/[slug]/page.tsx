@@ -8,11 +8,13 @@ import {
   FOUNDER_NAME,
   articleJsonLd,
   breadcrumbJsonLd,
+  faqJsonLd,
 } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { seoDescription, seoTitle } from "@/lib/seoText";
 import { BlogPostContent } from "./BlogPostContent";
 import { getNewsletterPost } from "@/lib/newsletterPosts";
+import { getPostExtras } from "@/lib/postExtras";
 
 // One Convex round-trip per request, shared by generateMetadata and the page.
 // Newsletter issues (src/content/newsletter) are checked first and need no
@@ -96,6 +98,8 @@ export default async function BlogPostPage({
   // Real 404 status for missing/unpublished posts instead of a soft 404.
   if (post === null || (post && !post.published)) notFound();
 
+  const extras = getPostExtras(params.slug);
+
   return (
     <>
       {post && (
@@ -117,6 +121,7 @@ export default async function BlogPostPage({
               { name: post.title, path },
             ])}
           />
+          {extras && <JsonLd data={faqJsonLd(extras.faqs)} />}
         </>
       )}
       <BlogPostContent

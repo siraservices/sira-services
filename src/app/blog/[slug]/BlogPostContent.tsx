@@ -6,6 +6,7 @@ import Link from "next/link";
 import { format } from "date-fns";
 import type { BlogPost } from "@/lib/newsletterPosts";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
+import { getPostExtras } from "@/lib/postExtras";
 import { BOOKING_URL } from "@/lib/seo";
 import { Arrow, CtaButton } from "@/components/ui/cta-button";
 
@@ -64,6 +65,8 @@ export function BlogPostContent({
     );
   }
 
+  const extras = getPostExtras(slug);
+
   return (
     <article>
       <div className={shell}>
@@ -75,6 +78,7 @@ export function BlogPostContent({
         <header className="mt-10 max-w-5xl">
           <p className="label label-sq text-ink">Blog</p>
           <h1 className="h1 mt-6 text-ink">{post.title}</h1>
+          {extras && <p className="p-l mt-8 max-w-3xl text-ink">{extras.answer}</p>}
         </header>
 
         <div className="mt-12 grid gap-x-[var(--grid-gutter)] gap-y-12 lg:grid-cols-12">
@@ -110,6 +114,17 @@ export function BlogPostContent({
               className="prose max-w-[46rem]"
               dangerouslySetInnerHTML={{ __html: post.content }}
             />
+            {extras && (
+              <section className="prose mt-12 max-w-[46rem]">
+                <h2>Frequently asked questions</h2>
+                {extras.faqs.map((faq) => (
+                  <div key={faq.q}>
+                    <h3>{faq.q}</h3>
+                    <p>{faq.a}</p>
+                  </div>
+                ))}
+              </section>
+            )}
           </div>
         </div>
       </div>
