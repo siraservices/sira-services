@@ -135,6 +135,17 @@ export default function ServiceDetailPage({
   ].slice(0, 3);
 
   const crumb = "transition-colors duration-[400ms] ease-site hover:text-primary";
+  const buttons = service.cta ? (
+    <>
+      <CtaButton href={service.cta.href} label={service.cta.label} />
+      <CtaButton href={BOOKING_URL} external label="Book a free call" variant="outline" />
+    </>
+  ) : (
+    <>
+      <CtaButton href={BOOKING_URL} external label="Book a free call" />
+      <CtaButton href="/contact" label="Send a message" variant="outline" />
+    </>
+  );
   const featureList = (
     <ul className="grid gap-x-[var(--grid-gutter)] border-b border-divider sm:grid-cols-2">
       {service.features.map((feature) => (
@@ -188,8 +199,7 @@ export default function ServiceDetailPage({
           <h1 className="h1 max-w-5xl text-ink text-balance">{service.h1}</h1>
           <p className="p-l mt-8 max-w-3xl text-muted">{service.answer}</p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <CtaButton href={BOOKING_URL} external label="Book a free call" />
-            <CtaButton href="/contact" label="Send a message" variant="outline" />
+            {buttons}
           </div>
         </header>
 
@@ -379,11 +389,11 @@ export default function ServiceDetailPage({
           </div>
           <div className="border-t border-dashed border-[color:var(--clr-border)] pt-8 lg:w-1/3 lg:border-l lg:border-t-0 lg:pl-9 lg:pt-16">
             <p className="max-w-sm text-white/65">
-              You get a written read on fit, scope and price before any work starts.
+              {service.priceNote ??
+                "You get a written read on fit, scope and price before any work starts."}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <CtaButton href={BOOKING_URL} external label="Book a free call" />
-              <CtaButton href="/contact" label="Send a message" variant="outline" />
+              {buttons}
             </div>
           </div>
         </div>
