@@ -152,7 +152,7 @@ describe("Homepage", () => {
   // SRVC-01: the services grid renders every service line from lib/services.
   // Service titles also appear as <select> options in the ConversionSection
   // form, so scope to the card headings to avoid ambiguity.
-  it("SRVC-01: renders all 7 open offer card titles", () => {
+  it("SRVC-01: renders all 8 open offer card titles", () => {
     for (const title of [
       "Custom Company Models",
       "AI Process Automation",
@@ -161,6 +161,7 @@ describe("Homepage", () => {
       "AI Audit",
       "Lead-Leak Teardown",
       "Follow-up Department",
+      "Engineering Brain",
     ]) {
       expect(screen.getByRole("heading", { name: title })).toBeInTheDocument();
     }

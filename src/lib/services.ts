@@ -2,12 +2,14 @@ import {
   Brain,
   ClipboardCheck,
   Cog,
+  FileSearch,
   Filter,
   Globe,
   Network,
   PhoneForwarded,
   type LucideIcon,
 } from "lucide-react";
+import { CONTACT_EMAIL } from "@/lib/seo";
 
 export type FamilySlug = "strategy" | "agents" | "knowledge" | "revenue" | "build";
 
@@ -169,6 +171,10 @@ export interface Service {
   outcome: string;
   /** Shown as the price line. Leave unset until a real price exists. */
   price?: string;
+  /** Line beside the price at the foot of the page. Defaults to the scoping promise. */
+  priceNote?: string;
+  /** Main button when the next step is not a call. The call stays as the second button. */
+  cta?: { label: string; href: string };
   /** Deliverable cards. When unset the page lists `features` instead. */
   deliverables?: ServiceCard[];
   /** Offer-specific steps. When unset the page shows the standard four-step process. */
@@ -875,6 +881,127 @@ export const services: Service[] = [
       "Reactivation of dormant leads",
       "Handoff to your team when a lead is ready",
       "Monitoring, tuning and regular reporting",
+    ],
+  },
+  {
+    slug: "engineering-brain",
+    family: "knowledge",
+    icon: FileSearch,
+    title: "Engineering Brain",
+    seoTitle: "AI Product Knowledge Assistant for Technical Sales",
+    h1: "Answers to product questions, from your own catalogs",
+    eyebrow: "Knowledge and models",
+    answer:
+      "Engineering Brain is an AI assistant that answers technical questions from your own catalogs and shows the page each answer came from. It is for rep firms and other companies that sell technical products and spend the day looking things up for customers.",
+    audience: [
+      "A customer asks a product question and someone digs through catalogs and old quotes to answer it.",
+      "One person knows the lines best, and everyone else waits for them.",
+      "Your team has tried ChatGPT and can't tell which answers to trust.",
+    ],
+    format: "Free sample, made from your catalog",
+    outcome: "A short video of it answering your questions",
+    price: "The sample is free",
+    priceNote: "Send one catalog and a few questions your customers ask.",
+    cta: {
+      label: "Send a catalog",
+      href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Free catalog sample")}`,
+    },
+    deliverables: [
+      {
+        title: "A video made from your catalog",
+        body: "A short recording of the assistant answering questions about a line you carry.",
+      },
+      {
+        title: "The page behind each answer",
+        body: "Each answer shows the page it came from, with the spot marked, so you can check it yourself.",
+      },
+      {
+        title: "\u201cIt's not in there\u201d",
+        body: "When the catalog doesn't hold the answer, it says so and shows the closest pages it found.",
+      },
+      {
+        title: "Both numbers when tables disagree",
+        body: "If two tables give different values, you see both and where each one is.",
+      },
+    ],
+    steps: [
+      {
+        title: "Send",
+        body: `Email one catalog as a PDF to ${CONTACT_EMAIL}, plus a few questions your customers ask.`,
+      },
+      {
+        title: "Confirm",
+        body: "You tell us in writing that we may use it for a sample.",
+      },
+      {
+        title: "Watch",
+        body: "In about two days you get the video.",
+      },
+    ],
+    proof: {
+      label: "Related work",
+      title: "AI email classification for an industrial manufacturer",
+      href: "/case-studies/ai-email-classification-industrial-manufacturer",
+      cta: "Read the case study",
+      image: "/images/case-studies/ai-email-classification-industrial-manufacturer.jpg",
+      imageAlt: "Inbound emails classified by Claude into 10 business categories with confidence scores",
+    },
+    faqs: [
+      {
+        q: "What does the sample cost?",
+        a: "Nothing. You send one catalog and a few questions, and you get a short video back.",
+      },
+      {
+        q: "What happens after the sample?",
+        a: "You decide. If you want it for your own team, we work out the scope with you. The price depends on that scope, and you get it in writing before any work starts.",
+      },
+      {
+        q: "We already use ChatGPT. How is this different?",
+        a: "This one answers only from your catalogs and shows the page, so your team can check it.",
+      },
+      {
+        q: "Can we send any catalog?",
+        a: "Send one you have permission to use, with nothing marked confidential. It reads about 100 pages at most, so for a bigger catalog, send the section your people get asked about most.",
+      },
+      {
+        q: "What happens to our catalog?",
+        a: "It is kept in SIRA's Google Drive and its pages are read by Claude, an AI made by Anthropic. We don't show it to other companies, and we delete it if you decide not to go ahead.",
+      },
+    ],
+    shortDescription:
+      "Product questions answered from your own catalogs, with the page behind each answer. The sample is free.",
+    metaDescription:
+      "Send one catalog you carry and get a short video of an AI assistant answering real product questions from it, with the page behind each answer. Free.",
+    keywords: [
+      "ai product knowledge assistant",
+      "ai for technical sales",
+      "ai for manufacturers reps",
+      "ai catalog search",
+      "product catalog question answering",
+      "engineering knowledge base ai",
+    ],
+    intro:
+      "It can get an answer wrong. That is why every answer comes with its page, so your team can check it before it goes to a customer. It does not replace an engineer's review of a design.",
+    sections: [
+      {
+        heading: "What happens to the catalog you send",
+        body: [
+          "We use it to make your sample, and we don't show it to other companies. We keep it in SIRA's Google Drive. Its pages are read by Claude, an AI made by Anthropic.",
+          "If you decide not to go ahead, we delete it. Please send a catalog you have permission to use, and nothing marked confidential. Many manufacturers limit business use of their catalogs, which is why we ask you to confirm in writing.",
+        ],
+      },
+      {
+        heading: "Who builds it",
+        body: [
+          "SIRA is run by Julio Aira, a licensed Professional Engineer. The person you talk to is the person who builds it. Engineering Brain is a new offer, and the free sample is what is open now.",
+        ],
+      },
+    ],
+    features: [
+      "One catalog you choose, up to about 100 pages",
+      "A few questions your customers really ask",
+      "Every answer checked against the page before we record",
+      "Your catalog deleted if you decide not to go ahead",
     ],
   },
 ];
