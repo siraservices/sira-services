@@ -134,8 +134,8 @@ describe("Homepage", () => {
 
   // HERO-02: page renders a paragraph with supporting subtext
   it("HERO-02: renders supporting subtext paragraph with key business/AI phrases", () => {
-    // HeroSection has a <p> positioning SIRA around getting AI into production
-    const subtext = screen.getByText(/gets it into production/i);
+    // HeroSection has a <p> saying what SIRA is and where it is based
+    const subtext = screen.getByText(/SIRA is an independent AI and software studio in Charlotte, NC/i);
     expect(subtext).toBeInTheDocument();
   });
 

@@ -16,9 +16,9 @@ export function HeroSection() {
       <div className="mt-10 grid items-end gap-x-[var(--grid-gutter)] gap-y-10 lg:mt-14 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <p className="p-l text-muted">
-            SIRA builds practical AI, computer vision, and automation around
-            the way your team already works — then gets it into production.
-            We also make clear, capable websites for small businesses.
+            SIRA is an independent AI and software studio in Charlotte, NC. We
+            build practical AI, computer vision and automation around the way
+            your team already works, and websites for small businesses.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <CtaButton href={BOOKING_URL} external label="Talk through a project" />

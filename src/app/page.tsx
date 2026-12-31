@@ -6,6 +6,7 @@ import { ProtocolSection } from "@/components/home/ProtocolSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { WorkSection } from "@/components/home/WorkSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
+import { FaqSection } from "@/components/home/FaqSection";
 import { CtaBanner } from "@/components/home/CtaBanner";
 import { ConversionSection } from "@/components/home/ConversionSection";
 import { FounderBlock } from "@/components/FounderBlock";
@@ -13,9 +14,9 @@ import { ScrollTriggerRefresh } from "@/components/ui/motion";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "SIRA | AI Automation Agency & Computer Vision Development",
+  title: "SIRA AI Studio | Automation & Computer Vision, Charlotte",
   description:
-    "AI automation agency in the Charlotte, NC area: custom AI, computer vision and document processing that work on real data, plus small business websites.",
+    "SIRA is an independent AI and software studio in Charlotte, NC. We build custom AI, computer vision and automation, plus small business websites.",
   path: "/",
   absoluteTitle: true,
 });
@@ -37,6 +38,7 @@ export default function Home() {
       <div className="px-[var(--grid-margin)]">
         <FounderBlock id="about" />
       </div>
+      <FaqSection />
       <CtaBanner />
       <ConversionSection />
     </div>
