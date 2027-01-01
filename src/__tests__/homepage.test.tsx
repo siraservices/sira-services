@@ -152,9 +152,10 @@ describe("Homepage", () => {
   // SRVC-01: the services grid renders every service line from lib/services.
   // Service titles also appear as <select> options in the ConversionSection
   // form, so scope to the card headings to avoid ambiguity.
-  it("SRVC-01: renders all 8 open offer card titles", () => {
+  it("SRVC-01: renders all 9 open offer card titles", () => {
     for (const title of [
       "Custom Company Models",
+      "Computer Vision Solutions",
       "AI Process Automation",
       "Managed Agent Fleet",
       "Websites and Maintenance",
@@ -172,7 +173,7 @@ describe("Homepage", () => {
     const links = screen.getAllByRole("link").map((l) => l.getAttribute("href"));
     expect(links).toContain("/services/websites-and-maintenance");
     expect(links).toContain("/services/ai-audit");
-    expect(links).not.toContain("/services/computer-vision-solutions");
+    expect(links).toContain("/services/computer-vision-solutions");
   });
 
   // PRUF-01: Jesse Batt testimonial

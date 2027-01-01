@@ -2,6 +2,7 @@ import {
   Brain,
   ClipboardCheck,
   Cog,
+  Eye,
   FileSearch,
   Filter,
   Globe,
@@ -297,6 +298,97 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: "computer-vision-solutions",
+    family: "knowledge",
+    answer:
+      "SIRA builds computer vision systems that check images and video for small and mid-sized businesses in Charlotte, across North Carolina and remotely across the US. Each one is trained on your own images and sends anything it is unsure about to a person.",
+    audience: [
+      "People inspect products, photos or footage by eye, and consistency drops over a shift.",
+      "Important information arrives as images or video that no system reads.",
+      "A general image tool fails on your lighting, angles or defects.",
+    ],
+    format: "Discovery, build and deployment",
+    outcome: "A vision system running in production",
+    proof: {
+      label: "Related work",
+      title: "Real-time computer vision for poker game state",
+      href: "/case-studies/real-time-poker-computer-vision",
+      cta: "Read the case study",
+      image: "/images/case-studies/real-time-poker-computer-vision.jpg",
+      imageAlt: "Real-time poker capture pipeline running at 66.95 FPS with 14.4 ms latency",
+    },
+    icon: Eye,
+    title: "Computer Vision Solutions",
+    seoTitle: "Computer Vision Development in Charlotte, NC",
+    h1: "Computer vision development for small and mid-sized businesses",
+    faqs: [
+      {
+        q: "What kinds of computer vision projects do you take on?",
+        a: "Object detection and tracking, image classification, visual quality inspection, document and receipt processing, AI-generated image detection, and real-time video analytics.",
+      },
+      {
+        q: "Do you need my own images to train the model?",
+        a: "Yes. Models trained on stock imagery fail on real lighting, angles and defects. We train and evaluate on images from your environment, and help plan collection and labeling if you don't have them yet.",
+      },
+      {
+        q: "Can it run on-site or at the edge?",
+        a: "Yes. We deploy to the cloud or to edge hardware on the line or in the warehouse when latency or connectivity rules out a round-trip to the cloud.",
+      },
+      {
+        q: "What happens when the model isn't sure?",
+        a: "Every prediction carries a confidence score. High-confidence results flow through automatically and uncertain ones go to a person, so errors are caught where they are most likely.",
+      },
+    ],
+    eyebrow: "Knowledge and models",
+    image: "/images/case-studies/real-time-poker-computer-vision.jpg",
+    imageAlt: "Real-time poker capture pipeline running at 66.95 FPS with 14.4 ms latency",
+    shortDescription:
+      "Systems that read images and video, flag what matters and send unsure cases to a person.",
+    metaDescription:
+      "SIRA builds custom computer vision for small and mid-sized businesses: visual inspection, image checks and live video, from Charlotte, NC.",
+    keywords: [
+      "computer vision development charlotte nc",
+      "computer vision company north carolina",
+      "computer vision development services",
+      "custom computer vision software development",
+      "object detection",
+      "visual inspection AI",
+      "video analytics",
+    ],
+    intro:
+      "An enormous share of business-critical information arrives as images and video: products on a line, documents in a queue, footage from a camera. Computer vision turns that visual data into structured signals your systems can act on. We build vision systems that detect, classify, and analyze at speeds and consistency no human inspector can sustain.",
+    sections: [
+      {
+        heading: "Seeing What Matters, Reliably",
+        body: [
+          "Human visual inspection is powerful but fragile. Attention drifts, fatigue sets in, and consistency erodes over the course of a shift. Computer vision systems apply the same standard to the first item and the ten-thousandth. That reliability is the entire point: for quality control, safety monitoring, or high-volume processing, consistency is worth more than occasional brilliance.",
+          "We train models on your actual visual data (your products, your defects, your conditions) because a system trained on stock imagery fails the moment it meets your real-world lighting, angles, and edge cases. The goal is a system that holds up on the messy inputs of production, not one that only shines on a clean test set.",
+        ],
+      },
+      {
+        heading: "From Detection to Decision",
+        body: [
+          "Detecting an object or reading a label is only the first step. A useful vision system connects what it sees to a decision: flag this part as defective, route this document to accounts payable, alert an operator to this event. We design the full path from pixels to action, including the confidence thresholds that decide when the system acts automatically and when it escalates to a person.",
+          "That confidence-based routing is what makes vision practical at scale. High-certainty cases flow through automatically; ambiguous ones get human review. You capture the labor savings on the easy majority while keeping a safety net exactly where errors are most likely, and you raise the automation threshold as the system earns trust.",
+        ],
+      },
+      {
+        heading: "Deployed Where the Work Happens",
+        body: [
+          "Vision systems often need to run close to the action (on a production line, in a warehouse, at the edge), where latency and connectivity constraints rule out round-trips to the cloud. We deploy on the hardware that fits your environment, from cloud inference to edge devices delivering sub-second results on the factory floor.",
+          "Common applications include object detection and tracking, image classification, visual quality inspection, document and receipt processing, and video analytics. Whatever the surface, the discipline is the same: train on real data, wire in human review where it counts, and monitor accuracy over time so performance holds as conditions change.",
+        ],
+      },
+    ],
+    features: [
+      "Object detection and tracking",
+      "Image classification",
+      "Visual quality inspection",
+      "Document and receipt processing",
+      "Video analytics and edge deployment",
+    ],
+  },
+  {
     slug: "ai-process-automation",
     family: "build",
     answer:
@@ -318,8 +410,8 @@ export const services: Service[] = [
     },
     icon: Cog,
     title: "AI Process Automation",
-    seoTitle: "AI Document Processing & Business Process Automation",
-    h1: "AI document processing and business process automation",
+    seoTitle: "AI Automation for Small Business in Charlotte, NC",
+    h1: "AI automation for small businesses in Charlotte, NC",
     faqs: [
       {
         q: "What is AI document processing?",
@@ -337,6 +429,10 @@ export const services: Service[] = [
         q: "Which systems can it connect to?",
         a: "Most tools with an API or export, including ERPs, CRMs, ticketing systems, email, Google Workspace and databases.",
       },
+      {
+        q: "Do you work with businesses in Charlotte?",
+        a: "Yes. SIRA is based in the Charlotte, NC area and works with small businesses locally and remotely across the US. You work directly with the engineer who builds it.",
+      },
     ],
     eyebrow: "Build",
     image: "/images/case-studies/ai-email-classification-industrial-manufacturer.jpg",
@@ -344,7 +440,7 @@ export const services: Service[] = [
     shortDescription:
       "Documents, email and repetitive back-office work handled by AI inside the tools you already use.",
     metaDescription:
-      "AI document processing and business process automation: invoice and data extraction, email triage and workflow automation that plugs into your systems.",
+      "SIRA builds AI automation for small businesses in Charlotte, NC: email sorting, document processing and data entry, inside the tools you already use.",
     keywords: [
       "ai document processing",
       "business process automation",
@@ -353,6 +449,7 @@ export const services: Service[] = [
       "ai data extraction",
       "intelligent document processing",
       "ai automation for small business",
+      "ai automation agency charlotte nc",
     ],
     intro:
       "Every business runs on repetitive processes — moving data between systems, extracting fields from documents, generating the same reports every week. Traditional automation handles the rigid parts but breaks on anything that requires judgment. AI process automation closes that gap, handling the ambiguous, unstructured work that used to demand a person.",

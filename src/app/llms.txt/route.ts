@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, BOOKING_URL, SITE_URL } from "@/lib/seo";
+import { CONTACT_EMAIL, CONTACT_PHONE, BOOKING_URL, SITE_URL } from "@/lib/seo";
 import {
   families,
   getPlannedByFamily,
@@ -24,7 +24,7 @@ export async function GET() {
     "",
     "> SIRA (Aira Development LLC) is an engineer-led AI automation agency based in Charlotte, NC, serving clients across the US. It offers AI audits, managed AI agents, custom machine learning and computer vision models, lead follow-up automation, AI document processing and business process automation, and small business websites with ongoing maintenance.",
     "",
-    `Founder: Julio Aira, licensed Professional Engineer and AI engineer. Contact: ${CONTACT_EMAIL}. Book a free 30-minute call: ${BOOKING_URL}. Languages: English and Spanish.`,
+    `Founder: Julio Aira, licensed Professional Engineer and AI engineer. Contact: ${CONTACT_EMAIL} or ${CONTACT_PHONE}. Book a free 30-minute call: ${BOOKING_URL}. Languages: English and Spanish.`,
     "",
     "## Services",
     "",

@@ -40,6 +40,7 @@ jest.mock("lucide-react", () => ({
   Brain: () => null,
   ClipboardCheck: () => null,
   Cog: () => null,
+  Eye: () => null,
   Filter: () => null,
   Globe: () => null,
   Network: () => null,

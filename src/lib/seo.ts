@@ -13,6 +13,9 @@ export const BOOKING_URL =
 
 export const CONTACT_EMAIL = "julio@sira.services";
 
+/** Same number as the footer, in the format structured data expects. */
+export const CONTACT_PHONE = "+1-472-236-8130";
+
 export const SOCIAL_LINKS = {
   linkedin: "https://www.linkedin.com/company/siradev",
   github: "https://github.com/siraservices",
@@ -105,6 +108,7 @@ export function organizationJsonLd() {
         logo: `${SITE_URL}/sira-mark.png`,
         image: `${SITE_URL}${DEFAULT_OG_IMAGE.url}`,
         email: CONTACT_EMAIL,
+        telephone: CONTACT_PHONE,
         description:
           "Engineer-led AI automation agency in the Charlotte, NC area building custom AI, computer vision, document processing and AI agent systems, plus small business websites.",
         slogan: "AI automation and computer vision, engineered for production.",
@@ -127,6 +131,7 @@ export function organizationJsonLd() {
           "@type": "ContactPoint",
           contactType: "sales",
           email: CONTACT_EMAIL,
+          telephone: CONTACT_PHONE,
           areaServed: "US",
           availableLanguage: ["English", "Spanish"],
         },
