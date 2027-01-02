@@ -3,7 +3,7 @@ import { Reveal } from "@/components/ui/motion";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { faqJsonLd } from "@/lib/seo";
 
-const FAQ = [
+const HOME_FAQ = [
   {
     q: "What does SIRA do?",
     a: "We build custom AI models, process automation, managed AI agents and small business websites, and we run AI audits.",
@@ -18,17 +18,17 @@ const FAQ = [
   },
 ];
 
-/** Short FAQ on what SIRA is, with matching FAQPage markup. */
-export function FaqSection() {
+/** Short FAQ with matching FAQPage markup. Shows the home page questions unless given others. */
+export function FaqSection({ faqs = HOME_FAQ }: { faqs?: { q: string; a: string }[] }) {
   return (
     <section className="section-pad border-t border-divider">
-      <JsonLd data={faqJsonLd(FAQ)} />
+      <JsonLd data={faqJsonLd(faqs)} />
       <div className="grid gap-x-[var(--grid-gutter)] gap-y-10 lg:grid-cols-12">
         <Reveal className="lg:col-span-4">
           <SectionHeading eyebrow="FAQ" title="Frequently asked questions" />
         </Reveal>
         <Reveal className="border-b border-divider lg:col-span-7 lg:col-start-6" stagger={0.05}>
-          {FAQ.map((f) => (
+          {faqs.map((f) => (
             <details key={f.q} data-reveal className="group border-t border-divider py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-ink transition-colors duration-[400ms] ease-site hover:text-primary [&::-webkit-details-marker]:hidden">
                 <h3 className="h6">{f.q}</h3>

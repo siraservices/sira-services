@@ -10,17 +10,34 @@ import {
 } from "@/lib/services";
 import { JsonLd } from "@/components/JsonLd";
 import { FounderBlock } from "@/components/FounderBlock";
+import { FaqSection } from "@/components/home/FaqSection";
 import { Reveal } from "@/components/ui/motion";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Arrow, CtaButton } from "@/components/ui/cta-button";
 import { FamilySwitcher } from "./FamilySwitcher";
 
 export const metadata: Metadata = buildMetadata({
-  title: "AI Services: Audits, Agents, Automation & Custom Models",
+  title: "AI Services: Audits, Agents & Automation | SIRA AI Studio",
   description:
-    "Engineer-led AI services in five families: AI audits, managed AI agents, custom company models, lead follow-up automation, process automation and websites.",
+    "SIRA AI Studio in Charlotte, NC offers AI audits, managed AI agents, custom models, computer vision, process automation and small business websites.",
   path: "/services",
+  absoluteTitle: true,
 });
+
+const FAQ = [
+  {
+    q: "What do I get from an AI audit?",
+    a: "A ranked list of where AI will save or earn the most in your business, with risks and next steps.",
+  },
+  {
+    q: "Can SIRA automate work in the tools we already use?",
+    a: "Yes. AI can handle documents, email and repetitive back-office work inside them.",
+  },
+  {
+    q: "Does SIRA build websites?",
+    a: "Yes, for small businesses, on Shopify, WordPress or custom Next.js, with a monthly care plan.",
+  },
+];
 
 const PROCESS = [
   { step: "01", title: "Discovery", desc: "A 30-minute call and a written read on fit, scope and price." },
@@ -56,7 +73,8 @@ export default function ServicesPage() {
             eyebrow="Services"
             title="Every way SIRA puts AI"
             flourish="to work in your business"
-            description={`Engineer-led offers in five families. ${services.length} are open now. The other ${plannedOffers.length} open through 2027 as each one is scoped.`}
+            // "Nine" is the number of open offers in lib/services; update it when one opens or closes.
+            description="SIRA is an independent AI and software studio in Charlotte, NC, working with clients worldwide. Nine services are open now, from AI audits and managed agents to computer vision, process automation and websites. Every project starts with a free 30-minute call."
           />
           <div data-reveal className="shrink-0">
             <CtaButton href={BOOKING_URL} external label="Book a free call" />
@@ -167,6 +185,8 @@ export default function ServicesPage() {
       <div className="px-[var(--grid-margin)]">
         <FounderBlock />
       </div>
+
+      <FaqSection faqs={FAQ} />
 
       {/* CTA */}
       <section className="bg-deep px-[var(--grid-margin)] pb-[var(--section-y)] pt-[clamp(6rem,9vw+3.9rem,12rem)] text-white">
